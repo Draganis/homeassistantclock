@@ -1,0 +1,47 @@
+# Home Assistant Clock
+
+Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker mit Home-Assistant-Anbindung. Ziel: vorhandenes Gehäuse, Segmentanzeige, Tasten, Summer und möglichst die Originalelektronik weiterverwenden.
+
+**Stand: 15.12.2026 – Planungsphase, Wecker bestellt. Noch keine Hardwareanalyse, Firmware oder Funktionsprüfung.**
+
+## Anforderungen
+
+- Weckzeiten direkt in Home Assistant einstellen und dauerhaft am ESP32 speichern; zwei unabhängig aktivierbare Alarme vorgesehen.
+- Physische, getrennt bedienbare Funktionen für Snooze und Alarm-Aus; keine App zum Beenden des Alarms nötig.
+- Wecklogik und Tasten lokal ausführen, auch bei Ausfall von HA oder WLAN (bei gültiger Gerätezeit und vorhandener Stromversorgung).
+- Große, nachts dimmbare Uhrzeitanzeige; Temperatur und Luftfeuchtigkeit aus HA anzeigen, ggf. abwechselnd auf den vorhandenen Segmenten.
+- Optional vorhandenen DHT als lokalen Klimasensor nutzen; keine zusätzlichen Sensoren ohne Bedarf.
+- Lokale ESPHome Native API, kein Cloud-Zwang.
+- USB-Stromversorgung; Batteriebetrieb nicht erforderlich.
+- Originalgehäuse erhalten, kein 3D-Drucker verfügbar.
+- Gesamtbudget maximal 30 EUR inklusive Versand und benötigter Hardware. Erst technische Notwendigkeit nachweisen, dann weitere Teile kaufen.
+
+## Hardware und Budget
+
+| Position | Status | Kosten |
+|---|---|---:|
+| RUNEAY Digital-Holzwecker, ASIN B0HNKFXL85 | Bestellt | 13,49 EUR |
+| ESP-WROOM-32 | Vorhanden | 0 EUR |
+| DHT (genauer Typ offen) | Vorhanden | 0 EUR |
+| Jumperkabel | Vorhanden | 0 EUR |
+| USB-Stromversorgung | Vorhanden | 0 EUR |
+| Bisher bekannter Kaufpreis | | **13,49 EUR** |
+| Restbudget vor etwaigen Versandkosten | | **16,51 EUR** |
+
+Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist nicht bestellt und nur bei nachgewiesenem Bedarf vorgesehen. Keine Schätzung als tatsächliche Ausgabe verbuchen.
+
+## Dokumentation
+
+- [Hardwareanalyse und Umbauplan](docs/hardware.md)
+- [Firmwarekonzept und Home-Assistant-Entitäten](docs/firmware.md)
+- [Projektlog und Abnahmetests](docs/project-log.md)
+
+## Nächster Schritt
+
+Originalgerät nach Lieferung testen, stromlos öffnen, beide Platinenseiten und Chipbeschriftungen fotografieren. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+
+## Referenzen
+
+- [Vergleichbarer Umbau: Globaltronics GT-ACQI-22WO](https://spezifisch.codeberg.page/posts/2023-06-20/gt-acqi-22wo-digital-alarm-clock-hack/) / [Quellcode](https://github.com/spezifisch/esp32-acqi-clock): Referenz für Wiederverwendung einer LED-Anzeige mit AiP1640; kein Beleg für baugleiche RUNEAY-Hardware.
+- [ESPHome](https://esphome.io/) / [Home Assistant](https://www.home-assistant.io/integrations/esphome/)
+- [RUNEAY-Angebot (ASIN)](https://www.amazon.de/dp/B0HNKFXL85)
