@@ -1,0 +1,58 @@
+# Hardwareanalyse und Umbauplan
+
+Stand 15.12.2026: Gerät bestellt; keine Messungen durchgeführt. Alle Controller, Pinbelegungen und Spannungen des RUNEAY sind offen.
+
+## Ausgangsgerät
+
+[RUNEAY Digital-Holzwecker](https://amzn.eu/d/0dI5zGtO), ASIN B0HNKFXL85, 13,49 EUR. Laut Angebot: LED-Segmentanzeige, 12/24 h, Temperatur in °C/°F, zwei Weckzeiten, USB-Stromversorgung oder drei AAA-Batterien. Produktbild: vier große Uhrzeitziffern, zwei kleine numerische Stellen, Wochentage, Alarmsymbole, DST, grüne Ambientebeleuchtung, fünf obenliegende Bedienelemente. Anzahl Helligkeitsstufen widersprüchlich (Titel drei, Beschreibung vier). Maße im Angebot nicht eindeutig; nachmessen. Keine verifizierte Snooze-/Stop-Belegung und keine Platinenbilder. Kein natives WLAN laut Angebot.
+
+## Inventar
+
+ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
+
+## Analyse ohne irreversible Eingriffe
+
+1. Originalfunktion mit USB testen: Uhrzeit, beide Alarme, Alarm aus, Snooze, Helligkeit, Wochentage, Temperatur, Licht, Verhalten nach USB-Unterbrechung.
+2. USB und Batterien entfernen; Gehäuse schonend öffnen. Übersichtsfotos beider Platinenseiten, Steckverbinder, Chipaufdrucke, Tasten, Summer, Sensor, Stromversorgung. Gehäuseinnenmaße und ESP32-Abmessungen erfassen.
+3. Controller identifizieren; Datenblätter und Schaltung prüfen. Spannungsfrei Durchgang messen und GND/Versorgung zuordnen. Danach, sofern sicher möglich, mit USB versorgt Spannungen und Signalpegel messen. Multimeter/Logikanalysator-Verfügbarkeit offen.
+4. Signale beobachten, bevor alte MCU entkoppelt wird. Falls nötig geeigneten, spannungskompatiblen Logikanalysator verwenden. Keine unbekannten Leitungen an GPIO anschließen.
+5. Möglichst reversible Entkopplung des alten Controllers planen (kein gleichzeitiges Treiben desselben Busses). Erst nach dokumentierter Prüfung löten oder Leiterbahnen trennen.
+
+## Display: mögliche Architekturen
+
+| Variante | Vorgehen | Status |
+|---|---|---|
+| TM1637, TM1640/AiP1640, TM1638, HT16K33 oder vergleichbarer separater LED-Treiber | Bus identifizieren, Originaltreiber übernehmen, Protokoll und Segmentmapping prüfen | Hypothese |
+| Direkte multiplexierte Ansteuerung durch Original-MCU | Gemeinsame Segment- und Digit-Leitungen, Polarität, Strombegrenzung, Timing und Treiber ermitteln; ggf. externe Treiber | Hypothese |
+| Chip-on-board / proprietärer Controller | Leiterbahnen und Signale rekonstruieren, Aufwand vor Eingriff bewerten | Hypothese |
+
+Kein Grafikdisplay erforderlich. Segmente lassen sich bei geeignetem Treiber als Bitmuster ansprechen. Die Zahl der verfügbaren Stellen, Symbole und ihre Zuordnung müssen ermittelt werden. Temperatur und Feuchte ggf. abwechselnd in den kleinen Stellen; ein Prozentzeichen ist auf dem Produktbild nicht belegt. Einheit eindeutig kennzeichnen; veraltete oder ungültige Werte nicht als aktuelle ausgeben.
+
+## Elektrische Randbedingungen
+
+- ESP32-GPIOs sind nicht 5-V-tolerant. Pegel und Pull-ups vor Anschluss messen; ggf. geeignete Pegelanpassung.
+- Nacktes ESP-WROOM-32-Modul benötigt stabile 3,3 V mit ausreichender Stromreserve; USB-DevKit kann einen Regler enthalten. Niemals 5 V direkt am 3,3-V-Pin einspeisen. Gemeinsame Masse, keine unkontrollierte Rückspeisung über GPIO/USB.
+- Original-USB-Versorgung auf Stromreserve, Spannungseinbruch und Wärme bei maximaler Displayhelligkeit, WLAN und Alarm prüfen.
+- LEDs nicht ohne geeignete Strombegrenzung/Treiber anschließen. GPIO-Stromgrenzen, Multiplex-Duty-Cycle, Anoden-/Kathodentyp berücksichtigen.
+- Summer-Typ (aktiv/passiv/Lautsprecher), Spannung und Strom prüfen. Originaltreiber bevorzugen; kein unbekannter Lastanschluss direkt an GPIO.
+- Taster auf Matrix, Widerstandsleiter oder einzelne GPIOs prüfen; Entprellung in Firmware. Boot-Strapping-Pins und Flash-Pins des ESP32 beachten.
+- Platz, Isolation, Zugentlastung und WLAN-Antenne prüfen.
+
+## Messprotokoll (noch leer)
+
+| Signal/Bauteil | Chip/Pin | Spannung/Polarität | Messmethode | Ergebnis |
+|---|---|---|---|---|
+| USB-Eingang | offen | offen | Multimeter | offen |
+| Logikversorgung | offen | offen | Multimeter | offen |
+| Displaycontroller/Bus | offen | offen | Datenblatt/Messung | offen |
+| Digit-/Segmentmapping | offen | offen | Messung/Testmuster | offen |
+| Taster 1–5 | offen | offen | Durchgang/Messung | offen |
+| Summer/Treiber | offen | offen | Sichtprüfung/Messung | offen |
+| Ambientelicht | offen | offen | Sichtprüfung/Messung | offen |
+| RTC/Quarz/Sensor | offen | offen | Sichtprüfung | offen |
+
+## Kaufentscheidung
+
+Erst wenn ein notwendiges Bauteil identifiziert und die günstigste sichere Lösung geprüft wurde, wird Restbudget eingesetzt. Kandidaten: RTC (DS3231), Pegelwandler, Spannungsregler, Treiber, Löt-/Kleinmaterial. Keine dieser Positionen ist bisher als notwendig bestätigt.
+
+Referenz: [GT-ACQI-22WO-Hack](https://spezifisch.codeberg.page/posts/2023-06-20/gt-acqi-22wo-digital-alarm-clock-hack/) mit AiP1640; [Quellcode](https://github.com/spezifisch/esp32-acqi-clock). Nur Vergleichsprojekt, nicht als RUNEAY-Pinout verwenden.
