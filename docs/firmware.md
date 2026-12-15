@@ -1,0 +1,74 @@
+# Firmwarekonzept (ESPHome)
+
+Entwurf, nicht kompiliert oder auf Hardware getestet. Kein flashbares Release, keine erfundenen GPIO-Zuweisungen.
+
+## Architektur
+
+Home Assistant ⇄ lokale ESPHome Native API ⇄ ESP32 ⇄ Original-Displaytreiber, physische Taster, Summer und optional Ambientelicht.
+
+HA konfiguriert Alarmzeiten und liefert Klimadaten. Der ESP32 verarbeitet Uhrzeit, Alarmzustände, Snooze, Tasten, Helligkeit und Display selbst. Kein HA-Automationstrigger als einzige Alarmquelle.
+
+## Geplante Entitäten
+
+| Entität | Typ | Verhalten |
+|---|---|---|
+| Weckzeit 1 / 2 | Time | Lokal gespeichert, in HA les-/schreibbar |
+| Wecker 1 / 2 aktiv | Switch | Lokal gespeichert, unabhängig steuerbar |
+| Snooze-Dauer | Number | Standardvorschlag 10 min, lokal gespeichert |
+| Displayhelligkeit | Number | Lokal einstellbar, Nachtmodus nach Bedarf |
+| Ambientebeleuchtung | Light | Optional, falls Hardware steuerbar |
+| Alarm aktiv | Binary sensor | Aktueller Weckzustand |
+| Alarm stoppen | Button | Aktuellen Weckvorgang beenden |
+| Snooze | Button | Aktuellen Alarm verschieben |
+| Raumtemperatur / Luftfeuchte | Sensor | HA-Import; optional DHT als lokale Quelle |
+| Zeit gültig / HA verbunden | Binary sensor | Optional, Diagnose für Zeit-/Verbindungsstatus |
+
+HA-Sensor-Entity-IDs später konfigurieren, keine Zugangsdaten ins Repo.
+
+## Lokale Wecklogik
+
+Zustände: idle, ringing, snoozed. Beide Alarmzeiten unabhängig speichern. Bei gültiger lokaler Zeit und aktivem Alarm einmal pro geplantem Termin auslösen (Datum/Alarm-ID als Duplikatschutz). Snooze beendet Ton und startet lokale monotone Zeitmessung; Stop beendet Ton und Snooze des betreffenden Weckvorgangs, deaktiviert nicht automatisch den nächsten Tagesalarm. Gleichzeitige Alarme, Wiederholung, Sommerzeitwechsel, Zeitsprünge und Neustarts explizit testen. Maximale Klingeldauer vorsehen. Keine Alarmentscheidung aus ungültiger Zeit. Verhalten bei während Offlinezeit verpasstem Termin und Neustart während Snooze noch festzulegen.
+
+## Zeit und Ausfallsicherheit
+
+SNTP oder HA-Zeit als Synchronisationsquelle, Zeitzone Europe/Berlin. Bei WLAN-/HA-Ausfall und weiter versorgtem Gerät läuft die Uhr lokal weiter, mögliche Drift messen. Automatische API-/WLAN-Verlust-Neustarts deaktivieren. Nach vollständigem Stromverlust ohne gepufferte RTC muss die Zeit neu synchronisiert werden. RTC erst bei nachgewiesenem Bedarf; kein Batteriebetrieb gefordert. Lokale Weckzeit und Aktivierungsstatus nach Stromunterbrechung wiederherstellen und testen.
+
+## YAML-Ansatz (nur Ausschnitt)
+
+```yaml
+datetime:
+  - platform: template
+    id: alarm_1
+    name: "Weckzeit 1"
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value: "06:30:00"
+  - platform: template
+    id: alarm_2
+    name: "Weckzeit 2"
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value: "08:00:00"
+
+wifi:
+  reboot_timeout: 0s
+
+api:
+  reboot_timeout: 0s
+```
+
+Beispielzeiten, keine Nutzerpräferenz. Syntax mit tatsächlich eingesetzter ESPHome-Version validieren. Alarm-Switches zunächst deaktiviert, bis bewusst konfiguriert. Sensorimport mit homeassistant-Plattform; DHT nur optional und nach Identifikation. Zeit, Segmentmapping, Summer, Tasten und konkrete Pins fehlen noch.
+
+## Tasten und Display
+
+Vorschlag für fünf Tasten: Alarm aktivieren/deaktivieren, Helligkeit minus, Helligkeit plus, Stop, Snooze. Tatsächliche Tastenbelegung erst nach Analyse. Uhrzeit groß; kleine Anzeige wechselt bei Bedarf Temperatur und Luftfeuchte mit eindeutiger Einheit. Bei fehlenden HA-Daten letzten Wert als veraltet kennzeichnen oder ausblenden; optional DHT-Fallback. Alarmsymbole und Wochentage nach Segmentmapping.
+
+## Referenzen
+
+- [ESPHome Template DateTime](https://esphome.io/components/datetime/template/)
+- [HA-Sensorimport](https://esphome.io/components/sensor/homeassistant/)
+- [ESPHome Time](https://esphome.io/components/time/)
+- [ESPHome WiFi](https://esphome.io/components/wifi/)
+- [ESPHome Native API](https://esphome.io/components/api/)
