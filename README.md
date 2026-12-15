@@ -44,4 +44,4 @@ Originalgerät nach Lieferung testen, stromlos öffnen, beide Platinenseiten und
 
 - [Vergleichbarer Umbau: Globaltronics GT-ACQI-22WO](https://spezifisch.codeberg.page/posts/2023-06-20/gt-acqi-22wo-digital-alarm-clock-hack/) / [Quellcode](https://github.com/spezifisch/esp32-acqi-clock): Referenz für Wiederverwendung einer LED-Anzeige mit AiP1640; kein Beleg für baugleiche RUNEAY-Hardware.
 - [ESPHome](https://esphome.io/) / [Home Assistant](https://www.home-assistant.io/integrations/esphome/)
-- [RUNEAY-Angebot (ASIN)](https://www.amazon.de/dp/B0HNKFXL85)
+- [RUNEAY – gekauftes Angebot (Amazon)](https://amzn.eu/d/0dI5zGtO) / [ASIN B0HNKFXL85](https://www.amazon.de/dp/B0HNKFXL85)
