@@ -117,6 +117,22 @@ Nächster Schritt: USB/Batterien entfernen, Elko entladen lassen und Spannungsfr
 
 Gemeinsame Steuerleitungen U1/U2 sind plausibel bestätigt; die Zuordnung zu CLK/LE/OE beruht weiter auf dem EJ-Referenzdatenblatt. Zwei gegenläufige Datenverbindungen sind für eine einfache lineare Kaskade unerwartet. Kein belegter Ring, keine bestätigte Datenrichtung; Durchgangsprüfer können auch niederohmige indirekte Pfade melden. Vor der weiteren Busverfolgung stromlos den Messleitungswiderstand ermitteln und stabile Widerstandswerte für U1 P22↔U2 P2, U1 P2↔U2 P22, U1 P2↔U1 P22 sowie U1 P2↔U2 P2 messen. Bei abweichenden Werten oder Polaritätsabhängigkeit Sonden tauschen. Nicht aus dem Piepton allein auf eine direkte Leiterbahn schließen. Kein ESP32, keine Eingriffe, keine neuen Ausgaben.
 
+### Messrunde 5 – Widerstandsmessungen (17.12.2026)
+
+| Messstrecke | Ergebnis (200-Ω-Bereich) |
+|---|---|
+| Messspitzen direkt zusammen | 0,6 Ω |
+| U1 P22 ↔ U2 P2 | 0,6 Ω |
+| U1 P2 ↔ U2 P22 | 0,6 Ω |
+| U1 P2 ↔ U1 P22 | OL |
+| U1 P2 ↔ U2 P2 | OL |
+
+Zwei voneinander verschiedene niederohmige Netze sind damit nachgewiesen: A = U1 P2/U2 P22, B = U1 P22/U2 P2. Die gemessenen 0,6 Ω entsprechen dem Leitungs-/Kontaktreferenzwert. OL bedeutet Überschreitung des gewählten Messbereichs, nicht zwingend unendlichen Widerstand. Richtung und Logikfunktion noch nicht bestätigt; nicht als normaler serieller Ring interpretieren oder einen MCU-Ausgang anschließen.
+
+Herstellerquelle zum exakten HJ-Typ gefunden: [Fuman TC5020HJ](https://www.superchip.cn/front/product_detail?id=33&name=TC5020HJ&pid=4) bezeichnet ihn als 16-Kanal-Konstantstrom-LED-Treiber; detailliertes Handbuch auf Anfrage. Das auf der Seite verlinkte Bild war nicht abrufbar, exakte Pinbelegung weiterhin unbestätigt (bisher EJ-Referenz). Die Produktseite rechtfertigt nun die gesicherte Kanalzahl pro TC5020HJ; vier ICs bieten nominell 64 Ausgänge, Verschaltung offen.
+
+Nächste stromlose Durchgangsprüfungen: U3 P2 ↔ A/B, U3 P22 ↔ A/B (A und B über U1 P2/P22), U3 P2 ↔ U4 P22, U3 P22 ↔ U4 P2. U3-Pin-1 oben rechts, U4-Pin-1 oben links wie auf den Makroaufnahmen. So lässt sich klären, ob U3/U4 die beiden Netze nutzen oder ein separates Paar bilden. Keine zusätzlichen Hardwarekosten.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
