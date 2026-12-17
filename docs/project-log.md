@@ -258,6 +258,16 @@ Keine direkte Masseverbindung der geprüften Schaltkontakte nachgewiesen. Das sc
 
 Nächste stromlose Prüfungen: tatsächliche Schaltkontaktpaare von S5/S8 anhand Durchgang bei Betätigung (gegenüber losgelassen) bestätigen; beide Schaltkontakte je Taster gegen J1 V prüfen und danach prüfen, ob ein Kontakt von S5 mit einem Kontakt von S8 niederohmig verbunden ist (bei beiden Tastern unbetätigt). Entsprechende Tests ggf. für S3/S4/S7 wiederholen. Keine direkte 3,3-V-GPIO-Anbindung ohne sichere Trennung von 4,59-V-Originalschaltung und gemessene Zuordnung. Kein weiterer Kauf.
 
+### Taster – Messrunde 2 (17.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| S5 geprüfter Schaltkontakt ↔ J1 V | Kein Durchgang |
+| S8 geprüfter Schaltkontakt ↔ J1 V | Kein Durchgang |
+| S5 ↔ S8 (geprüfte Kontakte; beide ungedrückt) | Kein Durchgang |
+
+Keine direkte Verbindung der geprüften Kontakte zu VCC oder zueinander festgestellt. Aus diesen Messungen allein folgt nicht, dass alle Kontaktkombinationen unverbunden sind. Ob die tatsächlichen Schaltkontakte beim Betätigen niederohmig werden, ist noch nicht gemeldet. Nächster Schritt: zuerst bei S5/S8 den Widerstand direkt zwischen den beiden Schaltkontakten messen (losgelassen und gedrückt, 200-Ω-Bereich, Leitungsreferenz 0,6 Ω). Falls keine klare Änderung, Makrofotografie der Anschlüsse und ggf. andere tatsächlich schaltende Kontaktpaare suchen. Erst danach weitere Widerstands-/Spannungsmessungen oder Entscheidung zur Anbindung. Keine Ausgaben oder Eingriffe.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
