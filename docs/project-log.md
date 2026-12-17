@@ -31,6 +31,8 @@ Weitere Nahaufnahme: Unter der transparenten Abdeckung ist eine Reihe SMD-LEDs f
 
 QC-PASS-Aufkleber entfernt: keine Schraube darunter sichtbar. Weitere Aufnahme zeigt einen Spalt bzw. Hohlraum im transparenten Ambientelichtbereich; Verbindung zum eigentlichen Gehäuseinneren nicht verifiziert. Keine weiteren Hebelversuche dort empfohlen, solange Rastgeometrie und LED-Platinenlage ungeklärt sind.
 
+Seitliche Fotos: Rückseite und Tastenoberseite erscheinen als zusammenhängende Kunststoffschale ohne erkennbare durchgehende Gehäusefuge. Umlaufende Fuge an der Holzoptik-Front erkennbar. Hypothese: Frontbaugruppe von vorne eingesetzt; Klebung bzw. Clips noch nicht identifiziert. Zunächst vorsichtig an der oberen Frontfuge außerhalb des Tastenbereichs mit dünnem Kunststoffwerkzeug prüfen; bei Ablösung nur der Folie oder starkem Widerstand abbrechen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
