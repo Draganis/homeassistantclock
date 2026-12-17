@@ -172,6 +172,23 @@ Diese gezielten Kontrollmessungen korrigieren die widersprüchlichen älteren Er
 
 Nächste stromlose Prüfungen: U1 P3/P4/P21 jeweils ↔ U3 P3/P4/P21 und U1 P3/P4/P21 jeweils ↔ U4 P3/P4/P21, um gemeinsame Steuerleitungen aller vier Treiber zu bestätigen. Optional J1 C ↔ U1 P3, J1 D ↔ U1 P2, bevor U5-Pins den Netzen zugeordnet werden. 64 Bit seriell als mögliche Ansteuerung, sofern tatsächliches Protokoll und gemeinsamer Bus bestätigt werden; noch keine Signal-Injektion oder ESP32-Verbindung. Keine weiteren Ausgaben.
 
+### Messrunde 8 – gemeinsame Steuerleitungen und J1 (17.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| U1 P3 ↔ U3 P3 | Durchgang |
+| U1 P4 ↔ U3 P4 | Durchgang |
+| U1 P21 ↔ U3 P21 | Durchgang |
+| U1 P3 ↔ U4 P3 | Durchgang |
+| U1 P4 ↔ U4 P4 | Durchgang |
+| U1 P21 ↔ U4 P21 | Durchgang |
+| J1 C ↔ U1 P3 | Kein Durchgang |
+| J1 D ↔ U1 P2 | Kein Durchgang |
+
+Zusammen mit Runde 4 ist für alle vier ICs der gemeinsame Anschluss an die drei Netze P3, P4 und P21 bestätigt. Die lineare Datenkette U1 P22–U2 P2, U2 P22–U3 P2, U3 P22–U4 P2 ist durch die vorherigen Kontrollmessungen plausibel rekonstruiert. Zuordnung CLK/LE/OE und SDI/SDO bleibt auf EJ-Familienreferenz gestützt; exaktes HJ-Datenblatt und Funktionstest offen. Vier Steuersignale für 64 Bit erscheinen realistisch. J1 C und D sind nicht direkt mit den erwarteten Display-CLK/SDI-Pins verbunden; kein bestätigter Displaybus an J1; Programmier- oder Testport-Funktion weiterhin offen.
+
+Nächste stromlose Prüfung: U1 P2, P3, P4 und P21 nacheinander gegen U5-Pins auf Durchgang prüfen; bei keinem Treffer oder mehreren Treffern notieren und ggf. Widerstand/Serienbauteile prüfen. U5-Pin 1 oben links im Makrofoto; Pinzahlen gegen Uhrzeigersinn. Vor eigener Signalausgabe alte MCU elektrisch sicher entkoppeln; Treiberversorgung 4,59 V, Logikpegel weiter nicht verifiziert. Keine Löteingriffe oder neuen Ausgaben beschlossen.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
