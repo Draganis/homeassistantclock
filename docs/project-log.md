@@ -43,13 +43,31 @@ Korrektur nach Rückmeldung des Nutzers: Die entfernte transparente Abdeckung ö
 
 Schrauben befinden sich unter der aufgeklebten Holzoptik-Front und sind erst nach vorsichtigem Ablösen der Front sichtbar. Foto zeigt mindestens zwei Kreuzschlitzschrauben im weißen Segment-/Lichttrennrahmen. Dahinter sind einzelne SMD-LEDs direkt auf einer weißen Platine mit D-Referenzbezeichnungen und Plusmarkierungen sichtbar. Die zuvor vermutete LED-Segmentarchitektur ist damit optisch bestätigt; Treiber, Multiplexing, Pinbelegung, elektrische Verschaltung und Funktion noch unbekannt. Front ist als Schicht/Platte abhebbar und biegsam; nicht knicken, Klebefläche schützen. Gerät stromlos lassen, weitere Schrauben lokalisieren, dann Baugruppe vorsichtig ohne Zug auf Kabel und Kontakte lösen; beide Platinenseiten dokumentieren. Keine zusätzlichen Hardwarekosten gemeldet.
 
+## Vollständige Zerlegung und Platinenbefund
+
+Originalgehäuse, Lichtleiter und weißer optischer Segmentrahmen getrennt; die komplette beidseitig bestückte Hauptplatine liegt frei. Frontseite mit einzelnen SMD-LEDs in Segmentanordnung (plus Symbole/Wochentage); auf der Rückseite LED-Reihe für Ambientelicht. Keine vergossene Chip-on-board-MCU erkennbar. PCB-Siebdruck liest sich vermutlich als DS6681 V1.8_0506, darunter 005 (bitte anhand Makrofoto bestätigen); öffentliche Schaltung bei Suche nach DS6681 nicht gefunden.
+
+| Referenz | Beobachtung / Hypothese |
+|---|---|
+| U1, U2, U3, U4 | Vier ICs im Bereich der Anzeige, getrennte Pinanschlüsse; Funktion und Typ unbekannt, LED-Treiber sind Hypothese |
+| U5 | IC neben USB-C, Quarz-ähnlichem Metallzylinder und BZ1; Haupt-MCU vermutet, Typ offen |
+| BZ1 | Schwarzer Alarmgeber; aktiver/passiver Typ ungeklärt |
+| J1 | Vier unbestückte Durchkontaktierungen nahe USB-C, Aufdruck sieht aus wie G U (oder V) D C; Pinout und Protokoll nicht nachgewiesen (Programmier-/Testport denkbar) |
+| Kondensator | 1000 µF / 10 V erkennbar; Zuordnung zur Versorgung zu messen |
+| S3, S4, S5, S7, S8 | Fünf Taster an PCB-Oberkante; elektrische Verschaltung offen |
+| D98, D99, D101 | Bauteilreferenzen nahe J1/Versorgung, Typ und Funktion noch offen |
+| Batteriekontakte | Auf der Platine; Gehäuse-Innenraum samt Batteriefach und Schraubdomen sichtbar |
+
+Nächster Schritt: Makroaufnahmen von IC-Aufdrucken U1–U5 und J1; Beleuchtung schräg verwenden. Platine auf Beschädigungen, lose leitfähige Teile und Kurzschlüsse kontrollieren. Erst spannungsfrei GND-Kontinuität (z. B. J1 G zum identifizierten Minus des Elkos/Batteriekontakt) und Verbindungen verfolgen. Keine ESP32-Verbindung, keine Signal-Injektion, kein Entfernen von ICs; Spannungen und Signalpegel später bei intakter USB-Versorgung messen. J1 nicht ohne Nachweis als I²C oder USB behandeln. Öffnung gelungen, Originalfunktion nach Zerlegung noch nicht getestet. Kein weiterer Kauf beschlossen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
 - [x] Ausgangsgerät bestellt.
 - [x] Ausgangsgerät erhalten, äußere Sichtprüfung und erste visuelle Funktionsbeobachtungen dokumentiert.
 - [ ] Originalfunktionen testen.
-- [ ] Gerät stromlos öffnen, Fotos/Chipbeschriftungen aufnehmen.
+- [x] Gerät geöffnet, Übersichtsfotos beider Platinenseiten aufgenommen.
+- [ ] Lesbare Makrofotos der IC-Beschriftungen U1–U5 aufnehmen.
 - [ ] Displaycontroller, Spannungen, Tasten, Summer, Platz identifizieren.
 - [ ] Verdrahtungsplan und ggf. notwendige Teile festlegen.
 - [ ] Erste Ziffern mit ESP32 darstellen.
