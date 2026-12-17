@@ -219,6 +219,22 @@ J1 D an U5 P4, C an U5 P3; Zweck offen. Die direkte elektrische Zuordnung ist au
 
 Nächster Schritt: stromlos die Schaltkontakte der fünf mechanischen Taster identifizieren (Durchgang bei Betätigung gegenüber losgelassenem Zustand) und prüfen, ob mindestens die Taster S5 (START/STOP) und S8 (Alarm) eine direkt mit J1 G verbundene Kontaktseite besitzen. Beispielsweise gemeinsame Masse, Tastenmatrix oder Widerstandsleiter möglich. BZ1 und dessen Treiber später separat untersuchen. Keine zusätzlichen Ausgaben gemeldet.
 
+### Taster – Messrunde 1 (17.12.2026)
+
+Stromlose Durchgangsprüfungen gegen J1 G laut Nutzer:
+
+| Taster | Ergebnis |
+|---|---|
+| S5 (LIGHT/SNOOZE / START/STOP) | Keine Masse |
+| S3 (Minus) | Keine Masse |
+| S4 (Plus) | Keine Masse |
+| S7 (SET) | Keine Masse |
+| S8 (Alarm) | Keine Masse |
+
+Keine direkte Masseverbindung der geprüften Schaltkontakte nachgewiesen. Das schließt einen indirekten Massepfad, einen an Versorgung liegenden gemeinsamen Kontakt, eine Scan-/Matrix-Schaltung oder Widerstandsleiter nicht aus. Originale Tastenfunktionszuordnung teilweise aus Gehäuse/Siebdruck abgeleitet, Alarm-Stop-Funktion noch nicht praktisch getestet.
+
+Nächste stromlose Prüfungen: tatsächliche Schaltkontaktpaare von S5/S8 anhand Durchgang bei Betätigung (gegenüber losgelassen) bestätigen; beide Schaltkontakte je Taster gegen J1 V prüfen und danach prüfen, ob ein Kontakt von S5 mit einem Kontakt von S8 niederohmig verbunden ist (bei beiden Tastern unbetätigt). Entsprechende Tests ggf. für S3/S4/S7 wiederholen. Keine direkte 3,3-V-GPIO-Anbindung ohne sichere Trennung von 4,59-V-Originalschaltung und gemessene Zuordnung. Kein weiterer Kauf.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
