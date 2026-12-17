@@ -33,6 +33,8 @@ QC-PASS-Aufkleber entfernt: keine Schraube darunter sichtbar. Weitere Aufnahme z
 
 Seitliche Fotos: Rückseite und Tastenoberseite erscheinen als zusammenhängende Kunststoffschale ohne erkennbare durchgehende Gehäusefuge. Umlaufende Fuge an der Holzoptik-Front erkennbar. Hypothese: Frontbaugruppe von vorne eingesetzt; Klebung bzw. Clips noch nicht identifiziert. Zunächst vorsichtig an der oberen Frontfuge außerhalb des Tastenbereichs mit dünnem Kunststoffwerkzeug prüfen; bei Ablösung nur der Folie oder starkem Widerstand abbrechen.
 
+Nutzer bestätigt: Holzoptikfront ist eine starre Platte, keine Folie; sie lässt sich bisher nicht lösen. Rückseitiger Korpus scheint mit dem transparenten Kunststoffteil verklebt zu sein (Verklebung/Verschweißung nicht verifiziert). Als optionaler nächster reversibler Versuch nur handwarme, gleichmäßige Erwärmung der stromlosen rückseitigen Fuge mit normalem Föhn; bei unverändertem Widerstand abbrechen. Keine Lösungsmittel, keine aggressive Wärme, keine blinden Schnitte. Gezielte Öffnung mit kosmetischen Schäden nur nach Entscheidung und soweit sicher möglich.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
