@@ -80,6 +80,18 @@ J1 G und U1 Pin 1 sind damit als gemeinsame Masse plausibel bestätigt (Kontinui
 
 Nächste stromlose Durchgangsprüfungen: J1 V ↔ Elko-Plus; U1 Pin 24 ↔ Elko-Plus; U1 Pin 24 ↔ U2 Pin 24 (Pin 24 jeweils gegenüber Pin 1 am gleichen Chipende, U2 laut Makrofoto unten rechts). Danach anhand der Ergebnisse sichere größere Messpunkte für DC-Spannung auswählen. J1 V nicht als bestätigte Versorgung behandeln. ESP32 weiterhin nicht angeschlossen. Keine neue Ausgabe gemeldet.
 
+### Messrunde 2 – Versorgung (17.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| J1 V ↔ Elko-Plus | Durchgang |
+| U1 Pin 24 ↔ Elko-Plus | Kein Durchgang |
+| U1 Pin 24 ↔ U2 Pin 24 | Durchgang |
+
+J1 V ist mit Elko-Plus verbunden, J1 G mit Elko-Minus (Runde 1). U1/U2 Pin 24 sind untereinander verbunden, jedoch nicht mit dem Elko-Plus als direkte Verbindung nachweisbar. Ein separater Logikversorgungszweig bzw. ein Serienbauteil ist plausibel. Spannungen und die Rolle von Pin 24 bleiben offen; kein Nachweis eines Spannungsreglers.
+
+Nächster Schritt: stromlos prüfen, ob eines der beiden Pads von C1 mit U1 Pin 24 Durchgang hat; ggf. dieses Pad als größeren, bestätigten Messpunkt verwenden. Danach Platine auf isolierender Unterlage mit Original-5-V-USB versorgen (keine Batterien/ESP32), DC-Spannung mit schwarzer Sonde an bestätigtem J1 G messen: J1 V, U1 Pin 24 (bevorzugt bestätigtes größeres Pad). Kurzschlüsse zwischen IC-Pins vermeiden. Messung bei laufender Anzeige; Originalfunktion nach Zerlegung ebenfalls beobachten. Keine Signal-Injektion.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
