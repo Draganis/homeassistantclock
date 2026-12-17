@@ -6,10 +6,24 @@ Ziel: Smartphone-Wecker durch HA-steuerbaren klassischen Digitalwecker ersetzen.
 
 RUNEAY bestellt: 13,49 EUR, [Amazon-Link](https://amzn.eu/d/0dI5zGtO), ASIN B0HNKFXL85. ESP-WROOM-32, DHT, Jumperkabel und USB-Versorgung vorhanden. Kein weiterer Kauf beschlossen. Restbudget 16,51 EUR vor ggf. noch offenen Versandkosten. Displayansteuerung über Segmente vermutet, nicht bestätigt.
 
+## 2026-12-17 – Gerät erhalten, erste Sicht- und Funktionsprüfung
+
+Vier Außenaufnahmen und zwei Videos zeigen das Originalgerät im Betrieb; keine Innenaufnahmen oder elektrischen Messungen. USB-C-Eingang am Gehäuse mit 5 V / 1 A beschriftet (Nennangabe, kein gemessener Verbrauch). Batteriefach 3 × AAA. Physische Tasten (von links bei Blick auf die Front): Alarmsymbol, SET, +, −, LIGHT/SNOOZE. Rückseite mit DST-/Sonnensymbol und Aussparung; genaue Funktion offen. Keine offensichtlichen Schrauben auf den gezeigten Außenflächen; Befestigung der Front und Gehäuseclips unbekannt.
+
+Visuelle Beobachtungen:
+- Front: Holzoptik, vier große 7-Segment-Stellen, Doppelpunkt, zwei kleinere Ziffern mit °C, Wochentage MON–SUN (ausgewählter Tag grün, übrige weiß), grünes Ambientelicht an der Unterkante.
+- IMG_3715.mp4 (120,5 s): 0:00 und 23 °C am Anfang, L03 um 00:13 (wahrscheinlich Einstellung), vier Stellen im Datums-/Einstellmenü um 00:40, 7:00 mit Alarm-1-Symbol um 01:07, dAYS um 01:33. Die Originalanzeige kann einige Buchstaben über Segmentmuster darstellen.
+- IMG_3716.mp4 (72,1 s): Ambientelicht zunächst grün; ab ca. 00:14 aus, während Uhr und Temperatur weiter angezeigt werden. Uhrzeit im Verlauf 7:19 → 7:20. Doppelpunkt in Stichproben an/aus.
+- Audio wurde nicht ausgewertet; Klingeln, tatsächliche Snooze-/Stop-Funktion und Verhalten nach Stromverlust noch nicht verifiziert.
+- Ein Prozentzeichen ist nicht sichtbar. Für Feuchteanzeige muss später ein eindeutiges Segment-/Einheitenkonzept gefunden werden; ggf. rH im Wechsel mit Wert, °C nur bei Temperatur.
+
+Nächster Schritt: restliche Originalfunktionen prüfen, USB trennen, Batterien entfernen, Gehäuse vorsichtig auf versteckte Schrauben/Clips/Fuge prüfen; nicht an der Displayfolie hebeln. Platinenfotos beider Seiten, Chipaufdrucke, Kabel/Steckverbinder und Platz für vorhandenen ESP-WROOM-32 dokumentieren. Budget unverändert 13,49 EUR bekannt, 16,51 EUR Rest vor ggf. Versand. Kein neuer Kauf beschlossen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
 - [x] Ausgangsgerät bestellt.
+- [x] Ausgangsgerät erhalten, äußere Sichtprüfung und erste visuelle Funktionsbeobachtungen dokumentiert.
 - [ ] Originalfunktionen testen.
 - [ ] Gerät stromlos öffnen, Fotos/Chipbeschriftungen aufnehmen.
 - [ ] Displaycontroller, Spannungen, Tasten, Summer, Platz identifizieren.
