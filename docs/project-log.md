@@ -37,6 +37,8 @@ Nutzer bestätigt: Holzoptikfront ist eine starre Platte, keine Folie; sie läss
 
 Transparentes Ambientelichtteil nach invasiverem Öffnungsversuch vollständig abgenommen. Foto zeigt weiße Rückstände/Beschädigungen an dessen Verbindungsrändern, freiliegende SMD-LED-Leiste und Spalt zwischen der Rückschale und der Displaybaugruppe. Abdeckung weitgehend in Form; Wiederverwendung erst prüfen. Elektronikzustand nicht getestet. Als Nächstes durch den Spalt nach verbleibenden Befestigungen, Kabeln und Batteriekontakten schauen, bevor die Rückschale weiter bewegt wird. Keine zusätzlichen Ausgaben gemeldet.
 
+Korrektur nach Rückmeldung des Nutzers: Die entfernte transparente Abdeckung öffnet lediglich den Ambientelichtbereich. Das eigentliche Elektronikgehäuse ist weiterhin geschlossen; Displayfront nicht lösbar. Der zuvor sichtbare Spalt ist kein bestätigter Zugang zur Elektronik. Öffnungsmethode weiterhin unbekannt. Keine Leiterbahnen oder Elektronik freigelegt; keine blinden Schnitte durch die Rückwand.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
