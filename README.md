@@ -2,7 +2,7 @@
 
 Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker mit Home-Assistant-Anbindung. Ziel: vorhandenes Gehäuse, Segmentanzeige, Tasten, Summer und möglichst die Originalelektronik weiterverwenden.
 
-**Stand: 17.12.2026 – Wecker erfolgreich geöffnet, Platine liegt frei. Erste Bauteilidentifikation begonnen, elektrische Messungen und Firmware noch offen.**
+**Stand: 17.12.2026 – Wecker geöffnet; vier TC5020HJ-LED-Treiber auf der Platine identifiziert. Elektrische Messungen, Busbelegung und Firmware noch offen.**
 
 ## Anforderungen
 
@@ -38,7 +38,7 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Nächster Schritt
 
-IC-Aufdrucke U1–U5 als Makrofotos erfassen, Platine auf Schäden prüfen und Versorgung sowie Displayansteuerung identifizieren (Originalfunktionen nach Zerlegung noch nicht erneut getestet). Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+Platine auf Schäden prüfen, GND und Versorgung der identifizierten LED-Treiber per Multimeter zuordnen und Busverschaltung ermitteln (Originalfunktionen nach Zerlegung noch nicht erneut getestet). Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
 
 ## Referenzen
 
