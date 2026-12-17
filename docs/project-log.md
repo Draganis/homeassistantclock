@@ -35,6 +35,8 @@ Seitliche Fotos: Rückseite und Tastenoberseite erscheinen als zusammenhängende
 
 Nutzer bestätigt: Holzoptikfront ist eine starre Platte, keine Folie; sie lässt sich bisher nicht lösen. Rückseitiger Korpus scheint mit dem transparenten Kunststoffteil verklebt zu sein (Verklebung/Verschweißung nicht verifiziert). Als optionaler nächster reversibler Versuch nur handwarme, gleichmäßige Erwärmung der stromlosen rückseitigen Fuge mit normalem Föhn; bei unverändertem Widerstand abbrechen. Keine Lösungsmittel, keine aggressive Wärme, keine blinden Schnitte. Gezielte Öffnung mit kosmetischen Schäden nur nach Entscheidung und soweit sicher möglich.
 
+Transparentes Ambientelichtteil nach invasiverem Öffnungsversuch vollständig abgenommen. Foto zeigt weiße Rückstände/Beschädigungen an dessen Verbindungsrändern, freiliegende SMD-LED-Leiste und Spalt zwischen der Rückschale und der Displaybaugruppe. Abdeckung weitgehend in Form; Wiederverwendung erst prüfen. Elektronikzustand nicht getestet. Als Nächstes durch den Spalt nach verbleibenden Befestigungen, Kabeln und Batteriekontakten schauen, bevor die Rückschale weiter bewegt wird. Keine zusätzlichen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
