@@ -212,6 +212,21 @@ Zusammen mit Runde 4 ist für alle vier ICs der gemeinsame Anschluss an die drei
 
 Nächste stromlose Prüfung: U1 P2, P3, P4 und P21 nacheinander gegen U5-Pins auf Durchgang prüfen; bei keinem Treffer oder mehreren Treffern notieren und ggf. Widerstand/Serienbauteile prüfen. U5-Pin 1 oben links im Makrofoto; Pinzahlen gegen Uhrzeigersinn. Vor eigener Signalausgabe alte MCU elektrisch sicher entkoppeln; Treiberversorgung 4,59 V, Logikpegel weiter nicht verifiziert. Keine Löteingriffe oder neuen Ausgaben beschlossen.
 
+### Messrunde 9 – U5-Anschlüsse (17.12.2026)
+
+Vom Nutzer gemeldete Durchgangsverbindungen:
+
+| Messstrecke | Ergebnis |
+|---|---|
+| J1 D ↔ U5 P4 | Durchgang |
+| J1 C ↔ U5 P3 | Durchgang |
+| U1 P2 ↔ U5 P5 | Durchgang |
+| U1 P3 ↔ U5 P20 | Durchgang |
+| U1 P21 ↔ U5 P9 | Durchgang |
+| U1 P4 ↔ U5 | Noch kein Ergebnis gemeldet |
+
+J1 D/C enden an anderen U5-Pins als die ermittelten Display-Daten-/Taktleitungen. J1 ist somit nicht als direkter Displaybus belegt; Test-/Programmierfunktion bleibt Hypothese. Mutmaßliche U5-Busbelegung auf Basis der EJ-Referenz: P5 SDI, P20 CLK, P9 OE, LE noch offen. Nächster Schritt: U1 P4 gegen alle U5-Pins prüfen; bei fehlendem Durchgang mögliche Serienwiderstände oder alternative Beschaltung untersuchen. Keine Entkopplung oder Signaleinspeisung vor vollständiger Belegung und Pegelprüfung; Original-Taster, Summer und Ambientebeleuchtung sollen später ebenfalls untersucht werden. Keine zusätzlichen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
