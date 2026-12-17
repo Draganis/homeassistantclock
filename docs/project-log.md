@@ -171,6 +171,17 @@ Drittes plausibles niederohmiges Netz C = U3 P22/U4 P2; direkte Verbindung mit O
 
 Nächste stromlose Prüfungen: U4 P22 gegenüber A/B, U1 P3/P4/P21 jeweils gegenüber U3 P3/P4/P21 und U3 P3/P4/P21 jeweils gegenüber U4 P3/P4/P21. So klären wir, ob sich alle vier dieselben mutmaßlichen CLK-/LE-/OE-Leitungen teilen. Weiterhin keine Signale einspeisen; Bus- und Treiberbelegung noch nicht vollständig verifiziert. Keine neuen Ausgaben.
 
+### Messrunde 7 – zusätzliche Datenverbindungen (17.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| U1 P2 ↔ U4 P22 | Durchgang |
+| U3 P22 ↔ U4 P2 | Durchgang |
+| U3 P2 ↔ U2 P22 | Durchgang |
+| U1 P22 ↔ U2 P2 | Durchgang |
+
+Die vier Beziehungen sind mit einem geschlossenen Pfad U1 P22–U2 P2, U2 P22–U3 P2, U3 P22–U4 P2, U4 P22–U1 P2 vereinbar. ABER: Runde 5 hatte U1 P2↔U2 P22 mit 0,6 Ω dokumentiert, während Runde 6 U3 P2↔U1 P2 und U3 P2↔U4 P22 ohne Durchgang meldete. Bei echten direkten Verbindungen wären diese Messungen nicht gleichzeitig möglich. Kein bestätigter Ring und keine bestätigte normale Kaskade. Pinzählung, Messkontakt und stabile Widerstandswerte erneut prüfen. Insbesondere U1 P2↔U2 P22, U2 P22↔U3 P2, U4 P22↔U1 P2 und U1 P2↔U3 P2 im 200-Ω-Bereich (Referenz 0,6 Ω). Unverändert stromlos; erst nach Auflösung des Widerspruchs weitere Busprüfung/Entkopplung planen. Keine zusätzlichen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
