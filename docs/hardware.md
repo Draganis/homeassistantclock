@@ -1,10 +1,20 @@
 # Hardwareanalyse und Umbauplan
 
-Stand 15.12.2026: Gerät bestellt; keine Messungen durchgeführt. Alle Controller, Pinbelegungen und Spannungen des RUNEAY sind offen.
+Stand 17.12.2026: Gerät erhalten; äußere Sicht- und erste Funktionsprüfung dokumentiert, keine elektrischen Messungen durchgeführt. Alle Controller, Pinbelegungen und Spannungen des RUNEAY sind offen.
 
 ## Ausgangsgerät
 
 [RUNEAY Digital-Holzwecker](https://amzn.eu/d/0dI5zGtO), ASIN B0HNKFXL85, 13,49 EUR. Laut Angebot: LED-Segmentanzeige, 12/24 h, Temperatur in °C/°F, zwei Weckzeiten, USB-Stromversorgung oder drei AAA-Batterien. Produktbild: vier große Uhrzeitziffern, zwei kleine numerische Stellen, Wochentage, Alarmsymbole, DST, grüne Ambientebeleuchtung, fünf obenliegende Bedienelemente. Anzahl Helligkeitsstufen widersprüchlich (Titel drei, Beschreibung vier). Maße im Angebot nicht eindeutig; nachmessen. Keine verifizierte Snooze-/Stop-Belegung und keine Platinenbilder. Kein natives WLAN laut Angebot.
+
+## Bestätigte Beobachtungen am gelieferten Gerät (17.12.2026)
+
+- USB-C, Gehäuseaufdruck 5 V / 1 A; Batteriefach für drei AAA. Tatsächlicher Strombedarf unbekannt.
+- Tasten von vorne links nach rechts: Alarmsymbol, SET, +, −, LIGHT/SNOOZE. Separate Stop-Funktion könnte auf Alarm-Taste gelegt werden; originale Funktion noch zu testen.
+- Vier große 7-Segment-Stellen (führende Null unterdrückt), Doppelpunkt, zwei kleine Stellen (23 °C beobachtet), Wochentage mit grüner Hervorhebung, Alarm-1-Symbol. Im Menü sind auch L03 und dAYS sichtbar. Kein Prozentzeichen nachgewiesen.
+- Untere grüne Ambientebeleuchtung kann erlöschen, ohne die Uhrzeitanzeige abzuschalten (IMG_3716.mp4); elektrische Trennung noch unbekannt.
+- Auf Fotos keine offensichtlichen Schrauben. Rückseitige Aussparung und DST-/Sonnenmarkierung vorhanden; Funktion und Befestigung unbekannt. Gehäuse nicht gewaltsam öffnen, Holzoptik-Front nicht abziehen.
+
+Details mit Video-Zeitmarken im [Projektlog](project-log.md). Keine Fotos oder Videos im öffentlichen Repo veröffentlicht.
 
 ## Inventar
 
