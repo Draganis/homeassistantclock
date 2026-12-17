@@ -105,6 +105,18 @@ Damit ist C1 links (Orientierung gemäß Vorderansicht der U1-Makroaufnahme) als
 
 Nächster Schritt: USB/Batterien entfernen, Elko entladen lassen und Spannungsfreiheit kontrollieren. Nach der vorläufigen EJ-Pinbelegung U1↔U2 Pins 3↔3 (CLK), 4↔4 (LE), 21↔21 (OE), 22↔2 sowie 2↔22 (mögliche SDO/SDI-Kaskade) per Durchgang prüfen. U1 Pin 1 liegt oben links, U2 Pin 1 oben rechts in den jeweiligen Makrofotos. Noch kein Löten, keine Signal-Injektion. Keine zusätzlichen Ausgaben gemeldet.
 
+### Messrunde 4 – Steuerleitungen U1/U2 (17.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| U1 Pin 3 ↔ U2 Pin 3 (mutmaßlich CLK) | Durchgang |
+| U1 Pin 4 ↔ U2 Pin 4 (mutmaßlich LE) | Durchgang |
+| U1 Pin 21 ↔ U2 Pin 21 (mutmaßlich OE) | Durchgang |
+| U1 Pin 22 ↔ U2 Pin 2 (mutmaßlich SDO→SDI) | Durchgang |
+| U1 Pin 2 ↔ U2 Pin 22 (mutmaßlich SDI←SDO) | Durchgang |
+
+Gemeinsame Steuerleitungen U1/U2 sind plausibel bestätigt; die Zuordnung zu CLK/LE/OE beruht weiter auf dem EJ-Referenzdatenblatt. Zwei gegenläufige Datenverbindungen sind für eine einfache lineare Kaskade unerwartet. Kein belegter Ring, keine bestätigte Datenrichtung; Durchgangsprüfer können auch niederohmige indirekte Pfade melden. Vor der weiteren Busverfolgung stromlos den Messleitungswiderstand ermitteln und stabile Widerstandswerte für U1 P22↔U2 P2, U1 P2↔U2 P22, U1 P2↔U1 P22 sowie U1 P2↔U2 P2 messen. Bei abweichenden Werten oder Polaritätsabhängigkeit Sonden tauschen. Nicht aus dem Piepton allein auf eine direkte Leiterbahn schließen. Kein ESP32, keine Eingriffe, keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
