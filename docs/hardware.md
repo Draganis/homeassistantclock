@@ -1,6 +1,6 @@
 # Hardwareanalyse und Umbauplan
 
-Stand 17.12.2026: Gerät erhalten; äußere Sicht- und erste Funktionsprüfung dokumentiert, keine elektrischen Messungen durchgeführt. Alle Controller, Pinbelegungen und Spannungen des RUNEAY sind offen.
+Stand 17.12.2026: Gerät zerlegt, U1–U4 als TC5020HJ identifiziert; elektrische Messungen, konkrete Pinbelegung und Spannungen noch offen.
 
 ## Ausgangsgerät
 
@@ -22,20 +22,49 @@ Schrauben befinden sich unter der aufgeklebten Holzoptik-Front und sind erst nac
 
 ## Vollständige Zerlegung und Platinenbefund
 
-Originalgehäuse, Lichtleiter und weißer optischer Segmentrahmen getrennt; die komplette beidseitig bestückte Hauptplatine liegt frei. Frontseite mit einzelnen SMD-LEDs in Segmentanordnung (plus Symbole/Wochentage); auf der Rückseite LED-Reihe für Ambientelicht. Keine vergossene Chip-on-board-MCU erkennbar. PCB-Siebdruck liest sich vermutlich als DS6681 V1.8_0506, darunter 005 (bitte anhand Makrofoto bestätigen); öffentliche Schaltung bei Suche nach DS6681 nicht gefunden.
+Originalgehäuse, Lichtleiter und weißer optischer Segmentrahmen getrennt; die komplette beidseitig bestückte Hauptplatine liegt frei. Frontseite mit einzelnen SMD-LEDs in Segmentanordnung (plus Symbole/Wochentage); auf der Rückseite LED-Reihe für Ambientelicht. Keine vergossene Chip-on-board-MCU erkennbar. PCB-Siebdruck laut Nutzer OS6681 V1.8_0506 (vorher als DS6681 gelesen), darunter 005.
 
 | Referenz | Beobachtung / Hypothese |
 |---|---|
-| U1, U2, U3, U4 | Vier ICs im Bereich der Anzeige, getrennte Pinanschlüsse; Funktion und Typ unbekannt, LED-Treiber sind Hypothese |
+| U1, U2, U3, U4 | Vier TC5020HJ-LED-Treiber (Makrofotos und Teilekatalog); Beschaltung offen |
 | U5 | IC neben USB-C, Quarz-ähnlichem Metallzylinder und BZ1; Haupt-MCU vermutet, Typ offen |
 | BZ1 | Schwarzer Alarmgeber; aktiver/passiver Typ ungeklärt |
-| J1 | Vier unbestückte Durchkontaktierungen nahe USB-C, Aufdruck sieht aus wie G U (oder V) D C; Pinout und Protokoll nicht nachgewiesen (Programmier-/Testport denkbar) |
+| J1 | Vier unbestückte Durchkontaktierungen nahe USB-C, Nutzer meldet GVOC; Makrofoto lässt auch G V D C zu; Pinout und Protokoll nicht nachgewiesen (Programmier-/Testport denkbar) |
 | Kondensator | 1000 µF / 10 V erkennbar; Zuordnung zur Versorgung zu messen |
 | S3, S4, S5, S7, S8 | Fünf Taster an PCB-Oberkante; elektrische Verschaltung offen |
 | D98, D99, D101 | Bauteilreferenzen nahe J1/Versorgung, Typ und Funktion noch offen |
 | Batteriekontakte | Auf der Platine; Gehäuse-Innenraum samt Batteriefach und Schraubdomen sichtbar |
 
 Nächster Schritt: Makroaufnahmen von IC-Aufdrucken U1–U5 und J1; Beleuchtung schräg verwenden. Platine auf Beschädigungen, lose leitfähige Teile und Kurzschlüsse kontrollieren. Erst spannungsfrei GND-Kontinuität (z. B. J1 G zum identifizierten Minus des Elkos/Batteriekontakt) und Verbindungen verfolgen. Keine ESP32-Verbindung, keine Signal-Injektion, kein Entfernen von ICs; Spannungen und Signalpegel später bei intakter USB-Versorgung messen. J1 nicht ohne Nachweis als I²C oder USB behandeln. Öffnung gelungen, Originalfunktion nach Zerlegung noch nicht getestet. Kein weiterer Kauf beschlossen.
+
+## IC-Identifikation und Messplan (17.12.2026)
+
+- Platinenaufdruck laut Nutzer: `OS6681 V1.8_0506`. In vorherigen Fotos als DS6681 gelesen; Schreibweise nicht für eine Pinout-Zuordnung verwenden.
+- Makrofotos: U1–U4 tragen `TC5020HJ` (SSOP-24). [JLCPCB-Teilekatalog](https://jlcpcb.com/partdetail/Shenzhen_FumanElec-TC5020HJ/C55019886) identifiziert den exakten Typ als LED-Treiber von Fuman. Ein spezifisches HJ-Datenblatt wurde bislang nicht gefunden. Das [TC5020EJ-Datenblatt der verwandten Familie](https://www.chipsourcetek.com/DataSheet/TC5020EJ.pdf) beschreibt 16 Konstantstromausgänge, serielles Schieberegister, Latch, OE und SDO für Kaskadierung. Vier Bausteine könnten daher 64 Treiberkanäle liefern; tatsächliche Beschaltung und HJ-Pinkompatibilität bleiben zu messen.
+- U5: kein lesbarer Aufdruck auf dem Makrofoto; Hauptcontroller-Hypothese bleibt offen. Austausch/Flashen der Original-MCU nicht vorausgesetzt.
+- J1: Nutzer meldet `GVOC`, Makrofoto lässt auch die Lesart `G V D C` zu. GND/Versorgung/Data/Clock sind nur Arbeitshypothesen; ebenso könnte es ein Programmier- oder Testanschluss sein. Kein Anschluss an ESP32 vor Identifikation.
+
+### Vorläufige Referenzbelegung – nur TC5020EJ, nicht verifiziert für TC5020HJ
+
+| Pin | Signal | Funktion |
+|---|---|---|
+| 1 | GND | Masse |
+| 2 | SDI | Serielle Daten hinein |
+| 3 | CLK | Schiebetakt |
+| 4 | LE | Latch |
+| 5–20 | OUT0–15 | LED-Stromsenken |
+| 21 | OE (aktiv Low) | Ausgangsfreigabe / mögliche PWM-Helligkeit |
+| 22 | SDO | Serielle Daten hinaus |
+| 23 | REXT | Externer Stromeinstellwiderstand |
+| 24 | VDD | Logikversorgung |
+
+Orientierung: bei Draufsicht Pin 1 an der Chip-/PCB-Markierung, Nummerierung gegen den Uhrzeigersinn. U1-Makrofoto: Pin 1 oben links, Pin 24 oben rechts. Erst ohne USB/Batterien, Elko entladen lassen und Spannungsfreiheit messen; dann Platine auf Kurzschlüsse/lose Metallteile prüfen. Erste Durchgangsmessungen (ohne ESP32):
+
+1. J1 G ↔ Minuspol Elko / P− identifizieren.
+2. J1 G ↔ U1 Pin 1.
+3. J1 V ↔ U1 Pin 24 (kein Durchgang wäre ebenfalls wertvolle Information).
+
+Danach bei bestätigter Referenzbelegung gemeinsame Leitungen CLK/LE/OE und mögliche SDI/SDO-Kaskadierung U1–U4 prüfen; J1 D/C nachverfolgen. Erst später Logikversorgung und Signalpegel messen. ESP32 nicht an 5-V-Logik anschließen; Originalcontroller vor eigener Signalausgabe sicher elektrisch entkoppeln. Möglicherweise reichen vier GPIO-Signale nach Kaskadennachweis; weder dies noch direkte 3,3-V-Kompatibilität ist bisher nachgewiesen. Keine zusätzlichen Käufe, keine Löt-/Trennarbeiten für diese Messphase.
 
 ## Inventar
 
@@ -45,7 +74,7 @@ ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (T
 
 1. Originalfunktion mit USB testen: Uhrzeit, beide Alarme, Alarm aus, Snooze, Helligkeit, Wochentage, Temperatur, Licht, Verhalten nach USB-Unterbrechung.
 2. USB und Batterien entfernen; Gehäuse schonend öffnen. Übersichtsfotos beider Platinenseiten, Steckverbinder, Chipaufdrucke, Tasten, Summer, Sensor, Stromversorgung. Gehäuseinnenmaße und ESP32-Abmessungen erfassen.
-3. Controller identifizieren; Datenblätter und Schaltung prüfen. Spannungsfrei Durchgang messen und GND/Versorgung zuordnen. Danach, sofern sicher möglich, mit USB versorgt Spannungen und Signalpegel messen. Multimeter/Logikanalysator-Verfügbarkeit offen.
+3. Controller identifizieren; Datenblätter und Schaltung prüfen. Spannungsfrei Durchgang messen und GND/Versorgung zuordnen. Danach, sofern sicher möglich, mit USB versorgt Spannungen und Signalpegel messen. Multimeter vorhanden; Logikanalysator-Verfügbarkeit offen.
 4. Signale beobachten, bevor alte MCU entkoppelt wird. Falls nötig geeigneten, spannungskompatiblen Logikanalysator verwenden. Keine unbekannten Leitungen an GPIO anschließen.
 5. Möglichst reversible Entkopplung des alten Controllers planen (kein gleichzeitiges Treiben desselben Busses). Erst nach dokumentierter Prüfung löten oder Leiterbahnen trennen.
 
@@ -53,7 +82,7 @@ ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (T
 
 | Variante | Vorgehen | Status |
 |---|---|---|
-| TM1637, TM1640/AiP1640, TM1638, HT16K33 oder vergleichbarer separater LED-Treiber | Bus identifizieren, Originaltreiber übernehmen, Protokoll und Segmentmapping prüfen | Hypothese |
+| TC5020HJ (U1–U4) | Originaltreiber übernehmen, Schieberegister-Bus, Pinout und Segmentmapping prüfen | Typ identifiziert; genaue Beschaltung offen |
 | Direkte multiplexierte Ansteuerung durch Original-MCU | Gemeinsame Segment- und Digit-Leitungen, Polarität, Strombegrenzung, Timing und Treiber ermitteln; ggf. externe Treiber | Hypothese |
 | Chip-on-board / proprietärer Controller | Leiterbahnen und Signale rekonstruieren, Aufwand vor Eingriff bewerten | Hypothese |
 
