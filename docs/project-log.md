@@ -227,6 +227,21 @@ Vom Nutzer gemeldete Durchgangsverbindungen:
 
 J1 D/C enden an anderen U5-Pins als die ermittelten Display-Daten-/Taktleitungen. J1 ist somit nicht als direkter Displaybus belegt; Test-/Programmierfunktion bleibt Hypothese. Mutmaßliche U5-Busbelegung auf Basis der EJ-Referenz: P5 SDI, P20 CLK, P9 OE, LE noch offen. Nächster Schritt: U1 P4 gegen alle U5-Pins prüfen; bei fehlendem Durchgang mögliche Serienwiderstände oder alternative Beschaltung untersuchen. Keine Entkopplung oder Signaleinspeisung vor vollständiger Belegung und Pegelprüfung; Original-Taster, Summer und Ambientebeleuchtung sollen später ebenfalls untersucht werden. Keine zusätzlichen Ausgaben gemeldet.
 
+### Messrunde 9 – Abschluss U5-Displaybus (17.12.2026)
+
+Nachtrag: U1 P4 ↔ U5 P21: Durchgang (Nutzermeldung). Die vier mutmaßlichen Display-Steuernetze sind nun bis U5 verfolgt:
+
+| Referenzsignal (EJ-Familie) | U5 | LED-Treiber |
+|---|---|---|
+| SDI | P5 | U1 P2 |
+| CLK | P20 | P3 aller vier ICs |
+| LE | P21 | P4 aller vier ICs |
+| OE (aktiv Low laut EJ) | P9 | P21 aller vier ICs |
+
+J1 D an U5 P4, C an U5 P3; Zweck offen. Die direkte elektrische Zuordnung ist aus den Durchgangsmessungen plausibel bestätigt, Signalrichtung, exakte HJ-Funktion und elektrisches Protokoll bleiben unbestätigt. U5 nicht auslöten, Versorgung nicht kappen und GPIOs nicht anschließen; weitere benötigte Funktionen am Originalcontroller sowie Versorgungs- und Pegelbedingungen zuerst untersuchen.
+
+Nächster Schritt: stromlos die Schaltkontakte der fünf mechanischen Taster identifizieren (Durchgang bei Betätigung gegenüber losgelassenem Zustand) und prüfen, ob mindestens die Taster S5 (START/STOP) und S8 (Alarm) eine direkt mit J1 G verbundene Kontaktseite besitzen. Beispielsweise gemeinsame Masse, Tastenmatrix oder Widerstandsleiter möglich. BZ1 und dessen Treiber später separat untersuchen. Keine zusätzlichen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
