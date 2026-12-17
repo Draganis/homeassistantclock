@@ -19,6 +19,10 @@ Visuelle Beobachtungen:
 
 Nächster Schritt: restliche Originalfunktionen prüfen, USB trennen, Batterien entfernen, Gehäuse vorsichtig auf versteckte Schrauben/Clips/Fuge prüfen; nicht an der Displayfolie hebeln. Platinenfotos beider Seiten, Chipaufdrucke, Kabel/Steckverbinder und Platz für vorhandenen ESP-WROOM-32 dokumentieren. Budget unverändert 13,49 EUR bekannt, 16,51 EUR Rest vor ggf. Versand. Kein neuer Kauf beschlossen.
 
+### Nachtrag – Werkzeugbestand und Alarmtest (17.12.2026)
+
+Multimeter und Lötkolben sind vorhanden; keine Beschaffung nötig. Laut Nutzer hat der Originalalarm beim bisherigen Test nicht ausgelöst. Ursache unbekannt (u. a. Alarmaktivierung, Tagesauswahl, bereits vergangene Weckzeit oder Alarmgeber noch zu prüfen); kein belegter Hardwaredefekt. Akustischen Test später außerhalb der Arbeit nachholen: Alarm bewusst aktivieren, passenden Wochentag bzw. alle Tage wählen und Weckzeit 1–2 Minuten in die Zukunft setzen. Erst bei tatsächlichem Klingeln Stop/Snooze prüfen. Budget unverändert.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
