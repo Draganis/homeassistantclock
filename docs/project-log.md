@@ -115,6 +115,19 @@ J1 V ist mit Elko-Plus verbunden, J1 G mit Elko-Minus (Runde 1). U1/U2 Pin 24 si
 
 Nächster Schritt: stromlos prüfen, ob eines der beiden Pads von C1 mit U1 Pin 24 Durchgang hat; ggf. dieses Pad als größeren, bestätigten Messpunkt verwenden. Danach Platine auf isolierender Unterlage mit Original-5-V-USB versorgen (keine Batterien/ESP32), DC-Spannung mit schwarzer Sonde an bestätigtem J1 G messen: J1 V, U1 Pin 24 (bevorzugt bestätigtes größeres Pad). Kurzschlüsse zwischen IC-Pins vermeiden. Messung bei laufender Anzeige; Originalfunktion nach Zerlegung ebenfalls beobachten. Keine Signal-Injektion.
 
+### Messrunde 3 – Spannung (17.12.2026)
+
+| Messung | Ergebnis |
+|---|---|
+| J1 V gegen J1 G (USB-Betrieb) | 4,59 V |
+| U1 Pin 24 gegen J1 G (USB-Betrieb) | 4,59 V |
+| C1 linkes Pad ↔ U1 Pin 24 | Durchgang |
+| Anzeige nach Zerlegung im USB-Betrieb | Funktioniert |
+
+Damit ist C1 links (Orientierung gemäß Vorderansicht der U1-Makroaufnahme) als größerer Messpunkt für Pin 24 bestätigt. Beide Versorgungsmessungen zeigen im Betriebszustand dieselbe Spannung mit vorhandener Multimeterauflösung, trotz fehlendem Durchgang zwischen J1 V und U1 Pin 24 in Runde 1/2. Kein Nachweis getrennt geregelter Spannungen; Ursache der Diskrepanz (Messkontakt, Schaltung zwischen den Netzen etc.) offen. HJ-Eingangsschwellwerte bleiben unbekannt. 4,59 V Treiberversorgung bedeutet nicht automatisch 3,3-V-Kompatibilität; keine direkte ESP32-Verbindung, bevor Signalpegel, Richtung und sichere Entkopplung geklärt sind.
+
+Nächster Schritt: USB/Batterien entfernen, Elko entladen lassen und Spannungsfreiheit kontrollieren. Nach der vorläufigen EJ-Pinbelegung U1↔U2 Pins 3↔3 (CLK), 4↔4 (LE), 21↔21 (OE), 22↔2 sowie 2↔22 (mögliche SDO/SDI-Kaskade) per Durchgang prüfen. U1 Pin 1 liegt oben links, U2 Pin 1 oben rechts in den jeweiligen Makrofotos. Noch kein Löten, keine Signal-Injektion. Keine zusätzlichen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
