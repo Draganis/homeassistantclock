@@ -8,6 +8,10 @@ Home Assistant ⇄ lokale ESPHome Native API ⇄ ESP32 ⇄ Original-Displaytreib
 
 HA konfiguriert Alarmzeiten und liefert Klimadaten. Der ESP32 verarbeitet Uhrzeit, Alarmzustände, Snooze, Tasten, Helligkeit und Display selbst. Kein HA-Automationstrigger als einzige Alarmquelle.
 
+## Displayanbindung (Hardware-Messstand 17.12.2026)
+
+Vier TC5020HJ-LED-Treiber, lineare Datenkaskade und gemeinsame Pins 3, 4 und 21. Versorgung 4,59 V gemessen. Verbindung zum Originalcontroller U5: P5 → U1 P2 (mutmaßliches SDI), P20 → P3 (CLK), P21 → P4 (LE), P9 → P21 (OE). Signalbezeichnungen beruhen auf verwandtem TC5020EJ-Datenblatt und sind noch nicht funktional verifiziert. Wahrscheinlicher Firmwareansatz: 64-Bit-Schieberegister-Frame, Übernahme per Latch, Helligkeit per OE/PWM falls passend. Keine ESP32-Pins zugewiesen, Pegelkompatibilität und sichere Entkopplung des Originalcontrollers offen. Kein Flash-/Verdrahtungstest durchgeführt.
+
 ## Geplante Entitäten
 
 | Entität | Typ | Verhalten |
