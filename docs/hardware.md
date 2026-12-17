@@ -16,6 +16,10 @@ Stand 17.12.2026: Gerät erhalten; äußere Sicht- und erste Funktionsprüfung d
 
 Details mit Video-Zeitmarken im [Projektlog](project-log.md). Keine Fotos oder Videos im öffentlichen Repo veröffentlicht.
 
+## Durchbruch bei der Gehäuseöffnung
+
+Schrauben befinden sich unter der aufgeklebten Holzoptik-Front und sind erst nach vorsichtigem Ablösen der Front sichtbar. Foto zeigt mindestens zwei Kreuzschlitzschrauben im weißen Segment-/Lichttrennrahmen. Dahinter sind einzelne SMD-LEDs direkt auf einer weißen Platine mit D-Referenzbezeichnungen und Plusmarkierungen sichtbar. Die zuvor vermutete LED-Segmentarchitektur ist damit optisch bestätigt; Treiber, Multiplexing, Pinbelegung, elektrische Verschaltung und Funktion noch unbekannt. Front ist als Schicht/Platte abhebbar und biegsam; nicht knicken, Klebefläche schützen. Gerät stromlos lassen, weitere Schrauben lokalisieren, dann Baugruppe vorsichtig ohne Zug auf Kabel und Kontakte lösen; beide Platinenseiten dokumentieren. Keine zusätzlichen Hardwarekosten gemeldet.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
