@@ -2,7 +2,7 @@
 
 Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker mit Home-Assistant-Anbindung. Ziel: vorhandenes Gehäuse, Segmentanzeige, Tasten, Summer und möglichst die Originalelektronik weiterverwenden.
 
-**Stand: 15.12.2026 – Planungsphase, Wecker bestellt. Noch keine Hardwareanalyse, Firmware oder Funktionsprüfung.**
+**Stand: 17.12.2026 – Wecker erhalten; erste Sicht- und Funktionsprüfung dokumentiert. Noch keine interne Hardwareanalyse oder Firmware.**
 
 ## Anforderungen
 
@@ -20,7 +20,7 @@ Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker m
 
 | Position | Status | Kosten |
 |---|---|---:|
-| RUNEAY Digital-Holzwecker, ASIN B0HNKFXL85 | Bestellt | 13,49 EUR |
+| RUNEAY Digital-Holzwecker, ASIN B0HNKFXL85 | Erhalten | 13,49 EUR |
 | ESP-WROOM-32 | Vorhanden | 0 EUR |
 | DHT (genauer Typ offen) | Vorhanden | 0 EUR |
 | Jumperkabel | Vorhanden | 0 EUR |
@@ -38,7 +38,7 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Nächster Schritt
 
-Originalgerät nach Lieferung testen, stromlos öffnen, beide Platinenseiten und Chipbeschriftungen fotografieren. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+Restliche Originalfunktionen (Alarmton, Snooze, Stop, Stromunterbrechung) testen, Gerät stromlos öffnen, beide Platinenseiten und Chipbeschriftungen fotografieren. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
 
 ## Referenzen
 
