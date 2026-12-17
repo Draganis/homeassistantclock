@@ -23,6 +23,10 @@ Nächster Schritt: restliche Originalfunktionen prüfen, USB trennen, Batterien 
 
 Multimeter und Lötkolben sind vorhanden; keine Beschaffung nötig. Laut Nutzer hat der Originalalarm beim bisherigen Test nicht ausgelöst. Ursache unbekannt (u. a. Alarmaktivierung, Tagesauswahl, bereits vergangene Weckzeit oder Alarmgeber noch zu prüfen); kein belegter Hardwaredefekt. Akustischen Test später außerhalb der Arbeit nachholen: Alarm bewusst aktivieren, passenden Wochentag bzw. alle Tage wählen und Weckzeit 1–2 Minuten in die Zukunft setzen. Erst bei tatsächlichem Klingeln Stop/Snooze prüfen. Budget unverändert.
 
+### Gehäuseöffnung – erste Untersuchung
+
+Nutzer erkennt Rastnasen unter dem transparenten Lichtleiter; diese lassen sich bisher nicht lösen. An der Fuge der Displayfront kann ein dünnes Werkzeug angesetzt werden. Bauweise (verclipst, verklebt oder verschweißt) und Öffnungsrichtung sind noch nicht verifiziert. Empfehlung: stromlos bleiben, Kunststoffspatel/alte Karte statt Cutter verwenden, Gehäusefuge und Rastnasen bei gutem Licht untersuchen, jeweils nur eine Rastung ohne Gewalt lösen und ggf. mit einer Kunststoffkarte offenhalten. Displayfolie und Lichtleiter nicht gewaltsam abhebeln; erst bei eindeutiger Rastgeometrie weiterarbeiten. Keine neue Hardware gekauft.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
