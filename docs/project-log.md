@@ -60,6 +60,35 @@ Originalgehäuse, Lichtleiter und weißer optischer Segmentrahmen getrennt; die 
 
 Nächster Schritt: Makroaufnahmen von IC-Aufdrucken U1–U5 und J1; Beleuchtung schräg verwenden. Platine auf Beschädigungen, lose leitfähige Teile und Kurzschlüsse kontrollieren. Erst spannungsfrei GND-Kontinuität (z. B. J1 G zum identifizierten Minus des Elkos/Batteriekontakt) und Verbindungen verfolgen. Keine ESP32-Verbindung, keine Signal-Injektion, kein Entfernen von ICs; Spannungen und Signalpegel später bei intakter USB-Versorgung messen. J1 nicht ohne Nachweis als I²C oder USB behandeln. Öffnung gelungen, Originalfunktion nach Zerlegung noch nicht getestet. Kein weiterer Kauf beschlossen.
 
+## IC-Identifikation und Messplan (17.12.2026)
+
+- Platinenaufdruck laut Nutzer: `OS6681 V1.8_0506`. In vorherigen Fotos als DS6681 gelesen; Schreibweise nicht für eine Pinout-Zuordnung verwenden.
+- Makrofotos: U1–U4 tragen `TC5020HJ` (SSOP-24). [JLCPCB-Teilekatalog](https://jlcpcb.com/partdetail/Shenzhen_FumanElec-TC5020HJ/C55019886) identifiziert den exakten Typ als LED-Treiber von Fuman. Ein spezifisches HJ-Datenblatt wurde bislang nicht gefunden. Das [TC5020EJ-Datenblatt der verwandten Familie](https://www.chipsourcetek.com/DataSheet/TC5020EJ.pdf) beschreibt 16 Konstantstromausgänge, serielles Schieberegister, Latch, OE und SDO für Kaskadierung. Vier Bausteine könnten daher 64 Treiberkanäle liefern; tatsächliche Beschaltung und HJ-Pinkompatibilität bleiben zu messen.
+- U5: kein lesbarer Aufdruck auf dem Makrofoto; Hauptcontroller-Hypothese bleibt offen. Austausch/Flashen der Original-MCU nicht vorausgesetzt.
+- J1: Nutzer meldet `GVOC`, Makrofoto lässt auch die Lesart `G V D C` zu. GND/Versorgung/Data/Clock sind nur Arbeitshypothesen; ebenso könnte es ein Programmier- oder Testanschluss sein. Kein Anschluss an ESP32 vor Identifikation.
+
+### Vorläufige Referenzbelegung – nur TC5020EJ, nicht verifiziert für TC5020HJ
+
+| Pin | Signal | Funktion |
+|---|---|---|
+| 1 | GND | Masse |
+| 2 | SDI | Serielle Daten hinein |
+| 3 | CLK | Schiebetakt |
+| 4 | LE | Latch |
+| 5–20 | OUT0–15 | LED-Stromsenken |
+| 21 | OE (aktiv Low) | Ausgangsfreigabe / mögliche PWM-Helligkeit |
+| 22 | SDO | Serielle Daten hinaus |
+| 23 | REXT | Externer Stromeinstellwiderstand |
+| 24 | VDD | Logikversorgung |
+
+Orientierung: bei Draufsicht Pin 1 an der Chip-/PCB-Markierung, Nummerierung gegen den Uhrzeigersinn. U1-Makrofoto: Pin 1 oben links, Pin 24 oben rechts. Erst ohne USB/Batterien, Elko entladen lassen und Spannungsfreiheit messen; dann Platine auf Kurzschlüsse/lose Metallteile prüfen. Erste Durchgangsmessungen (ohne ESP32):
+
+1. J1 G ↔ Minuspol Elko / P− identifizieren.
+2. J1 G ↔ U1 Pin 1.
+3. J1 V ↔ U1 Pin 24 (kein Durchgang wäre ebenfalls wertvolle Information).
+
+Danach bei bestätigter Referenzbelegung gemeinsame Leitungen CLK/LE/OE und mögliche SDI/SDO-Kaskadierung U1–U4 prüfen; J1 D/C nachverfolgen. Erst später Logikversorgung und Signalpegel messen. ESP32 nicht an 5-V-Logik anschließen; Originalcontroller vor eigener Signalausgabe sicher elektrisch entkoppeln. Möglicherweise reichen vier GPIO-Signale nach Kaskadennachweis; weder dies noch direkte 3,3-V-Kompatibilität ist bisher nachgewiesen. Keine zusätzlichen Käufe, keine Löt-/Trennarbeiten für diese Messphase.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
@@ -67,7 +96,7 @@ Nächster Schritt: Makroaufnahmen von IC-Aufdrucken U1–U5 und J1; Beleuchtung 
 - [x] Ausgangsgerät erhalten, äußere Sichtprüfung und erste visuelle Funktionsbeobachtungen dokumentiert.
 - [ ] Originalfunktionen testen.
 - [x] Gerät geöffnet, Übersichtsfotos beider Platinenseiten aufgenommen.
-- [ ] Lesbare Makrofotos der IC-Beschriftungen U1–U5 aufnehmen.
+- [x] Makrofotos U1–U5 und J1 aufgenommen; U1–U4 als TC5020HJ erkannt, U5 ohne lesbare Markierung.
 - [ ] Displaycontroller, Spannungen, Tasten, Summer, Platz identifizieren.
 - [ ] Verdrahtungsplan und ggf. notwendige Teile festlegen.
 - [ ] Erste Ziffern mit ESP32 darstellen.
