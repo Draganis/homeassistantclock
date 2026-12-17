@@ -29,6 +29,8 @@ Nutzer erkennt Rastnasen unter dem transparenten Lichtleiter; diese lassen sich 
 
 Weitere Nahaufnahme: Unter der transparenten Abdeckung ist eine Reihe SMD-LEDs für das Ambientelicht sichtbar. Weißliche Punkte an der Fuge zum Rückgehäuse lassen sich noch nicht sicher als Clips, Klebung oder Verschweißung einordnen. Öffnung weiterhin ungeklärt; QC-PASS-Aufkleber auf eventuell verdeckte Schraube prüfen.
 
+QC-PASS-Aufkleber entfernt: keine Schraube darunter sichtbar. Weitere Aufnahme zeigt einen Spalt bzw. Hohlraum im transparenten Ambientelichtbereich; Verbindung zum eigentlichen Gehäuseinneren nicht verifiziert. Keine weiteren Hebelversuche dort empfohlen, solange Rastgeometrie und LED-Platinenlage ungeklärt sind.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
