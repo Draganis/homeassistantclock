@@ -27,6 +27,8 @@ Multimeter und Lötkolben sind vorhanden; keine Beschaffung nötig. Laut Nutzer 
 
 Nutzer erkennt Rastnasen unter dem transparenten Lichtleiter; diese lassen sich bisher nicht lösen. An der Fuge der Displayfront kann ein dünnes Werkzeug angesetzt werden. Bauweise (verclipst, verklebt oder verschweißt) und Öffnungsrichtung sind noch nicht verifiziert. Empfehlung: stromlos bleiben, Kunststoffspatel/alte Karte statt Cutter verwenden, Gehäusefuge und Rastnasen bei gutem Licht untersuchen, jeweils nur eine Rastung ohne Gewalt lösen und ggf. mit einer Kunststoffkarte offenhalten. Displayfolie und Lichtleiter nicht gewaltsam abhebeln; erst bei eindeutiger Rastgeometrie weiterarbeiten. Keine neue Hardware gekauft.
 
+Weitere Nahaufnahme: Unter der transparenten Abdeckung ist eine Reihe SMD-LEDs für das Ambientelicht sichtbar. Weißliche Punkte an der Fuge zum Rückgehäuse lassen sich noch nicht sicher als Clips, Klebung oder Verschweißung einordnen. Öffnung weiterhin ungeklärt; QC-PASS-Aufkleber auf eventuell verdeckte Schraube prüfen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
