@@ -89,6 +89,20 @@ Orientierung: bei Draufsicht Pin 1 an der Chip-/PCB-Markierung, Nummerierung geg
 
 Danach bei bestätigter Referenzbelegung gemeinsame Leitungen CLK/LE/OE und mögliche SDI/SDO-Kaskadierung U1–U4 prüfen; J1 D/C nachverfolgen. Erst später Logikversorgung und Signalpegel messen. ESP32 nicht an 5-V-Logik anschließen; Originalcontroller vor eigener Signalausgabe sicher elektrisch entkoppeln. Möglicherweise reichen vier GPIO-Signale nach Kaskadennachweis; weder dies noch direkte 3,3-V-Kompatibilität ist bisher nachgewiesen. Keine zusätzlichen Käufe, keine Löt-/Trennarbeiten für diese Messphase.
 
+### Messrunde 1 – Masse und Versorgung (17.12.2026)
+
+Durchgangsprüfung durch Nutzer, nach Anweisung stromlos:
+
+| Messstrecke | Ergebnis |
+|---|---|
+| J1 G ↔ Elko-Minus | Durchgang |
+| J1 G ↔ U1 Pin 1 | Durchgang |
+| J1 V ↔ U1 Pin 24 | Kein Durchgang |
+
+J1 G und U1 Pin 1 sind damit als gemeinsame Masse plausibel bestätigt (Kontinuität zum Elko-Minus). Das stützt die Arbeits-Pinbelegung, bestätigt aber nicht alle übrigen Pins. J1 V und der mutmaßliche VDD-Pin von U1 sind nicht als direkt verbundene Netze nachgewiesen; unterschiedliche Versorgungszweige, Dioden/andere Bauteile oder eine abweichende HJ-Belegung sind möglich. Kein Schluss auf konkrete Spannungen oder auf einen Defekt.
+
+Nächste stromlose Durchgangsprüfungen: J1 V ↔ Elko-Plus; U1 Pin 24 ↔ Elko-Plus; U1 Pin 24 ↔ U2 Pin 24 (Pin 24 jeweils gegenüber Pin 1 am gleichen Chipende, U2 laut Makrofoto unten rechts). Danach anhand der Ergebnisse sichere größere Messpunkte für DC-Spannung auswählen. J1 V nicht als bestätigte Versorgung behandeln. ESP32 weiterhin nicht angeschlossen. Keine neue Ausgabe gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
