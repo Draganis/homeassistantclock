@@ -133,6 +133,21 @@ Herstellerquelle zum exakten HJ-Typ gefunden: [Fuman TC5020HJ](https://www.super
 
 Nächste stromlose Durchgangsprüfungen: U3 P2 ↔ A/B, U3 P22 ↔ A/B (A und B über U1 P2/P22), U3 P2 ↔ U4 P22, U3 P22 ↔ U4 P2. U3-Pin-1 oben rechts, U4-Pin-1 oben links wie auf den Makroaufnahmen. So lässt sich klären, ob U3/U4 die beiden Netze nutzen oder ein separates Paar bilden. Keine zusätzlichen Hardwarekosten.
 
+### Messrunde 6 – Datenleitungen U3/U4 (17.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| U3 P2 ↔ U1 P2 (A) | Kein Durchgang |
+| U3 P2 ↔ U1 P22 (B) | Kein Durchgang |
+| U3 P22 ↔ U1 P2 (A) | Kein Durchgang |
+| U3 P22 ↔ U1 P22 (B) | Kein Durchgang |
+| U3 P2 ↔ U4 P22 | Kein Durchgang |
+| U3 P22 ↔ U4 P2 | Durchgang |
+
+Drittes plausibles niederohmiges Netz C = U3 P22/U4 P2; direkte Verbindung mit Ohmmessung bei Bedarf bestätigen. U3 P2 und P22 haben keinen Durchgang zu A/B. Im Gegensatz zu U1/U2 wurde zwischen U3/U4 nur eine gekreuzte Verbindung gefunden. Eine lineare Kaskade U3→U4 ist mit EJ-Referenzbelegung vereinbar, nicht verifiziert. U4 P22 wurde noch nicht gegen A/B geprüft; unabhängige Datenbusse sind daher nicht abschließend belegt.
+
+Nächste stromlose Prüfungen: U4 P22 gegenüber A/B, U1 P3/P4/P21 jeweils gegenüber U3 P3/P4/P21 und U3 P3/P4/P21 jeweils gegenüber U4 P3/P4/P21. So klären wir, ob sich alle vier dieselben mutmaßlichen CLK-/LE-/OE-Leitungen teilen. Weiterhin keine Signale einspeisen; Bus- und Treiberbelegung noch nicht vollständig verifiziert. Keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
