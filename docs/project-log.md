@@ -182,6 +182,19 @@ Nächste stromlose Prüfungen: U4 P22 gegenüber A/B, U1 P3/P4/P21 jeweils gegen
 
 Die vier Beziehungen sind mit einem geschlossenen Pfad U1 P22–U2 P2, U2 P22–U3 P2, U3 P22–U4 P2, U4 P22–U1 P2 vereinbar. ABER: Runde 5 hatte U1 P2↔U2 P22 mit 0,6 Ω dokumentiert, während Runde 6 U3 P2↔U1 P2 und U3 P2↔U4 P22 ohne Durchgang meldete. Bei echten direkten Verbindungen wären diese Messungen nicht gleichzeitig möglich. Kein bestätigter Ring und keine bestätigte normale Kaskade. Pinzählung, Messkontakt und stabile Widerstandswerte erneut prüfen. Insbesondere U1 P2↔U2 P22, U2 P22↔U3 P2, U4 P22↔U1 P2 und U1 P2↔U3 P2 im 200-Ω-Bereich (Referenz 0,6 Ω). Unverändert stromlos; erst nach Auflösung des Widerspruchs weitere Busprüfung/Entkopplung planen. Keine zusätzlichen Ausgaben gemeldet.
 
+### Kontrollmessung – Datenkette (17.12.2026)
+
+| Messstrecke | Ergebnis (200-Ω-Bereich) |
+|---|---|
+| U1 P2 ↔ U2 P22 | OL |
+| U2 P22 ↔ U3 P2 | 0,6 Ω |
+| U4 P22 ↔ U1 P2 | OL |
+| U1 P2 ↔ U3 P2 | OL |
+
+Diese gezielten Kontrollmessungen korrigieren die widersprüchlichen älteren Ergebnisse U1 P2↔U2 P22 (Runde 5) und U4 P22↔U1 P2 (Runde 7). Eine normale lineare Kaskade ist jetzt plausibel: U1 P22–U2 P2 (0,6 Ω, Runde 5), U2 P22–U3 P2 (0,6 Ω, Kontrolle), U3 P22–U4 P2 (Durchgang mehrfach bestätigt, Runde 6/7). U1 P2 ist damit der naheliegende serielle Eingang der Kette, U4 P22 deren naheliegender Ausgang; noch nicht als Signalrichtung oder HJ-Pinout endgültig verifiziert. Die ältere Benennung A/B aus den widersprüchlichen Messungen ist überholt. Kein nachgewiesener niederohmiger Rückweg.
+
+Nächste stromlose Prüfungen: U1 P3/P4/P21 jeweils ↔ U3 P3/P4/P21 und U1 P3/P4/P21 jeweils ↔ U4 P3/P4/P21, um gemeinsame Steuerleitungen aller vier Treiber zu bestätigen. Optional J1 C ↔ U1 P3, J1 D ↔ U1 P2, bevor U5-Pins den Netzen zugeordnet werden. 64 Bit seriell als mögliche Ansteuerung, sofern tatsächliches Protokoll und gemeinsamer Bus bestätigt werden; noch keine Signal-Injektion oder ESP32-Verbindung. Keine weiteren Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
