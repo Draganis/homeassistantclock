@@ -431,6 +431,19 @@ Nutzermeldung verwendet die vorherige Q3-Orientierung mit Einzelpin rechts; in d
 
 D79 ist über J1-V-Zweig → LED → R79 (220 Ω) → Q3 → GND verschaltet; ein Low-Side-LED-Treiber ist plausibel. Meldung U5 P9 als Q3-Steueranschluss würde zusätzlich zu den bereits per Ohmmessung bestätigten U5 P9/U1 P21/R23-oben-Verbindungen auch die Ambientebeleuchtung auf dasselbe Netz legen. Ungewöhnliche gemeinsame Beschaltung, HJ-Funktion/Schaltverhalten unverifiziert. Nächste stromlose Kontrollmessung (200 Ω): Q3 Steueranschluss ↔ U5 P9, ↔ U1 P21, ↔ R23 oben und ↔ J1 G. Falls bestätigt, getrennte ESP32-Ansteuerung erfordert separat isolierbare Zweige, kein sofortiges Auslöten. Q4/Q8 und ihre LED-/Versorgungsfunktion vor Entfernung von U5 weiter untersuchen. Keine zusätzlichen Hardwarekosten.
 
+### Q3-Kontrollmessung – mögliche Korrektur des gemeinsamen Knotens (18.12.2026)
+
+| Messstrecke | Ergebnis (200-Ω-Bereich) |
+|---|---|
+| Q3 mutmaßlicher Steueranschluss ↔ U5 P9 | 0,4 Ω |
+| Q3 mutmaßlicher Steueranschluss ↔ U1 P21 | 0,4 Ω |
+| Q3 mutmaßlicher Steueranschluss ↔ R23 oben | 0,4 Ω |
+| Q3 mutmaßlicher Steueranschluss ↔ J1 G | 0,4 Ω |
+
+Wichtige Korrektur: Der vermeintliche gemeinsame Steuerknoten ist nach diesen Messungen wahrscheinlich vielmehr GND. Durch die zuvor bestätigten niederohmigen Verbindungen wären auch U5 P9, alle LED-Treiber P21 und R23 oben mit GND verbunden. Damit könnte OE dauerhaft aktiv sein (unter EJ-Referenzannahme), R23 ein 10-kΩ-Pulldown des Q10-Steuernetzes statt Serienwiderstand sein. Die bisherige Interpretation als gemeinsames Steuer-/PWM-Signal von Display, Summer und Ambientelicht sowie die vorgeschlagene Trennung R23 oben sind damit ausdrücklich zurückgenommen; NICHT abheben oder Signal darauf einspeisen. Q3-Pinbelegung widersprüchlich, da zuvor der andere verbleibende Pin als GND ermittelt wurde. Möglicherweise Orientierung/Messkontakt verwechselt; tatsächliche Treibersteueranschlüsse und U5-Belegung neu verifizieren.
+
+Nächste stromlose Kontrolle: J1 G ↔ U5 P9; J1 G ↔ U1 P21; J1 G ↔ R23 oben; J1 G ↔ jeweils beide oberen Q3-Pins (neueste Fotoorientierung mit Einzelpin unten, USB-C unter U5). Stabile Widerstandswerte im 200-Ω-Bereich, Leitungsreferenz beachten. Danach wirkliche Treibereingangsnetze suchen (Q10 R23-unten-Knoten; Q3 abhängig von Ergebnis). Keine Löteingriffe oder Einspeisung, keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
