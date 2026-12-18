@@ -21,7 +21,7 @@ Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker m
 | Position | Status | Kosten |
 |---|---|---:|
 | RUNEAY Digital-Holzwecker, ASIN B0HNKFXL85 | Erhalten | 13,49 EUR |
-| ESP-WROOM-32 | Vorhanden | 0 EUR |
+| ESP32-WROOM-32-Development-Board, 38 Pins, Micro-USB | Vorhanden, per Foto identifiziert | 0 EUR |
 | DHT (genauer Typ offen) | Vorhanden | 0 EUR |
 | Jumperkabel | Vorhanden | 0 EUR |
 | USB-Stromversorgung | Vorhanden | 0 EUR |
@@ -38,7 +38,7 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Nächster Schritt
 
-Summerbeschaltung ermitteln; sichere Entkopplung und Pegelanpassung des Displaybusses und der Taster prüfen. Anzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+ESP32 separat über USB testen; vorläufiger GPIO-Plan in Hardware-/Firmware-Dokumentation. Kein direkter Anschluss an die Weckerplatine, Pegelanpassung und Kleinmaterial klären. Summerbeschaltung ermitteln; sichere Entkopplung und Pegelanpassung des Displaybusses und der Taster prüfen. Anzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
 
 ## Referenzen
 
