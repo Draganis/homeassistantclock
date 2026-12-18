@@ -584,6 +584,16 @@ Die nachfolgende Messrunde ersetzt die zuvor widersprüchlichen Spannungsrohwert
 
 U1–U4-Logikversorgungsnetz bleibt bei den geprüften Helligkeitszuständen auf Versorgungsspannung, Q8-Ausgangsspannung korreliert mit sichtbarer Helligkeit. Aus DC-Mittelwerten keine gesicherte PWM-/Transistorart oder Polarität ableiten. Auffällig: R14 oben (U5 P10 / R42 oben) liegt stets bei etwa V; P10 könnte statt Steuerleitung ein Versorgungspin sein. Vor Festlegung/Trennung des Pinouts stromlos direkte niederohmige Verbindungen J1 V ↔ R14 oben, R42 oben, U5 P10 kontrollieren sowie J1 V ↔ R14 unten / R42 unten (Widerstandspfad beachten). Ist P10 VDD, niemals als GPIO behandeln. Danach ggf. Spannungen an beiden Enden von R14/R42 und Q8-Versorgungspin bei max./aus messen. Kein Löteingriff, keine neuen Ausgaben.
 
+### VDD-Kontrollmessung – U5 P10 ist Versorgung, kein GPIO (18.12.2026)
+
+| Messstrecke | Widerstand |
+|---|---:|
+| J1 V ↔ U5 P10 | 0,4 Ω |
+| J1 V ↔ R14 oben | 0,4 Ω |
+| J1 V ↔ R42 oben | 0,8 Ω |
+
+P10 ist als Versorgungsknoten (VDD) bestätigt, R14/R42 oben liegen direkt an V, nicht an unabhängigem MCU-Ausgang. Die frühere Interpretation eines gemeinsamen, aktiven Q4/Q8-Steuersignals wird zurückgenommen. Q4 versorgt U1–U4-Logik, Q8 die Vorderseiten-Anoden; genaue Bauteilarten, Schaltmechanismus und Dimmung weiterhin offen. Versorgungsschaltung R14/R42/Q4/Q8 und U5 P9/P10 zunächst unverändert lassen. Kein GPIO/Speisesignal auf P10, P9 oder geerdetes LED-Treiber-P21. Vorläufig sechs logische Schnittstellensignale für ESP32: DATA, CLK, LE, Ambientebeleuchtung, Summer, Taster-ADC; Dimmstrategie nach kontrolliertem Displaytest, Zusatzbedarf offen. Nächste Planung: ESP-WROOM-32-Modulvariante/Pinout, vorhandenes Kleinmaterial und mögliche Pegelanpassung erfassen; Q3/R10 und Q10/R30-Steuerpfade auf unerwartete Masse-/Versorgungsdirektverbindungen kontrollieren. Keine Lötarbeiten, keine Anschlüsse an ESP32, keine Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
