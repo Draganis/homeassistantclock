@@ -495,6 +495,22 @@ Orientierung: USB-C unter U5, Q3 Einzelpin unten, Q10 Einzelpin oben. R23 (103 =
 
 Der Nutzer hat die ursprüngliche Zählung berichtigt: Der gemeinsame Tasterknoten (S5 rechts und übrige vier Taster) liegt an U5 P13, nicht P12. Die früheren Taster-Pinangaben sind entsprechend korrigiert; alle gemessenen Tastenspannungen bleiben unverändert. Q3 wurde separat über R10 an U5 P12 gemeldet. Die zuvor vermutete gemeinsame ADC-/Ambientebeleuchtungsfunktion ist somit nicht mehr begründet. R10 ↔ P12 und S5 ↔ P13 als getrennte Verbindungen nochmals niederohmig verifizieren; Q10-Ansteuerpfad über R30 weiter prüfen. Keine Hardwareänderung.
 
+### Widerstandsmessung R10/R30 – beide Treiberpfade bestätigt (18.12.2026)
+
+| Messstrecke / Bauteil | Ergebnis |
+|---|---|
+| S5 rechts ↔ U5 P13 | 0,5 Ω |
+| R10 links ↔ U5 P12 | 0,4 Ω |
+| Q3 oben rechts ↔ R10 rechts | 0,3 Ω |
+| R10 Aufdruck | 102 (nominell 1 kΩ) |
+| R30 Aufdruck | 102 (nominell 1 kΩ) |
+| Q10 unten links ↔ R30 links | OL |
+| Q10 unten links ↔ R30 rechts | 0,3 Ω |
+| R30 links ↔ U5 P24 | 0,5 Ω |
+| R30 rechts ↔ U5 (Pins im Durchgangsmodus) | OL |
+
+Verifizierte Netze: U5 P12 → R10 (1 kΩ) → Q3-Steuerknoten; U5 P24 → R30 (1 kΩ) → Q10-Steuerknoten, zusätzlich R23 (10 kΩ) nach GND. Gemeinsamer Tasterknoten an U5 P13 separat bestätigt. Q3/BZ1-Treiberarten und notwendige Steuerpegel, Funktionsprobe und eventuelle Versorgungskopplungen noch offen. Originalcontroller/U5 noch nicht abgetrennt; keine Signale einspeisen. Nächste Prüfung: Q4/Q8 (neueste Orientierung Einzelpin links, zwei Pins rechts), rechte obere Pins gegen J1 V, rechte untere gegen R14/R42, jeweils gegenüberliegendes Widerstandspad zu U5 verfolgen, Einzelpins gegen LED-Anoden der Hauptanzeige (D1+) und kleineren Anzeige prüfen. Q4/Q8-Funktion vor Entkopplung von U5 feststellen; Displaydimmung weiterhin offen. Keine neuen Ausgaben oder Lötarbeiten.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
