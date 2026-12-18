@@ -544,6 +544,23 @@ Q4 speist das Logikversorgungsnetz von mindestens U1/U2 (P24 und C1), Q8 speist 
 
 Q4 speist damit bestätigt alle U1–U4-Logikversorgungen P24; Q8 speist separat die Vorderseiten-Anoden. Gemeldete Betriebsspannungen sind als Rohwerte protokolliert, aber nicht konsistent mit der zuvor gemessenen Versorgung (4,59 V) und den niederohmigen V-Verbindungen. Aus diesen Werten weder PWM noch Polarität oder GPIO-Pegel ableiten. Nächste Messung unter unverändertem USB-Betrieb, Anzeige sichtbar an: DC 20 V, rote Leitung in V, schwarze COM direkt am Minusbein des großen Elkos (vorherige GND-Verbindung), Spannung Elko-Plus, J1 G, J1 V, optional Q8 Einzelpin und R14 oben; Messpunkt „unten“ erläutern. Keine neue Hardware, keine Löt- oder Einspeisearbeiten.
 
+### Korrigiertes Schaltverhalten Q4/Q8 (18.12.2026)
+
+Die nachfolgende Messrunde ersetzt die zuvor widersprüchlichen Spannungsrohwerte.
+
+| Messstrecke / Zustand | Ergebnis |
+|---|---|
+| Q4 Einzelpin ↔ U3/U4 P24 (stromlos) | jeweils 0,3 Ω |
+| J1 V | 4,61 V |
+| R14 oben, Display hell | 4,61 V |
+| Q4 Einzelpin, Display hell | 4,61 V |
+| Q8 Einzelpin, Display hell (Stufe 3) | 2,71 V |
+| R14 oben, Display gedimmt | 4,70 V |
+| Q4 Einzelpin, Display gedimmt | 4,70 V |
+| Q8 Einzelpin, aus / Stufe 1 / Stufe 2 / Stufe 3 (max.) | 2,31 / 2,36 / 2,52 / 2,71 V |
+
+U1–U4-Logikversorgungsnetz bleibt bei den geprüften Helligkeitszuständen auf Versorgungsspannung, Q8-Ausgangsspannung korreliert mit sichtbarer Helligkeit. Aus DC-Mittelwerten keine gesicherte PWM-/Transistorart oder Polarität ableiten. Auffällig: R14 oben (U5 P10 / R42 oben) liegt stets bei etwa V; P10 könnte statt Steuerleitung ein Versorgungspin sein. Vor Festlegung/Trennung des Pinouts stromlos direkte niederohmige Verbindungen J1 V ↔ R14 oben, R42 oben, U5 P10 kontrollieren sowie J1 V ↔ R14 unten / R42 unten (Widerstandspfad beachten). Ist P10 VDD, niemals als GPIO behandeln. Danach ggf. Spannungen an beiden Enden von R14/R42 und Q8-Versorgungspin bei max./aus messen. Kein Löteingriff, keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
