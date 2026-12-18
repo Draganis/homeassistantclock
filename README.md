@@ -39,7 +39,7 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Nächster Schritt
 
-ESP32 separat über USB versorgt (3,31 V / 4,90 V), ESPHome-Grundfirmware, WLAN, HA-Integration und GPIO34-ADC-Test erfolgreich. Der 33k/22k-Teiler (3 × 11 kΩ / 2 × 11 kΩ) wurde separat erfolgreich getestet (1,329 V). Als Nächstes nur den passiven Teiler ohne ESP als Last am Originaltasterknoten prüfen; danach sichere Entkopplung von U5, Pegelanpassung und Kalibrierung planen. Originalanzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Prüfung des Displayprotokolls und der Signalpegel eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+ESP32 separat über USB versorgt (3,31 V / 4,90 V), ESPHome-Grundfirmware, WLAN, HA-Integration und GPIO34-ADC-Test erfolgreich. Der 33k/22k-Teiler (3 × 11 kΩ / 2 × 11 kΩ) wurde separat erfolgreich getestet (1,329 V). Der passive Lasttest am Originaltasterknoten zeigte unzureichende Trennung zweier Pegel bei weiterhin angeschlossenem U5. Die fünf Vorwiderstände sind nun gemessen (330k/150k/75k/33k/10k). Als Nächstes eine sicher identifizierte Entkopplungsstelle für U5 P13 planen; den 33k/22k-Teiler mit Originalversorgung nach Isolation erneut prüfen und kalibrieren. Originalanzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Prüfung des Displayprotokolls und der Signalpegel eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
 
 ## Referenzen
 
