@@ -551,6 +551,22 @@ Beide Transistoren werden über getrennte 1-kΩ-Widerstände vom selben U5 P10 a
 
 Q4 speist das Logikversorgungsnetz von mindestens U1/U2 (P24 und C1), Q8 speist separat die Vorderseiten-LED-Anoden. Beide werden im Original über U5 P10 und getrennte 1-kΩ-Widerstände angesteuert. Q4-Ausgang zu U3/U4 P24 noch direkt verifizieren. U5 P10 nicht als nachgewiesenen Dimm-/PWM-Ausgang einstufen; die Treiberspannung soll im Normalbetrieb stabil bleiben. Geeignete Dimmstrategie nach Untersuchung des Originalverhaltens wählen, z. B. zeitliche Ausgabemuster oder getrennte LED-Ansteuerung, sofern technisch geeignet. Nächste Messung am unveränderten Gerät: stromlos U3/U4-Verbindung, dann USB-Betrieb (DC 20 V, V-Buchse, COM an J1 G, isolierte Unterlage) J1 V, R14 oben (U5 P10), Q4/Q8 Einzelpins bei heller und möglichst dunkler Anzeige; falls Helligkeit nicht einstellbar, entsprechend vermerken. Ein Multimeter bildet schnelle PWM ggf. nur als Mittelwert ab. Keine Signal-Einspeisung, kein ESP32-Anschluss, keine Lötarbeiten oder Ausgaben.
 
+### Schaltverhalten Q4/Q8 – Versorgungstopologie bestätigt, Spannungsreferenz prüfen (18.12.2026)
+
+| Messstrecke / Zustand | Ergebnis |
+|---|---|
+| Q4 Einzelpin ↔ U3 P24 (stromlos) | 0,3 Ω |
+| Q4 Einzelpin ↔ U4 P24 (stromlos) | 0,3 Ω |
+| J1 V (Spannung) | 0,01 V; Nutzerzusatz „unten hat 2,31“ (Messpunkt unklar) |
+| R14 oben, Display hell | 0,02 V |
+| Q4 Einzelpin, Display hell | 1,9 V |
+| Q8 Einzelpin, Display hell | 0,01 V |
+| R14 oben, Display gedimmt | 0,01 V |
+| Q4 Einzelpin, Display aus / Stufe 1 / Stufe 2 / Stufe 3 | 2,39 / 2,36 / 2,17 / 1,9 V |
+| Q8 Einzelpin, Display gedimmt, gegen J1 G | 4,72 V |
+
+Q4 speist damit bestätigt alle U1–U4-Logikversorgungen P24; Q8 speist separat die Vorderseiten-Anoden. Gemeldete Betriebsspannungen sind als Rohwerte protokolliert, aber nicht konsistent mit der zuvor gemessenen Versorgung (4,59 V) und den niederohmigen V-Verbindungen. Aus diesen Werten weder PWM noch Polarität oder GPIO-Pegel ableiten. Nächste Messung unter unverändertem USB-Betrieb, Anzeige sichtbar an: DC 20 V, rote Leitung in V, schwarze COM direkt am Minusbein des großen Elkos (vorherige GND-Verbindung), Spannung Elko-Plus, J1 G, J1 V, optional Q8 Einzelpin und R14 oben; Messpunkt „unten“ erläutern. Keine neue Hardware, keine Löt- oder Einspeisearbeiten.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
