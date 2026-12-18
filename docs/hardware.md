@@ -517,6 +517,17 @@ U5 P10 steuert über R14 und R42 zwei separate Transistor-Steuerknoten; beide Q4
 
 Beide Transistoren werden über getrennte 1-kΩ-Widerstände vom selben U5 P10 angesteuert, ihre Ausgangsnetze sind jedoch getrennt. Q8 speist die Vorderseiten-LED-Anoden. Q4 speist keine der geprüften LED-Anoden; möglicher geschalteter Logikversorgungszweig für U1–U4 (U1 P24 hatte zuvor keinen Durchgang zu Elko-Plus, im Betrieb jedoch 4,59 V, C1 links ist mit U1 P24 verbunden). Diese Hypothese gezielt stromlos prüfen: Q4 Einzelpin links ↔ C1 links, U1 P24, U2 P24; Q8 Einzelpin links ↔ C1 links. Dimmfunktion nicht bestätigt; falls Q4 die Treiberlogik versorgt, gemeinsame Versorgung nicht unüberlegt per PWM schalten. Anschließend Pegel und Verhalten im Originalbetrieb prüfen. Keine Löteingriffe, keine neuen Ausgaben.
  
+### Treiber-Versorgungsmessung – Q4-Logikversorgung bestätigt (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| Q4 Einzelpin links ↔ C1 links | 0,4 Ω |
+| Q4 Einzelpin links ↔ U1 P24 | 0,6 Ω |
+| Q4 Einzelpin links ↔ U2 P24 | 0,4 Ω |
+| Q8 Einzelpin links ↔ C1 links | OL |
+
+Q4 speist das Logikversorgungsnetz von mindestens U1/U2 (P24 und C1), Q8 speist separat die Vorderseiten-LED-Anoden. Beide werden im Original über U5 P10 und getrennte 1-kΩ-Widerstände angesteuert. Q4-Ausgang zu U3/U4 P24 noch direkt verifizieren. U5 P10 nicht als nachgewiesenen Dimm-/PWM-Ausgang einstufen; die Treiberspannung soll im Normalbetrieb stabil bleiben. Geeignete Dimmstrategie nach Untersuchung des Originalverhaltens wählen, z. B. zeitliche Ausgabemuster oder getrennte LED-Ansteuerung, sofern technisch geeignet. Nächste Messung am unveränderten Gerät: stromlos U3/U4-Verbindung, dann USB-Betrieb (DC 20 V, V-Buchse, COM an J1 G, isolierte Unterlage) J1 V, R14 oben (U5 P10), Q4/Q8 Einzelpins bei heller und möglichst dunkler Anzeige; falls Helligkeit nicht einstellbar, entsprechend vermerken. Ein Multimeter bildet schnelle PWM ggf. nur als Mittelwert ab. Keine Signal-Einspeisung, kein ESP32-Anschluss, keine Lötarbeiten oder Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
