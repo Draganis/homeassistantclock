@@ -38,7 +38,7 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Nächster Schritt
 
-ESP32 separat über USB testen; vorläufiger GPIO-Plan in Hardware-/Firmware-Dokumentation. Kein direkter Anschluss an die Weckerplatine, Pegelanpassung und Kleinmaterial klären. Summerbeschaltung ermitteln; sichere Entkopplung und Pegelanpassung des Displaybusses und der Taster prüfen. Anzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+ESP32 separat über USB versorgt und gemessen (3,31 V / 4,90 V); CPU-/Kommunikationstest offen; vorläufiger GPIO-Plan in Hardware-/Firmware-Dokumentation. Kein direkter Anschluss an die Weckerplatine, Pegelanpassung und Kleinmaterial klären. Summerbeschaltung ermitteln; sichere Entkopplung und Pegelanpassung des Displaybusses und der Taster prüfen. Anzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
 
 ## Referenzen
 
