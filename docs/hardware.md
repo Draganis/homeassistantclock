@@ -488,6 +488,22 @@ Der Nutzer hat die ursprüngliche Zählung berichtigt: Der gemeinsame Tasterknot
 
 Verifizierte Netze: U5 P12 → R10 (1 kΩ) → Q3-Steuerknoten; U5 P24 → R30 (1 kΩ) → Q10-Steuerknoten, zusätzlich R23 (10 kΩ) nach GND. Gemeinsamer Tasterknoten an U5 P13 separat bestätigt. Q3/BZ1-Treiberarten und notwendige Steuerpegel, Funktionsprobe und eventuelle Versorgungskopplungen noch offen. Originalcontroller/U5 noch nicht abgetrennt; keine Signale einspeisen. Nächste Prüfung: Q4/Q8 (neueste Orientierung Einzelpin links, zwei Pins rechts), rechte obere Pins gegen J1 V, rechte untere gegen R14/R42, jeweils gegenüberliegendes Widerstandspad zu U5 verfolgen, Einzelpins gegen LED-Anoden der Hauptanzeige (D1+) und kleineren Anzeige prüfen. Q4/Q8-Funktion vor Entkopplung von U5 feststellen; Displaydimmung weiterhin offen. Keine neuen Ausgaben oder Lötarbeiten.
 
+### Messrunde Q4/Q8 – gemeinsamer Versorgungsschaltpfad (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| Q4 rechts oben ↔ J1 V | 0,7 Ω |
+| Q8 rechts oben ↔ J1 V | 0,3 Ω |
+| Q4 rechts unten ↔ R14 unten | 0,3 Ω |
+| Q8 rechts unten ↔ R42 unten | 0,6 Ω |
+| R14 oben ↔ U5 P10 | 0,3 Ω |
+| R42 oben ↔ U5 P10 | 0,3 Ω |
+| Q4 Einzelpin links ↔ D1 Plus | OL |
+| Q8 Einzelpin links ↔ D1 Plus | 0,3 Ω |
+| R30 links ↔ J1 V | OL |
+
+U5 P10 steuert über R14 und R42 zwei separate Transistor-Steuerknoten; beide Q4/Q8 haben einen Versorgungspin an J1 V, der Einzelpin von Q8 speist mindestens D1+. Ein High-Side-Schaltpfad für mindestens Teile der Display-LED-Versorgung ist plausibel. Q4-Lastnetz noch unbekannt; Q4/Q8 nicht als verbundene Ausgänge behandeln. Aktive Polarität, Transistortyp, Widerstandsnennwerte und PWM-/Dimmfunktion noch nicht bestätigt. Kein direkter 3,3-V-GPIO-Anschluss an 4,59-V-High-Side-Netz. R30 links (U5 P24) ist im Durchgangsmodus nicht direkt mit V verbunden. Nächste stromlose Prüfung: Q4/Q8-Ausgänge gegeneinander; je beide Ausgänge gegen Pluspad einer eindeutig benannten LED der kleinen Anzeige, Aufdrucke R14/R42. Danach bei Originalbetrieb DC-Spannung an U5-P10-Netz (R14 oben) und beiden Q4/Q8-Ausgängen gegen GND bei verschiedenen Displayhelligkeiten messen. Kein Löteingriff, keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
