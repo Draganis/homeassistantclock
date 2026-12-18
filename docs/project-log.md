@@ -413,6 +413,17 @@ Kontrollmessungen bestätigen entgegen der ursprünglichen Annahme einen gemeins
 
 Nächster Schritt: Q4/Q8, die an J1 V an ihren oberen linken Pins angeschlossen sind, für mögliche LED-/Ambientelicht-Versorgung untersuchen. Stromlos je Q4/Q8 den einzelnen unteren Pin gegen beide Pads einer eindeutig identifizierten LED der Ambientelichtreihe (z. B. D79) und J1 G prüfen; bei keinem Treffer benachbarte Serienwiderstände und andere LED-Gruppen verfolgen. Foto der LED-Leiste und Q4/Q8-Kontext ggf. für Orientierung. Keine Löteingriffe, keine neuen Ausgaben.
 
+### Ambientebeleuchtung – Messrunde 1 (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| Q4 einzelner unterer Pin ↔ D79 links/rechts | Jeweils kein Durchgang |
+| Q8 einzelner unterer Pin ↔ D79 links/rechts | Jeweils kein Durchgang |
+| Q4 einzelner unterer Pin ↔ J1 G | Kein Durchgang |
+| Q8 einzelner unterer Pin ↔ J1 G | Kein Durchgang |
+
+Keine direkte Verbindung der getesteten Q4/Q8-Pins zu D79 oder Masse festgestellt. Funktion der Transistoren und Ambientelichtansteuerung bleiben offen; eine Verbindung über Serienwiderstände oder ein anderer Ausgangspin/LED-Kreis ist möglich. Nächste stromlose Prüfungen D79 beide Pads gegen J1 G und V, R79 beide Pads gegen die einzelnen unteren Pins Q4 und Q8. R79 liegt nahe der LED-Leiste; Zuordnung zu D79 noch nicht verifiziert. Keine Löteingriffe, keine zusätzlichen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
