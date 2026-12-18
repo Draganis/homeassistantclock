@@ -348,6 +348,19 @@ Nächste Schritte: stromlos optional Widerstand S5 rechts gegen J1 G (200-kΩ-Be
 
 Makrofoto der Rückseite von BZ1 (LED-Seite der Platine) zeigt zwei große runde Lötstellen unmittelbar unter D100 und oberhalb der LED D64, links und rechts. Diese sind aufgrund ihrer Lage die mutmaßlichen BZ1-Anschlüsse (A links, B rechts in genau dieser Fotoorientierung); Zuordnung und Polarität noch nicht elektrisch bestätigt. D100 könnte zum Summer-Treiber gehören, Funktion/Verschaltung offen. Pluszeichen neben D64 bezieht sich auf LED, nicht als BZ1-Polaritätsbeleg verwenden. Stromlos A/B jeweils gegen J1 G/V und Widerstand A↔B messen, keine externe Spannung anlegen. Keine weiteren Ausgaben.
 
+### Summer – Messrunde 1 (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| BZ1 A ↔ J1 G | Kein Durchgang |
+| BZ1 B ↔ J1 G | Kein Durchgang |
+| BZ1 A ↔ J1 V | Kein Durchgang |
+| BZ1 B ↔ J1 V | Durchgang |
+| BZ1 A ↔ B | 15,5 Ω (Nutzermeldung im Widerstandsmodus) |
+| S5 rechts ↔ J1 G | OL (200-kΩ-Bereich laut Messanweisung) |
+
+BZ1 B ist direkt mit J1 V verbunden; A könnte über einen Low-Side-Treiber geschaltet sein. 15,5 Ω im eingebauten Zustand sprechen für eine niederohmige Last (elektromagnetischer Summer möglich), beweisen jedoch weder die innere Last noch den aktiven/passiven Typ. Bei rein ohmscher Last wären 4,59 V / 15,5 Ω ≈ 0,30 A; das ist eine Modellrechnung, kein gemessener Betriebsstrom. Kein direkter GPIO-Anschluss und keine externe Gleichspannung zum Testen. D100 nahe den Anschlussstellen ist als mögliche Freilaufdiode zu prüfen, nicht bestätigt. Nächste stromlose Prüfungen: A/B gegen beide Pads von D100, anschließend A gegen die Pins von Q4/Q8 (bei beiden etwaige Treffer samt Position am Makrofoto nennen; bei keinem Treffer weitere Treiber verfolgen). BZ1-Originaltreiber nach Möglichkeit erhalten. Die OL-Messung am gemeinsamen Tasterknoten belegt keinen permanenten diskreten 47-kΩ-Pulldown im gewählten Messbereich; die aus Betriebswerten abgeleiteten ~45–46 kΩ bleiben eine effektive Modellgröße, möglicher interner/geschalteter Pfad. Keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
