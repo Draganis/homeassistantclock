@@ -645,6 +645,15 @@ Der Teiler wurde mit dem Original-Tasterknoten (S5 rechts) und J1 G verbunden; E
 
 S4/S5 bei drei Wiederholungsmessungen laut Nutzer unverändert. Abstand nur 20 mV, keine zuverlässige ADC-Klassifizierung vorgesehen; Verwechslung und Original-U5-/Quellenimpedanz-Einfluss noch nicht ausgeschlossen. Reihenfolge S4/S5 weicht von den vorherigen unbelasteten Messwerten ab und lässt sich nicht durch bloße Multiplikation mit dem Teilerfaktor erklären. Keine endgültigen Schwellenwerte oder Verdrahtungsentscheidung. Nächste Kontrolle: bei installiertem Teiler die Eingangsspannungen S4/S5 am roten Kabel gegen J1 G messen (aus 0,4 idealem Faktor rechnerisch 1,175/1,225 V); danach stromlos Teiler entfernen und dieselben beiden Tasten wieder direkt ohne Teiler gegen J1 G messen. Kein GPIO angeschlossen, keine Original-MCU-Entkopplung, keine Löteingriffe oder Käufe.
 
+### Kontrollmessung der Taster vor und nach Last (18.12.2026)
+
+| Taste | Ohne Teiler, gemeinsamer Tasterknoten | Mit Teiler, Eingang | Mit Teiler, Ausgang (vorherige Messreihe) |
+|---|---:|---:|---:|
+| S4 Plus | 1,79 V | 0,77 V | 0,47 V |
+| S5 Snooze | 1,58 V | 1,14 V | 0,49 V |
+
+Der belastete Eingang und der zuvor gemessene Ausgang sind insbesondere bei S4 nicht mit dem für eine ideale DC-Messung erwarteten Faktor 0,4 vereinbar; mögliche Messbedingungen/zeitliche Signaländerungen, Kontakt- oder Positionsfehler und Original-U5-Einfluss sind nicht geklärt. Der neue unbelastete S5-Wert unterscheidet sich zudem vom früher gemeldeten 1,06-V-Pegel. Keine zuverlässige Klassifizierung auf Basis dieser Werte. Nächster Schritt: stromlos (USB/Batterien entfernt, Kondensator entladen, Spannungsfreiheit geprüft), Teiler entfernt, alle Taster ungedrückt, Widerstände J1 V gegen linken Schaltkontakt S3/S4/S5/S7/S8 messen. Ziel: die individuellen Vorwiderstände und Möglichkeit einer getrennten, eigenen 3,3-V-Referenz mit definiertem Pulldown nach U5-Isolation prüfen. Bei In-Circuit-Messungen können Nebenpfade bestehen; niemals eine 3,3-V-Quelle auf das vorhandene 4,6-V-Versorgungsnetz legen. Kein ESP an Originalplatine, noch keine endgültige Entkopplungsstrategie oder Lötarbeit.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
