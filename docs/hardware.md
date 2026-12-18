@@ -593,6 +593,10 @@ Nächster Schritt: ESP32 allein über Micro-USB betreiben; GND gegen 3V3 und 5V 
 
 Referenzen: [Espressif GPIO/ADC1](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html), [ESP32 Datenblatt](https://documentation.espressif.com/ESP32_datasheet_en.pdf), [ADC-Kalibrierung/100 nF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_calibration.html), [TI SN74HCT245](https://www.ti.com/product/SN74HCT245).
  
+### ESP32-Versorgungsmessung
+
+ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND ↔ 5V = 4,90 V. Beide Versorgungsschienen im Leerlauf plausibel. Das belegt die Versorgung, nicht die Funktion von CPU, WLAN, GPIO, USB-UART oder Regler unter Last. Noch keine Verbindung zum Wecker, keine Firmware getestet. Nächster Schritt: Standalone-ESPHome-/USB-Kommunikationstest und vorhandenes Kleinmaterial für Pegelanpassung erfassen. Keine neuen Ausgaben.
+ 
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
