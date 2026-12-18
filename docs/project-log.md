@@ -292,6 +292,17 @@ Nächste stromlose Durchgangsprüfungen: bei S5 mit Beschriftung lesbar und Plat
 
 S5 links und R29 oben sind als gemeinsamer niederohmiger Knoten plausibel nachgewiesen. R29 (Aufdruck 154, nominell 150 kΩ) liegt an diesem Tasterknoten; offen, ob Serien-, Pull-up/down- oder Codierwiderstand. Ein fehlender Piepton über 150 kΩ ist erwartbar. Nächste stromlose Prüfungen: R29 unten gegen J1 G und J1 V, R29 unten gegen beide Pads von R26; danach U5-Zuordnung für S5 links/rechts und R29 unten, sofern erforderlich. Keine Annahme der Versorgung/ADC-Schaltung bis zur Messung. Keine zusätzlichen Ausgaben.
 
+### Taster – Messrunde 5 (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| R29 unten ↔ J1 G | Kein Durchgang |
+| R29 unten ↔ J1 V | Durchgang |
+| R29 unten ↔ R26 links | Durchgang |
+| R29 unten ↔ R26 rechts | Kein Durchgang |
+
+R29 (154, nominell 150 kΩ) verbindet J1 V (4,59 V im Betrieb gemessen) mit S5 links. R26 links nutzt denselben Versorgungsknoten. Das stützt die Hypothese einer widerstandsgekoppelten Tastenauswertung, erlaubt aber noch keine Entscheidung zwischen seriellem Codierwiderstand und Pull-up. S5 rechts ist nicht als Masse- oder gemeinsamer ADC-Knoten bestätigt. Nächste stromlose Prüfungen: S5 rechts gegen alle Pins U5; S5 links gegen alle Pins U5 (bei Mehrfachtreffern alle notieren); S5 rechts gegenüber jeweils beiden bestätigten Schaltkontakten von S3 und S8. Ggf. weitere Taster und Widerstände zuordnen. Originalspannungen nicht mit ESP32-Eingängen verbinden. Keine zusätzlichen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
