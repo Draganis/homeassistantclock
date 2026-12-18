@@ -14,9 +14,9 @@ Vier TC5020HJ-LED-Treiber, lineare Datenkaskade und gemeinsame Pins 3, 4 und 21.
 
 ## Summer und gemeinsamer Knoten (18.12.2026)
 
-**Korrektur nach Q3-Kontrollmessung:** Der gemeinsame Knoten U5 P9/U1 P21/R23 oben ist möglicherweise GND (0,4 Ω vom Q3-Kontakt zu allen diesen Punkten und J1 G). Die folgende frühere Interpretation als Steuerleitung ist überholt. R23 nicht abheben; tatsächliche GPIO-/Treibereingänge zunächst verifizieren. OE eventuell dauerhaft gegen Masse aktiv, HJ-Funktion bleibt unbestätigt.
+**Masse-Kontrollmessung bestätigt (18.12.2026):** U5 P9, U1 P21, R23 oben (frühere Orientierung) und Q3 oben links (Einzelpin unten) liegen jeweils mit 0,4 Ω an GND. /OE ist unter EJ-Referenzannahme dauerhaft aktiv; konkrete HJ-Funktion und Dimmstrategie offen. SDI, CLK, LE als drei aktive Busleitungen verfolgt. Kein Signal auf GND/P21 einspeisen.
 
-BZ1 B an 4,59-V-Versorgung, A an Q10 Einzelpin; anderer Q10-Anschluss an GND, Steueranschluss über R23 (10 kΩ). D100 parallel zu BZ1 bestätigt. Wichtig: R23-Eingang, U5 P9 und U1 P21 (mutmaßliches OE) liegen laut Kontrollmessungen auf demselben Netz. Originalfunktion unbekannt. Früherer, zurückgenommener Vorschlag war, R23-Eingangsende abzuheben. Bei GND-Knoten wäre das falsch; tatsächliche Steuerleitungen neu bestimmen und Originalcontroller sicher vom Bus trennen. Q10-Typ/Pegel prüfen; kein direkter Lastanschluss an ESP32. Keine Eingriffe oder Firmwaretests durchgeführt.
+BZ1 B an Versorgung, A an Q10 Einzelpin, D100 parallel zu BZ1 bestätigt. R23 (10 kΩ) ist vermutlich Pulldown am Q10-Steuernetz, nicht Serienwiderstand. Q3 oben rechts ist mutmaßlicher Steueranschluss. Q3/Q10-Treiberart, Steuerpfade und Pegel noch offen. Originalcontroller sicher vom Bus trennen; keine direkte Last an GPIO und R23 nicht abheben. Keine Eingriffe oder Firmwaretests durchgeführt.
 
 ## Geplante Entitäten
 
