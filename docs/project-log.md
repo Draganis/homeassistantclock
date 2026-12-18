@@ -479,6 +479,18 @@ Nächste stromlose Kontrolle: J1 G ↔ U5 P9; J1 G ↔ U1 P21; J1 G ↔ R23 oben
 
 Der gemeinsame Knoten ist damit als GND bestätigt. U1–U4 P21 sind gemeinsam mit GND verbunden (P21 = /OE gemäß verwandtem EJ-Datenblatt, HJ-Funktion weiterhin nicht abschließend verifiziert). U5 P9 ist GND, kein anzusteuerndes Signal. Drei aktive Display-Busleitungen verfolgt: SDI, CLK, LE. Helligkeitsstrategie und Pegel noch offen. Q3 Einzelpin am R79-rechts-Netz, oben links GND, oben rechts mutmaßlicher Steueranschluss. Q10 R23 ist wahrscheinlich ein 10-kΩ-Pulldown; tatsächliche Treibersteuerung noch nicht bestimmt. Neue Fotoorientierung (USB-C unter U5): Q10 Einzelpin oben, untere zwei Pins; früheres R23 unten entspricht voraussichtlich R23 links. Nächste stromlose Messung: Q10 unten rechts ↔ GND, Q10 unten links ↔ R23 links, Q3 oben rechts und Q10 unten links jeweils auf direkte niederohmige Verbindung zu U5-Pins abtasten. Bei keinem Treffer anschließend Widerstandspfad suchen. Keine Einspeisung, kein Löteingriff, keine neuen Ausgaben.
 
+### Treiber-Steuermessung – R10 und R23 (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| Q10 unten rechts ↔ J1 G | 0,5 Ω |
+| Q10 unten links ↔ R23 links | 0,3 Ω |
+| Q3 oben rechts ↔ R10 rechts | Verbindung gemeldet |
+| R10 links ↔ U5 P12 | Verbindung gemeldet |
+| R23 rechts ↔ U5 P9 | Verbindung gemeldet (GND bereits bestätigt) |
+
+Orientierung: USB-C unter U5, Q3 Einzelpin unten, Q10 Einzelpin oben. R23 (103 = 10 kΩ) ist damit zwischen mutmaßlichem Q10-Steuerknoten und GND geschaltet (Pulldown); R23 nicht als Serienwiderstand zum Controller behandeln. Der eigentliche Q10-Ansteuerpfad ist noch nicht ermittelt; R30 als Kandidat prüfen. Q3-Steuerknoten scheint über R10 am U5 P12 anzuliegen; derselbe U5-Pin wurde als gemeinsamer Tasterknoten gemessen. Verbindung quantitativ gegenprüfen, R10-Wert bestimmen und tatsächliches Betriebsverhalten klären. Keine Annahme einer unabhängigen Ambientesteuerung oder direkter ESP32-Pin-Zuordnung. Keine Verbindung zu ESP32, kein Löteingriff, keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
