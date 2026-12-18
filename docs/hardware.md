@@ -607,6 +607,14 @@ ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND �
 
 Nachtrag: Der 33k/22k-Steckversuch (5 × 11 kΩ) wurde erfolgreich durchgeführt. Zwei vorübergehende Fehlmessungen (3,183 V und 0,075 V) gingen auf vertauschte beziehungsweise irrtümlich mit VN/GPIO39 statt G34 verbundene Leitungen zurück. Nach Korrektur: 1,32948 V live in HA gegenüber 1,324 V rechnerischem Soll bei der früher gemessenen Versorgung von 3,31 V (ca. +0,41 %); keine Multimeter-Vergleichsmessung dokumentiert. Damit ist der Teiler an der niederohmigen eigenen ESP-Versorgung getestet, nicht am hochohmigen Tasternetz. Als nächster reversibler Versuch soll der Teiler ohne ESP als passive Last am Originaltasterknoten geprüft und die Ausgangsspannungen per Multimeter gemessen werden. Original-U5 bleibt hierbei unverändert; keine ESP-/Weckerversorgungen zusammenschalten, keine GPIO-Signale einspeisen. Noch keine verbindliche Dimensionierung oder Lötarbeit.
 
+### Taster-Vorwiderstände und aktualisierter Schaltungsentwurf (18.12.2026)
+
+Stromlose Messung J1 V gegen linken Schaltkontakt, Taster nicht gedrückt: S3 Minus 330 kΩ, S5 Snooze 150 kΩ, S4 Plus 75 kΩ, S7 SET 33 kΩ, S8 Alarm 10 kΩ (Nutzermeldung). S3/S5 stimmen mit den bereits abgelesenen Aufdrucken überein. Das stützt die Architektur fünf Serienwiderstände von VDD zu fünf Tastern mit gemeinsamem Knoten U5 P13.
+
+Vorzugsweise bestehende ca. 4,6-V-Referenz und den getesteten 33k/22k-Teiler beibehalten, statt vorerst zusätzliche Versorgungstrennungen für eine eigene 3,3-V-Referenz vorzunehmen. Nur falls U5 P13 sicher entkoppelt ist und kein zusätzlicher Pulldown vorhanden ist, gilt ideal Vout = VDD × 22 kΩ / (R_Taste + 33 kΩ + 22 kΩ). Für 4,6 V: Minus 0,263 V, Snooze 0,494 V, Plus 0,778 V, SET 1,150 V, Alarm 1,557 V. Der Teiler begrenzt das Ausgangssignal bei 5 V und ideal niederohmigem Eingang nominal auf 2 V. Die erwarteten Pegel sind Modellwerte, nicht bestätigt; vorhandene weitere Last, tatsächlich gemessene Spannungen nach Entkopplung und ADC-Kalibrierung prüfen. 100 nF am ADC erst nach stabiler Verdrahtung, Entprellung und Mehrfachdruck später erproben.
+
+Nächster Schritt: Makrofoto U5 (Pin-1-Markierung, P13-Umgebung) und S5 samt sichtbarer Leiterbahn/ggf. Rückseite anfordern. Möglichst gut zugängliche, ausschließlich zum U5-P13-Eingang führende Trennstelle suchen und mit Durchgang vor dem Eingriff eindeutig prüfen. Keine Leiterbahn auf Verdacht trennen, keine unbekannte MCU-Funktion oder Versorgungsleitung ablöten. Erst danach Entkopplung, Spannungsfreiheit, Isolation und neue Tasterpegel prüfen, vor GPIO-Anschluss. Noch keine neuen Ausgaben, keine physische Änderung an der Originalplatine.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
