@@ -421,6 +421,16 @@ Neue Fotos: USB-C und J1 unterhalb U5, BZ1 oben rechts, Q3 unten rechts; Q3 hat 
 
 Nutzermeldung verwendet die vorherige Q3-Orientierung mit Einzelpin rechts; in der neuesten Fotoorientierung mit Einzelpin unten entspricht links unten dem oberen linken Pin (GND) und links oben dem oberen rechten Pin (möglicher Steueranschluss). Damit ergibt sich D79 rechts → R79 links → R79 (220 Ω) → Q3 einzelner Lastanschluss, Q3 weiterer Pin an GND. Low-Side-LED-Treiber sehr plausibel; D79 links zur Versorgung und Q3-Steuerung noch zu verifizieren. Nächste stromlose Prüfungen D79 links gegen J1 V und G, Q3 möglicher Steuerpin (vorher links oben / neu oben rechts) gegen U5-Pins auf Durchgang; bei keinem Treffer benachbarte Serienwiderstände und Verlauf verfolgen. Kein bestätigter Q3-Typ, keine Signalinjektion/ESP32-Anbindung. Keine Ausgaben.
 
+### Ambientebeleuchtung – Q3-Steuerung (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| D79 links ↔ J1 V | Durchgang |
+| D79 links ↔ J1 G | Kein Durchgang |
+| Q3 möglicher Steueranschluss ↔ U5 | P9 |
+
+D79 ist über J1-V-Zweig → LED → R79 (220 Ω) → Q3 → GND verschaltet; ein Low-Side-LED-Treiber ist plausibel. Meldung U5 P9 als Q3-Steueranschluss würde zusätzlich zu den bereits per Ohmmessung bestätigten U5 P9/U1 P21/R23-oben-Verbindungen auch die Ambientebeleuchtung auf dasselbe Netz legen. Ungewöhnliche gemeinsame Beschaltung, HJ-Funktion/Schaltverhalten unverifiziert. Nächste stromlose Kontrollmessung (200 Ω): Q3 Steueranschluss ↔ U5 P9, ↔ U1 P21, ↔ R23 oben und ↔ J1 G. Falls bestätigt, getrennte ESP32-Ansteuerung erfordert separat isolierbare Zweige, kein sofortiges Auslöten. Q4/Q8 und ihre LED-/Versorgungsfunktion vor Entfernung von U5 weiter untersuchen. Keine zusätzlichen Hardwarekosten.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
