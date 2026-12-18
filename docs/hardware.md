@@ -444,6 +444,18 @@ Wichtige Korrektur: Der vermeintliche gemeinsame Steuerknoten ist nach diesen Me
 
 Nächste stromlose Kontrolle: J1 G ↔ U5 P9; J1 G ↔ U1 P21; J1 G ↔ R23 oben; J1 G ↔ jeweils beide oberen Q3-Pins (neueste Fotoorientierung mit Einzelpin unten, USB-C unter U5). Stabile Widerstandswerte im 200-Ω-Bereich, Leitungsreferenz beachten. Danach wirkliche Treibereingangsnetze suchen (Q10 R23-unten-Knoten; Q3 abhängig von Ergebnis). Keine Löteingriffe oder Einspeisung, keine neuen Ausgaben.
 
+### Masse-Kontrollmessung – GND bestätigt (18.12.2026)
+
+| Messstrecke | Widerstand |
+|---|---:|
+| J1 G ↔ U5 P9 | 0,4 Ω |
+| J1 G ↔ U1 P21 | 0,4 Ω |
+| J1 G ↔ R23 oben (frühere Fotoorientierung) | 0,4 Ω |
+| J1 G ↔ Q3 oben links (Einzelpin unten) | 0,4 Ω |
+| J1 G ↔ Q3 oben rechts (Einzelpin unten) | OL |
+
+Der gemeinsame Knoten ist damit als GND bestätigt. U1–U4 P21 sind gemeinsam mit GND verbunden (P21 = /OE gemäß verwandtem EJ-Datenblatt, HJ-Funktion weiterhin nicht abschließend verifiziert). U5 P9 ist GND, kein anzusteuerndes Signal. Drei aktive Display-Busleitungen verfolgt: SDI, CLK, LE. Helligkeitsstrategie und Pegel noch offen. Q3 Einzelpin am R79-rechts-Netz, oben links GND, oben rechts mutmaßlicher Steueranschluss. Q10 R23 ist wahrscheinlich ein 10-kΩ-Pulldown; tatsächliche Treibersteuerung noch nicht bestimmt. Neue Fotoorientierung (USB-C unter U5): Q10 Einzelpin oben, untere zwei Pins; früheres R23 unten entspricht voraussichtlich R23 links. Nächste stromlose Messung: Q10 unten rechts ↔ GND, Q10 unten links ↔ R23 links, Q3 oben rechts und Q10 unten links jeweils auf direkte niederohmige Verbindung zu U5-Pins abtasten. Bei keinem Treffer anschließend Widerstandspfad suchen. Keine Einspeisung, kein Löteingriff, keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
