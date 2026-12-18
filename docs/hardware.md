@@ -361,6 +361,19 @@ Q10 (dreipoliges SMD-Bauteil) ist damit plausibler Treiberkandidat für den Summ
 
 Zusammen mit BZ1 A ↔ Q10 links und BZ1 B ↔ J1 V ist eine Low-Side-Treiberschaltung sehr plausibel: Q10 links Last, rechts oben Masse, rechts unten Steueranschluss via R23 unten. Q10-Typ/Basis/Gate und Schaltverhalten noch nicht eindeutig identifiziert. R23 oben noch zum Controller verfolgen, Aufdruck/Wert erfassen. D100 mutmaßliche Freilaufdiode weiterhin separat per Kontinuität A/B gegen beide Pads prüfen. R30-Funktion offen. Kein direkter GPIO-Anschluss an BZ1 oder Q10 ohne Kenntnis der R23-Anbindung, Pegel und Trennung der Original-MCU; keine neuen Ausgaben.
 
+### Summer – Messrunde 3 (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| R23 oben ↔ U5 | P9 |
+| R23 Aufdruck | 103 (nominell 10 kΩ) |
+| BZ1 A ↔ D100 links | Durchgang |
+| BZ1 A ↔ D100 rechts | Durchgang |
+| BZ1 B ↔ D100 links | Durchgang |
+| BZ1 B ↔ D100 rechts | Durchgang |
+
+Wichtig: U5 P9 wurde in Runde 9 bereits als direkt mit U1 P21 (mutmaßliches OE) verbunden gemeldet. Die neue Messung würde Q10-Steuerung und Display-OE auf demselben MCU-Pin implizieren; das ist unbestätigt und ungewöhnlich, daher kein verbindlicher neuer Pinout-Eintrag. U5-Pin 1 in der neuesten horizontalen Fotoorientierung unten links; untere Reihe links nach rechts P1–P12, obere Reihe links nach rechts P24–P13. Kontrollmessung stromlos in 200-Ω-Bereich: R23 oben ↔ U5 P9, U1 P21 ↔ U5 P9, R23 oben ↔ U1 P21. Bei Abweichung Pinzählung/Messkontakt korrigieren. Die vier Pieptöne an D100 könnten durch BZ1 mit gemessenen 15,5 Ω zustande kommen; tatsächliche direkte Verbindungen mittels stabiler Widerstände A/B ↔ beide D100-Pads in 200-Ω-Bereich unterscheiden. Kein nachgewiesener Kurzschluss, keine bestätigte Diodenpolarität. Keine Signal-Injektion, kein ESP32, keine weiteren Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
