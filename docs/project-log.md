@@ -428,6 +428,10 @@ Keine direkte Verbindung der getesteten Q4/Q8-Pins zu D79 oder Masse festgestell
 
 Nutzer meldet R79 rechts ↔ Q3 einzelner Pin: Durchgang. Q3 ist damit ein Kandidat für die Ansteuerung eines LED-Zweiges, möglicherweise der Ambienteleiste. R79 Aufdruck 221 (220 Ω nominell) auf vorherigem Makrofoto. Q3 im Makrofoto mit BZ1/USB-C zwei Anschlüsse links, einzelner Anschluss rechts; Typ und Funktion nicht verifiziert. Nächste stromlose Prüfungen: R79 links gegen beide Pads D79 (Zuordnung zu LED prüfen); Q3 links oben/unten jeweils gegen J1 G und V (Versorgungs-/Schaltknoten finden). Ggf. D79-Pads gegen Versorgung/Masse prüfen. Keine Aussagen zu gesteuerter Beleuchtungsgruppe oder Polarität vor weiteren Messungen; keine Eingriffe/Ausgaben.
 
+### Ambientebeleuchtung – Fotoorientierung (18.12.2026)
+
+Neue Fotos: USB-C und J1 unterhalb U5, BZ1 oben rechts, Q3 unten rechts; Q3 hat in dieser Orientierung zwei obere Anschlüsse (links/rechts) und einen einzelnen unteren Anschluss. Dieser einzelne Pin ist derselbe bereits mit R79 rechts verbundene Anschluss, der auf dem um 90° anders orientierten vorherigen Foto rechts lag. R79-Aufdruck 221 (220 Ω) eindeutig lesbar zwischen D79 und D78. Tatsächliche Zuordnung R79↔LED noch offen. Nächste Messung Q3 oben links/rechts je gegen J1 G und V, R79 links gegen D79 links/rechts. Keine Fotos veröffentlicht.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
