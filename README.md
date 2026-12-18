@@ -2,7 +2,7 @@
 
 Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker mit Home-Assistant-Anbindung. Ziel: vorhandenes Gehäuse, Segmentanzeige, Tasten, Summer und möglichst die Originalelektronik weiterverwenden.
 
-**Stand: 18.12.2026 – Wecker geöffnet; vier TC5020HJ-LED-Treiber identifiziert und ihre lineare Kaskade sowie drei gemeinsame Steuerleitungen per Multimeter rekonstruiert. Versorgung gemessen: 4,59 V. Drei mutmaßliche aktive Bussignale bis U5 verfolgt; P21 liegt bestätigt auf Masse (vermutlich /OE); drei aktive Busleitungen verfolgt. Fünf Taster an gemeinsamem U5-P13-Knoten mit unterscheidbaren Spannungen identifiziert. Summerpfad U5 P24 über R30 und Ambientepfad U5 P12 über R10 (beide 1 kΩ) sowie separater Tasterknoten U5 P13 niederohmig verifiziert. U5 P10 und R14/R42 oben als VDD-Netz bestätigt (kein Steuerpin), Q8 speist alle geprüften Vorderseiten-LED-Anoden, Q4-Ausgang elektrisch getrennt. Q4 speist bestätigt alle vier U1–U4-Logikversorgungen. Korrigierte Betriebsspannungen vorliegend: Q4-Logikversorgung bei Helligkeitsänderung stabil, Q8-Ausgang korreliert mit Helligkeit; Versorgung vorerst unverändert lassen. Dimmstrategie, exaktes Displayprotokoll, Pegelanpassung, Funktionstest und Firmware noch offen.**
+**Stand: 18.12.2026 – Wecker geöffnet; vier TC5020HJ-LED-Treiber identifiziert und ihre lineare Kaskade sowie drei gemeinsame Steuerleitungen per Multimeter rekonstruiert. Versorgung gemessen: 4,59 V. Drei mutmaßliche aktive Bussignale bis U5 verfolgt; P21 liegt bestätigt auf Masse (vermutlich /OE); drei aktive Busleitungen verfolgt. Fünf Taster an gemeinsamem U5-P13-Knoten mit unterscheidbaren Spannungen identifiziert. Summerpfad U5 P24 über R30 und Ambientepfad U5 P12 über R10 (beide 1 kΩ) sowie separater Tasterknoten U5 P13 niederohmig verifiziert. U5 P10 und R14/R42 oben als VDD-Netz bestätigt (kein Steuerpin), Q8 speist alle geprüften Vorderseiten-LED-Anoden, Q4-Ausgang elektrisch getrennt. Q4 speist bestätigt alle vier U1–U4-Logikversorgungen. Korrigierte Betriebsspannungen vorliegend: Q4-Logikversorgung bei Helligkeitsänderung stabil, Q8-Ausgang korreliert mit Helligkeit; Versorgung vorerst unverändert lassen. ESPHome-Grundfirmware separat erfolgreich installiert; WLAN, HA-Integration und GPIO34-ADC-Test bestätigt (1,598 V am provisorischen 11k/11k-Teiler). Dimmstrategie, exaktes Displayprotokoll, Pegelanpassung, Originalhardware-Funktionstests und Wecklogik weiterhin offen.**
 
 ## Anforderungen
 
@@ -24,6 +24,7 @@ Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker m
 | ESP32-WROOM-32-Development-Board, 38 Pins, Micro-USB | Vorhanden, per Foto identifiziert | 0 EUR |
 | DHT (genauer Typ offen) | Vorhanden | 0 EUR |
 | Jumperkabel | Vorhanden | 0 EUR |
+| 11-kΩ-Metallfilmwiderstände, 100-nF-Keramikkondensatoren, Elko-Sortiment, Flussmittel, Entlötlitze | Vorhanden; kein Breadboard | Preis nicht gemeldet |
 | USB-Stromversorgung | Vorhanden | 0 EUR |
 | Bisher bekannter Kaufpreis | | **13,49 EUR** |
 | Restbudget vor etwaigen Versandkosten | | **16,51 EUR** |
@@ -38,7 +39,7 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Nächster Schritt
 
-ESP32 separat über USB versorgt und gemessen (3,31 V / 4,90 V); CPU-/Kommunikationstest offen; vorläufiger GPIO-Plan in Hardware-/Firmware-Dokumentation. Kein direkter Anschluss an die Weckerplatine, Pegelanpassung und Kleinmaterial klären. Summerbeschaltung ermitteln; sichere Entkopplung und Pegelanpassung des Displaybusses und der Taster prüfen. Anzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Identifikation der Displayansteuerung und Messung der Spannungen eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
+ESP32 separat über USB versorgt (3,31 V / 4,90 V), ESPHome-Grundfirmware, WLAN, HA-Integration und GPIO34-ADC-Test erfolgreich. Mit vorhandenem Kleinmaterial als Nächstes einen 33k/22k-Teiler (3 × 11 kΩ / 2 × 11 kΩ) separat testen; noch kein Anschluss an die Originalplatine. Danach sichere Entkopplung von U5, Pegelanpassung, Einfluss auf den hochohmigen Tasterknoten und Kalibrierung prüfen. Originalanzeige nach Zerlegung im USB-Betrieb getestet. Erst nach Prüfung des Displayprotokolls und der Signalpegel eine verbindliche Verdrahtung festlegen. Keine unbekannten Signale direkt mit dem ESP32 verbinden.
 
 ## Referenzen
 
