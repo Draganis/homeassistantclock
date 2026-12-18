@@ -295,6 +295,10 @@ Nutzer meldet R26 rechts ↔ S3 links: Durchgang. Damit liegt R26 zwischen dem i
 
 Gemeinsamer Taster-Signalknoten U5 P12 = S5 rechts = S3 rechts = S8 rechts ist damit plausibel nachgewiesen. S5 und S3 haben einzelne Widerstände zur 4,59-V-Versorgung auf der jeweils anderen Schaltkontaktseite (R29 bzw. R26). Das stützt die Hypothese der widerstandscodierten Auswertung per ADC deutlich, beweist jedoch weder die Software-Auswertung noch einen stabilen Spannungsteiler. S4/S7 und R26-Wert noch offen. Nächste Schritte: stromlos S4/S7 rechts gegen S5 rechts; danach im USB-Betrieb (DC-V-Bereich, rote Messleitung in separater V-Buchse, schwarze COM an J1 G) Spannung am gut zugänglichen S5-rechts-Pad bei losgelassenen Tastern sowie bei jeder einzeln gedrückten Taste erfassen. Bei schwankenden Messwerten notieren; Multimeter kann schnelle Scan-/Puls-Signale mitteln. Kein ESP32, keine Einspeisung. Bei Nutzung des Netzes später 3,3-V-Kompatibilität/Isolation sicherstellen. Keine neuen Ausgaben.
 
+### Taster – Widerstandsaufdrucke (18.12.2026)
+
+Neues Makrofoto von S3 zeigt den linken Nachbarwiderstand R26 mit eindeutig lesbarem Aufdruck 334 (nominell 330 kΩ), im Gegensatz zu R29 = 154 (150 kΩ). Rechts ist R27 sichtbar, Aufdruck bei gedrehter Lesart möglicherweise 753 (75 kΩ), noch nicht ausreichend eindeutig bestätigt; dessen Verbindung zu S4 oder anderen Tastern ist offen. Unterschiedliche Widerstandswerte stützen die Hypothese der Codierung über U5 P12. Noch keine neuen Spannungsmessungen oder Bestätigung aller fünf Taster am gemeinsamen Knoten. Foto nicht öffentlich hochgeladen.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
