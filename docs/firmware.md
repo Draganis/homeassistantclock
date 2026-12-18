@@ -16,7 +16,7 @@ Vier TC5020HJ-LED-Treiber, lineare Datenkaskade und gemeinsame Pins 3, 4 und 21.
 
 **Masse-Kontrollmessung bestätigt (18.12.2026):** U5 P9, U1 P21, R23 oben (frühere Orientierung) und Q3 oben links (Einzelpin unten) liegen jeweils mit 0,4 Ω an GND. /OE ist unter EJ-Referenzannahme dauerhaft aktiv; konkrete HJ-Funktion und Dimmstrategie offen. SDI, CLK, LE als drei aktive Busleitungen verfolgt. Kein Signal auf GND/P21 einspeisen.
 
-BZ1 B an Versorgung, A an Q10 Einzelpin, D100 parallel zu BZ1 bestätigt. R23 (10 kΩ) ist vermutlich Pulldown am Q10-Steuernetz, nicht Serienwiderstand. Q3 oben rechts ist mutmaßlicher Steueranschluss. Q3/Q10-Treiberart, Steuerpfade und Pegel noch offen. Originalcontroller sicher vom Bus trennen; keine direkte Last an GPIO und R23 nicht abheben. Keine Eingriffe oder Firmwaretests durchgeführt.
+BZ1 B an Versorgung, A an Q10 Einzelpin, D100 parallel zu BZ1 bestätigt. R23 (10 kΩ) ist vermutlich Pulldown am Q10-Steuernetz, nicht Serienwiderstand. Q3 oben rechts ist mutmaßlicher Steueranschluss; gemeldet: Q3 oben rechts ↔ R10 rechts, R10 links ↔ U5 P12 (gleichzeitig Tasterknoten). Direkte Widerstandskontrolle, R10-Wert und Betriebsverhalten offen. Q10 unten links ↔ R23 links 0,3 Ω, Q10 unten rechts ↔ GND 0,5 Ω, R23 rechts ↔ U5 P9/GND. R23 als 10-kΩ-Pulldown bestätigt, tatsächlicher Ansteuerpfad (R30 prüfen) unbekannt. Q3/Q10-Treiberart und Pegel offen. Keine gemeinsame ADC-/Ausgangskonfiguration annehmen. Originalcontroller sicher vom Bus trennen; keine direkte Last an GPIO und R23 nicht abheben. Keine Eingriffe oder Firmwaretests durchgeführt.
 
 ## Geplante Entitäten
 
