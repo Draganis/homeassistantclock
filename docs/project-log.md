@@ -397,6 +397,22 @@ Zusammen mit BZ1 A ↔ Q10 links und BZ1 B ↔ J1 V ist eine Low-Side-Treibersch
 
 Wichtig: U5 P9 wurde in Runde 9 bereits als direkt mit U1 P21 (mutmaßliches OE) verbunden gemeldet. Die neue Messung würde Q10-Steuerung und Display-OE auf demselben MCU-Pin implizieren; das ist unbestätigt und ungewöhnlich, daher kein verbindlicher neuer Pinout-Eintrag. U5-Pin 1 in der neuesten horizontalen Fotoorientierung unten links; untere Reihe links nach rechts P1–P12, obere Reihe links nach rechts P24–P13. Kontrollmessung stromlos in 200-Ω-Bereich: R23 oben ↔ U5 P9, U1 P21 ↔ U5 P9, R23 oben ↔ U1 P21. Bei Abweichung Pinzählung/Messkontakt korrigieren. Die vier Pieptöne an D100 könnten durch BZ1 mit gemessenen 15,5 Ω zustande kommen; tatsächliche direkte Verbindungen mittels stabiler Widerstände A/B ↔ beide D100-Pads in 200-Ω-Bereich unterscheiden. Kein nachgewiesener Kurzschluss, keine bestätigte Diodenpolarität. Keine Signal-Injektion, kein ESP32, keine weiteren Ausgaben.
 
+### Summer – Kontrollmessung (18.12.2026)
+
+| Messstrecke | Ergebnis (200-Ω-Bereich) |
+|---|---|
+| R23 oben ↔ U5 P9 | 0,3 Ω |
+| U1 P21 ↔ U5 P9 | 0,5 Ω |
+| R23 oben ↔ U1 P21 | 0,5 Ω |
+| BZ1 A ↔ D100 links | 0,3 Ω |
+| BZ1 A ↔ D100 rechts | 15,5 Ω |
+| BZ1 B ↔ D100 links | 15,5 Ω |
+| BZ1 B ↔ D100 rechts | 0,4 Ω |
+
+Kontrollmessungen bestätigen entgegen der ursprünglichen Annahme einen gemeinsamen niederohmigen Knoten U5 P9/U1 P21/R23 oben. Die genaue HJ-P21-Funktion und das originale zeitliche Schaltverhalten bleiben offen; keine spekulative Erklärung als nachgewiesen darstellen. Q10-Steuerzweig wird über R23 (10 kΩ) an diesem Knoten gespeist. Für unabhängige ESP32-Display-/Summersteuerung als Option später das U5-/Display-seitige Ende von R23 abheben und R23 mit separatem GPIO-Signal ansteuern (R23 und Q10 beibehalten, erst nach Pegel-/Treiberprüfung und dokumentiertem Isolationsnachweis; noch nicht ausführen). D100 ist niederohmig links mit BZ1 A und rechts mit BZ1 B verbunden, also parallel zu BZ1; die jeweils gegenüberliegenden 15,5 Ω entsprechen dem gemessenen Lastwiderstand. Freilaufdiode plausibel, Polarität noch nicht als gemessen belegt.
+
+Nächster Schritt: Q4/Q8, die an J1 V an ihren oberen linken Pins angeschlossen sind, für mögliche LED-/Ambientelicht-Versorgung untersuchen. Stromlos je Q4/Q8 den einzelnen unteren Pin gegen beide Pads einer eindeutig identifizierten LED der Ambientelichtreihe (z. B. D79) und J1 G prüfen; bei keinem Treffer benachbarte Serienwiderstände und andere LED-Gruppen verfolgen. Foto der LED-Leiste und Q4/Q8-Kontext ggf. für Orientierung. Keine Löteingriffe, keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
