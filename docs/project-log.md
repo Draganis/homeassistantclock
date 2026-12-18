@@ -662,6 +662,10 @@ Vorzugsweise bestehende ca. 4,6-V-Referenz und den getesteten 33k/22k-Teiler bei
 
 Nächster Schritt: Makrofoto U5 (Pin-1-Markierung, P13-Umgebung) und S5 samt sichtbarer Leiterbahn/ggf. Rückseite anfordern. Möglichst gut zugängliche, ausschließlich zum U5-P13-Eingang führende Trennstelle suchen und mit Durchgang vor dem Eingriff eindeutig prüfen. Keine Leiterbahn auf Verdacht trennen, keine unbekannte MCU-Funktion oder Versorgungsleitung ablöten. Erst danach Entkopplung, Spannungsfreiheit, Isolation und neue Tasterpegel prüfen, vor GPIO-Anschluss. Noch keine neuen Ausgaben, keine physische Änderung an der Originalplatine.
 
+### R28 am gemeinsamen Tasterknoten (18.12.2026)
+
+Makrofoto U5 (USB-C unten, Pin-1-Markierung oben links; P13 unten rechts) zeigt R28 mit Aufdruck 105 (nominal 1 MΩ). Stromlose Durchgangsprüfung: S5 rechts ↔ R28 links piept; J1 G ↔ R28 rechts piept. Widerstand zwischen R28 links/rechts: Nutzerangabe „847“, Einheit noch nicht bestätigt. Damit ist R28 links ein zugänglicher Kandidat zum Abgreifen des Tastensignals; R28 liegt nach dem beobachteten Durchgang sehr wahrscheinlich als Pulldown am gemeinsamen Tasterknoten. In-Circuit-Widerstand kann durch Parallelpfade kleiner als der Nennwert sein. Vor einer Trennung U5 P13 ↔ R28 links direkt niederohmig verifizieren und ausschließlich zum U5-P13-Pad führenden Leiterbahnabschnitt identifizieren. R28 nicht als Serien-Trennstelle behandeln; der Pulldown soll zunächst erhalten bleiben. Keine Lötarbeiten/Leiterbahntrennung, kein ESP-Anschluss, keine privaten Rohbilder im Repository.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
