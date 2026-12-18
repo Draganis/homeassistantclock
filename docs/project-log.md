@@ -620,6 +620,14 @@ Referenzen: [Espressif GPIO/ADC1](https://docs.espressif.com/projects/esp-idf/en
 
 ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND ↔ 5V = 4,90 V. Beide Versorgungsschienen im Leerlauf plausibel. Das belegt die Versorgung, nicht die Funktion von CPU, WLAN, GPIO, USB-UART oder Regler unter Last. Noch keine Verbindung zum Wecker, keine Firmware getestet. Nächster Schritt: Standalone-ESPHome-/USB-Kommunikationstest und vorhandenes Kleinmaterial für Pegelanpassung erfassen. Keine neuen Ausgaben.
  
+### Standalone-ESPHome- und ADC-Test (18.12.2026)
+
+- ESP32 separat per USB versorgt; ESPHome-Grundfirmware installiert. Mehrere Flashversuche waren wegen serieller Kommunikationsfehler nötig; schließlich erfolgreich.
+- WLAN und native API erreichbar; in Home Assistant eingebunden. Der über HA ausgelesene Test-Spannungssensor an GPIO34 lieferte 1,598 V (gerundet). Test-YAML verwendet `platform: adc`, `attenuation: auto`, Aktualisierung alle 2 s. Kein separat protokollierter OTA-Test und keine Multimeter-Vergleichsmessung am ADC-Knoten vorhanden.
+- Aufbau: zwei 11-kΩ-Metallfilmwiderstände (1 %, 0,25 W) als provisorischer Spannungsteiler an der eigenen ESP32-3,3-V-Versorgung; erwarteter Wert rund 1,65 V, plausibler Live-Messwert. Die Steckverbindungen über Dupont-Kabel wurden ohne Breadboard hergestellt. Der Kondensator im Testaufbau ist nicht ausdrücklich bestätigt.
+- Vorhandenes Kleinmaterial: 11-kΩ-Widerstände, 100-nF-Keramikkondensatoren (104), Elko-Sortiment, Dupont-Kabel, Flussmittel und Entlötlitze; kein Steckbrett. Zusätzliche Kaufpreise nicht gemeldet, bisher dokumentierter Kaufpreis bleibt 13,49 EUR.
+- Nächster Versuch: 33 kΩ (3 × 11 kΩ in Reihe) oberhalb und 22 kΩ (2 × 11 kΩ in Reihe) unterhalb des ADC-Knotens; Faktor 0,4; 1,324 V bei 3,31 V Testversorgung, 2,0 V bei 5 V idealer niederohmiger Eingangsquelle. Ersetzt den früheren 27/22-kΩ-Entwurf vorläufig aufgrund des verfügbaren Kleinmaterials. Zuerst weiterhin ausschließlich am ESP32 testen; später ggf. 100 nF zwischen ADC-Knoten und GND. Der tatsächliche Tasterknoten ist hochohmig: zusätzliche Last, vorhandener Pulldown, Trennung von U5, Messabweichungen, Entprellung und Mehrfachdruck müssen neu geprüft werden. Keine bestätigte endgültige Dimensionierung, keine Verbindung zur Originalplatine, kein Löteingriff. Keine privaten Netzwerk- oder Zugangsdaten protokolliert.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
@@ -629,6 +637,8 @@ ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND �
 - [x] Gerät geöffnet, Übersichtsfotos beider Platinenseiten aufgenommen.
 - [x] Makrofotos U1–U5 und J1 aufgenommen; U1–U4 als TC5020HJ erkannt, U5 ohne lesbare Markierung.
 - [ ] Displaycontroller, Spannungen, Tasten, Summer, Platz identifizieren.
+- [x] ESPHome-Grundfirmware separat installiert, WLAN/HA-Integration und einfacher GPIO34-ADC-Test bestätigt.
+- [ ] 33k/22k-Tastenteiler separat testen und endgültige Dimensionierung nach Last-/Entkopplungsprüfung festlegen.
 - [ ] Verdrahtungsplan und ggf. notwendige Teile festlegen.
 - [ ] Erste Ziffern mit ESP32 darstellen.
 - [ ] Tasten und Summer übernehmen.
