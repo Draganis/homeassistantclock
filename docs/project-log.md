@@ -628,6 +628,8 @@ ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND �
 - Vorhandenes Kleinmaterial: 11-kΩ-Widerstände, 100-nF-Keramikkondensatoren (104), Elko-Sortiment, Dupont-Kabel, Flussmittel und Entlötlitze; kein Steckbrett. Zusätzliche Kaufpreise nicht gemeldet, bisher dokumentierter Kaufpreis bleibt 13,49 EUR.
 - Nächster Versuch: 33 kΩ (3 × 11 kΩ in Reihe) oberhalb und 22 kΩ (2 × 11 kΩ in Reihe) unterhalb des ADC-Knotens; Faktor 0,4; 1,324 V bei 3,31 V Testversorgung, 2,0 V bei 5 V idealer niederohmiger Eingangsquelle. Ersetzt den früheren 27/22-kΩ-Entwurf vorläufig aufgrund des verfügbaren Kleinmaterials. Zuerst weiterhin ausschließlich am ESP32 testen; später ggf. 100 nF zwischen ADC-Knoten und GND. Der tatsächliche Tasterknoten ist hochohmig: zusätzliche Last, vorhandener Pulldown, Trennung von U5, Messabweichungen, Entprellung und Mehrfachdruck müssen neu geprüft werden. Keine bestätigte endgültige Dimensionierung, keine Verbindung zur Originalplatine, kein Löteingriff. Keine privaten Netzwerk- oder Zugangsdaten protokolliert.
 
+Nachtrag: Der 33k/22k-Steckversuch (5 × 11 kΩ) wurde erfolgreich durchgeführt. Zwei vorübergehende Fehlmessungen (3,183 V und 0,075 V) gingen auf vertauschte beziehungsweise irrtümlich mit VN/GPIO39 statt G34 verbundene Leitungen zurück. Nach Korrektur: 1,32948 V live in HA gegenüber 1,324 V rechnerischem Soll bei der früher gemessenen Versorgung von 3,31 V (ca. +0,41 %); keine Multimeter-Vergleichsmessung dokumentiert. Damit ist der Teiler an der niederohmigen eigenen ESP-Versorgung getestet, nicht am hochohmigen Tasternetz. Als nächster reversibler Versuch soll der Teiler ohne ESP als passive Last am Originaltasterknoten geprüft und die Ausgangsspannungen per Multimeter gemessen werden. Original-U5 bleibt hierbei unverändert; keine ESP-/Weckerversorgungen zusammenschalten, keine GPIO-Signale einspeisen. Noch keine verbindliche Dimensionierung oder Lötarbeit.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
@@ -638,7 +640,8 @@ ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND �
 - [x] Makrofotos U1–U5 und J1 aufgenommen; U1–U4 als TC5020HJ erkannt, U5 ohne lesbare Markierung.
 - [ ] Displaycontroller, Spannungen, Tasten, Summer, Platz identifizieren.
 - [x] ESPHome-Grundfirmware separat installiert, WLAN/HA-Integration und einfacher GPIO34-ADC-Test bestätigt.
-- [ ] 33k/22k-Tastenteiler separat testen und endgültige Dimensionierung nach Last-/Entkopplungsprüfung festlegen.
+- [x] 33k/22k-Tastenteiler separat am ESP32 erfolgreich getestet.
+- [ ] Lastprüfung am Originaltasternetz, sichere Entkopplung und endgültige Dimensionierung.
 - [ ] Verdrahtungsplan und ggf. notwendige Teile festlegen.
 - [ ] Erste Ziffern mit ESP32 darstellen.
 - [ ] Tasten und Summer übernehmen.
