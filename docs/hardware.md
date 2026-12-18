@@ -401,6 +401,10 @@ Nächster Schritt: Q4/Q8, die an J1 V an ihren oberen linken Pins angeschlossen 
 
 Keine direkte Verbindung der getesteten Q4/Q8-Pins zu D79 oder Masse festgestellt. Funktion der Transistoren und Ambientelichtansteuerung bleiben offen; eine Verbindung über Serienwiderstände oder ein anderer Ausgangspin/LED-Kreis ist möglich. Nächste stromlose Prüfungen D79 beide Pads gegen J1 G und V, R79 beide Pads gegen die einzelnen unteren Pins Q4 und Q8. R79 liegt nahe der LED-Leiste; Zuordnung zu D79 noch nicht verifiziert. Keine Löteingriffe, keine zusätzlichen Ausgaben.
 
+### Ambientebeleuchtung – Nachtrag Q3 (18.12.2026)
+
+Nutzer meldet R79 rechts ↔ Q3 einzelner Pin: Durchgang. Q3 ist damit ein Kandidat für die Ansteuerung eines LED-Zweiges, möglicherweise der Ambienteleiste. R79 Aufdruck 221 (220 Ω nominell) auf vorherigem Makrofoto. Q3 im Makrofoto mit BZ1/USB-C zwei Anschlüsse links, einzelner Anschluss rechts; Typ und Funktion nicht verifiziert. Nächste stromlose Prüfungen: R79 links gegen beide Pads D79 (Zuordnung zu LED prüfen); Q3 links oben/unten jeweils gegen J1 G und V (Versorgungs-/Schaltknoten finden). Ggf. D79-Pads gegen Versorgung/Masse prüfen. Keine Aussagen zu gesteuerter Beleuchtungsgruppe oder Polarität vor weiteren Messungen; keine Eingriffe/Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
