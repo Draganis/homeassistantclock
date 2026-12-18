@@ -12,6 +12,10 @@ HA konfiguriert Alarmzeiten und liefert Klimadaten. Der ESP32 verarbeitet Uhrzei
 
 Vier TC5020HJ-LED-Treiber, lineare Datenkaskade und gemeinsame Pins 3, 4 und 21. Versorgung 4,59 V gemessen. Verbindung zum Originalcontroller U5: P5 → U1 P2 (mutmaßliches SDI), P20 → P3 (CLK), P21 → P4 (LE), P9 → P21 (OE). Signalbezeichnungen beruhen auf verwandtem TC5020EJ-Datenblatt und sind noch nicht funktional verifiziert. Wahrscheinlicher Firmwareansatz: 64-Bit-Schieberegister-Frame, Übernahme per Latch, Helligkeit per OE/PWM falls passend. Keine ESP32-Pins zugewiesen, Pegelkompatibilität und sichere Entkopplung des Originalcontrollers offen. Kein Flash-/Verdrahtungstest durchgeführt.
 
+## Summer und gemeinsamer Steuerknoten (18.12.2026)
+
+BZ1 B an 4,59-V-Versorgung, A an Q10 Einzelpin; anderer Q10-Anschluss an GND, Steueranschluss über R23 (10 kΩ). D100 parallel zu BZ1 bestätigt. Wichtig: R23-Eingang, U5 P9 und U1 P21 (mutmaßliches OE) liegen laut Kontrollmessungen auf demselben Netz. Originalfunktion unbekannt. Für getrennte Display-/Alarmsteuerung muss der Summerzweig elektrisch separiert werden (z. B. R23-Eingangsende später abheben), zusätzlich Originalcontroller sicher vom Bus trennen. Q10-Typ/Pegel prüfen; kein direkter Lastanschluss an ESP32. Keine Eingriffe oder Firmwaretests durchgeführt.
+
 ## Geplante Entitäten
 
 | Entität | Typ | Verhalten |
