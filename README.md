@@ -2,7 +2,7 @@
 
 Umbau eines günstigen LED-Digitalweckers zum lokal betriebenen ESPHome-Wecker mit Home-Assistant-Anbindung. Ziel: vorhandenes Gehäuse, Segmentanzeige, Tasten, Summer und möglichst die Originalelektronik weiterverwenden.
 
-**Stand: 18.12.2026 – Wecker geöffnet; vier TC5020HJ-LED-Treiber identifiziert und ihre lineare Kaskade sowie drei gemeinsame Steuerleitungen per Multimeter rekonstruiert. Versorgung gemessen: 4,59 V. Drei mutmaßliche aktive Bussignale bis U5 verfolgt; P21 liegt bestätigt auf Masse (vermutlich /OE); drei aktive Busleitungen verfolgt. Fünf Taster an gemeinsamem U5-P13-Knoten mit unterscheidbaren Spannungen identifiziert. Summerpfad U5 P24 über R30 und Ambientepfad U5 P12 über R10 (beide 1 kΩ) sowie separater Tasterknoten U5 P13 niederohmig verifiziert. Q4/Q8-Funktion, Dimmstrategie, exaktes Displayprotokoll, Pegelanpassung, Funktionstest und Firmware noch offen.**
+**Stand: 18.12.2026 – Wecker geöffnet; vier TC5020HJ-LED-Treiber identifiziert und ihre lineare Kaskade sowie drei gemeinsame Steuerleitungen per Multimeter rekonstruiert. Versorgung gemessen: 4,59 V. Drei mutmaßliche aktive Bussignale bis U5 verfolgt; P21 liegt bestätigt auf Masse (vermutlich /OE); drei aktive Busleitungen verfolgt. Fünf Taster an gemeinsamem U5-P13-Knoten mit unterscheidbaren Spannungen identifiziert. Summerpfad U5 P24 über R30 und Ambientepfad U5 P12 über R10 (beide 1 kΩ) sowie separater Tasterknoten U5 P13 niederohmig verifiziert. Gemeinsamer Q4/Q8-Steuerpfad U5 P10 verifiziert, Q8 speist D1+ der Anzeige. Q4-Ausgang, Dimmstrategie, exaktes Displayprotokoll, Pegelanpassung, Funktionstest und Firmware noch offen.**
 
 ## Anforderungen
 
