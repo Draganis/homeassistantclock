@@ -258,6 +258,17 @@ Die tatsächlich schaltenden Kontaktpaare von S5 und S8 sind damit als mechanisc
 
 Nächste stromlose Durchgangsprüfungen: bei S5 mit Beschriftung lesbar und Platinenkante oben die zuvor als wirkliche Schaltkontakte bestätigten linken/rechten Kontakte jeweils gegen R29 oberes (tasternahes) und unteres Pad messen. Anschließend je nach Ergebnis Widerstandsnetz und U5-Anschlüsse verfolgen. S5/S8 nach sicherer elektrischer Isolation grundsätzlich als mechanische ESP32-Schließer weiterverwendbar. Kein Kauf oder Löteingriff.
 
+### Taster – Messrunde 4 (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| S5 links ↔ R29 oben | Durchgang |
+| S5 links ↔ R29 unten | Kein Durchgang |
+| S5 rechts ↔ R29 oben | Kein Durchgang |
+| S5 rechts ↔ R29 unten | Kein Durchgang |
+
+S5 links und R29 oben sind als gemeinsamer niederohmiger Knoten plausibel nachgewiesen. R29 (Aufdruck 154, nominell 150 kΩ) liegt an diesem Tasterknoten; offen, ob Serien-, Pull-up/down- oder Codierwiderstand. Ein fehlender Piepton über 150 kΩ ist erwartbar. Nächste stromlose Prüfungen: R29 unten gegen J1 G und J1 V, R29 unten gegen beide Pads von R26; danach U5-Zuordnung für S5 links/rechts und R29 unten, sofern erforderlich. Keine Annahme der Versorgung/ADC-Schaltung bis zur Messung. Keine zusätzlichen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
