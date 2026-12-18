@@ -371,6 +371,19 @@ Nutzer meldet folgende Durchgangsverbindungen (Lage gemäß neuem Makrofoto: BZ1
 
 Q10 (dreipoliges SMD-Bauteil) ist damit plausibler Treiberkandidat für den Summer. Q4/Q8 teilen den B/V-Versorgungsknoten; deren Funktion ist nicht nachgewiesen. Q10-Typ (BJT, MOSFET usw.) und Pinout unbekannt, Low-Side-Topologie weiterhin Hypothese. Nächste stromlose Prüfungen Q10 rechts oben/unten jeweils gegen J1 G; beide rechten Pins gegenüber R23 oben/unten und bei Bedarf R30. D100-Verbindung noch nicht gemeldet. Keine Signalinjektion, kein ESP32-Anschluss, keine neuen Ausgaben.
 
+### Summer – Q10-Messung (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| Q10 rechts oben ↔ J1 G | Durchgang |
+| Q10 rechts unten ↔ J1 G | Kein Durchgang |
+| Q10 rechts oben ↔ R23 oben | Kein Durchgang |
+| Q10 rechts oben ↔ R23 unten | Kein Durchgang |
+| Q10 rechts unten ↔ R23 oben | Kein Durchgang |
+| Q10 rechts unten ↔ R23 unten | Durchgang |
+
+Zusammen mit BZ1 A ↔ Q10 links und BZ1 B ↔ J1 V ist eine Low-Side-Treiberschaltung sehr plausibel: Q10 links Last, rechts oben Masse, rechts unten Steueranschluss via R23 unten. Q10-Typ/Basis/Gate und Schaltverhalten noch nicht eindeutig identifiziert. R23 oben noch zum Controller verfolgen, Aufdruck/Wert erfassen. D100 mutmaßliche Freilaufdiode weiterhin separat per Kontinuität A/B gegen beide Pads prüfen. R30-Funktion offen. Kein direkter GPIO-Anschluss an BZ1 oder Q10 ohne Kenntnis der R23-Anbindung, Pegel und Trennung der Original-MCU; keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
