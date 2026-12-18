@@ -321,6 +321,10 @@ Alle fünf mechanischen Taster teilen U5 P12; die Spannungen sind im gemessenen 
 
 Nächste Schritte: stromlos optional Widerstand S5 rechts gegen J1 G (200-kΩ-Bereich, nach Entladung; in-circuit kein garantierter Pulldown-Wert). Summer BZ1: beide tatsächlichen Anschlusskontakte gegen J1 G/V durchmessen, Widerstand direkt zwischen beiden Kontakten erfassen (ggf. höherer Messbereich, Polarität notieren), Makrofoto BZ1 und Umgebung bzw. Rückseite anfertigen. Daraus allein keinen aktiven/passiven Summer-Typ ableiten; Originalansteuerung nachvollziehen, nicht direkt an GPIO oder 5 V anschließen. Keine neuen Ausgaben.
 
+### Summer – Zugängliche Messpunkte (18.12.2026)
+
+Makrofoto der Rückseite von BZ1 (LED-Seite der Platine) zeigt zwei große runde Lötstellen unmittelbar unter D100 und oberhalb der LED D64, links und rechts. Diese sind aufgrund ihrer Lage die mutmaßlichen BZ1-Anschlüsse (A links, B rechts in genau dieser Fotoorientierung); Zuordnung und Polarität noch nicht elektrisch bestätigt. D100 könnte zum Summer-Treiber gehören, Funktion/Verschaltung offen. Pluszeichen neben D64 bezieht sich auf LED, nicht als BZ1-Polaritätsbeleg verwenden. Stromlos A/B jeweils gegen J1 G/V und Widerstand A↔B messen, keine externe Spannung anlegen. Keine weiteren Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
