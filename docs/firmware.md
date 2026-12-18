@@ -1,6 +1,6 @@
 # Firmwarekonzept (ESPHome)
 
-Entwurf, nicht kompiliert oder auf Hardware getestet. Kein flashbares Release, keine erfundenen GPIO-Zuweisungen.
+Wecker-Firmwarekonzept weiterhin Entwurf, noch nicht als vollständiger Wecker kompiliert oder auf der Originalhardware getestet. Stand 18.12.2026: Die ESPHome-Grundfirmware läuft separat auf dem ESP32; WLAN, HA-Integration und GPIO34-ADC-Test (1,598 V am provisorischen 11k/11k-Teiler) sind bestätigt. Keine Verbindung zur Originalplatine und kein vollständiges flashbares Wecker-Release.
 
 ## Architektur
 
@@ -20,7 +20,7 @@ BZ1 B an Versorgung, A an Q10 Einzelpin, D100 parallel zu BZ1 bestätigt. Q10-St
 
 ## Vorläufiger ESP32-Pinplan
 
-ESP32-WROOM-32-Development-Board, 38 Pins, Micro-USB. GPIO23 DATA, GPIO18 CLK, GPIO21 LE, GPIO25 Summer, GPIO26 Ambiente, GPIO34 Taster-ADC (ADC1_CH6), GPIO27 optional DHT. /OE der LED-Treiber auf GND lassen, kein GPIO an U5 P9/P10. Alle Ausgänge erst über geplante Pegelanpassung nach Entkopplung von U5 betreiben; ADC über geplanten 27k/22k-Teiler und 100 nF, neu kalibrieren. Details und Referenzen in [hardware.md](hardware.md). Versorgung im separaten USB-Betrieb gemessen: 3,31 V an 3V3, 4,90 V an 5V. CPU-/Kommunikations-/Firmwaretest und Flashvorgang noch offen.
+ESP32-WROOM-32-Development-Board, 38 Pins, Micro-USB. GPIO23 DATA, GPIO18 CLK, GPIO21 LE, GPIO25 Summer, GPIO26 Ambiente, GPIO34 Taster-ADC (ADC1_CH6), GPIO27 optional DHT. /OE der LED-Treiber auf GND lassen, kein GPIO an U5 P9/P10. Alle Ausgänge erst über geplante Pegelanpassung nach Entkopplung von U5 betreiben; ADC-Teiler als Kandidat aus vorhandenem Kleinmaterial nun 33k/22k (3 × 11k / 2 × 11k), 100 nF optional im folgenden Versuch, neu kalibrieren. Der frühere 27k/22k-Entwurf ist damit vorläufig ersetzt; Last des hochohmigen Tasternetzes und Entkopplung von U5 prüfen. Details und Referenzen in [hardware.md](hardware.md). Versorgung im separaten USB-Betrieb gemessen: 3,31 V an 3V3, 4,90 V an 5V. ESPHome-Grundfirmware erfolgreich installiert; WLAN, Native API und ADC in HA bestätigt. Der 33k/22k-Versuch steht noch aus.
 
 ## Geplante Entitäten
 
