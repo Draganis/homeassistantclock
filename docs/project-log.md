@@ -630,6 +630,21 @@ ESP32-Development-Board separat über USB versorgt: GND ↔ 3V3 = 3,31 V; GND �
 
 Nachtrag: Der 33k/22k-Steckversuch (5 × 11 kΩ) wurde erfolgreich durchgeführt. Zwei vorübergehende Fehlmessungen (3,183 V und 0,075 V) gingen auf vertauschte beziehungsweise irrtümlich mit VN/GPIO39 statt G34 verbundene Leitungen zurück. Nach Korrektur: 1,32948 V live in HA gegenüber 1,324 V rechnerischem Soll bei der früher gemessenen Versorgung von 3,31 V (ca. +0,41 %); keine Multimeter-Vergleichsmessung dokumentiert. Damit ist der Teiler an der niederohmigen eigenen ESP-Versorgung getestet, nicht am hochohmigen Tasternetz. Als nächster reversibler Versuch soll der Teiler ohne ESP als passive Last am Originaltasterknoten geprüft und die Ausgangsspannungen per Multimeter gemessen werden. Original-U5 bleibt hierbei unverändert; keine ESP-/Weckerversorgungen zusammenschalten, keine GPIO-Signale einspeisen. Noch keine verbindliche Dimensionierung oder Lötarbeit.
 
+### Passiver 33k/22k-Teiler am Originaltasternetz (18.12.2026)
+
+Der Teiler wurde mit dem Original-Tasterknoten (S5 rechts) und J1 G verbunden; ESP32 blieb vollständig getrennt, U5 unverändert. Messung am Ausgang des Teilers laut Nutzer:
+
+| Taste | Spannung |
+|---|---:|
+| Keine | 0,00 V |
+| S3 Minus | 0,26 V |
+| S4 Plus | 0,47 V |
+| S5 Snooze | 0,49 V |
+| S7 SET | 0,83 V |
+| S8 Alarm | 1,35 V |
+
+S4/S5 bei drei Wiederholungsmessungen laut Nutzer unverändert. Abstand nur 20 mV, keine zuverlässige ADC-Klassifizierung vorgesehen; Verwechslung und Original-U5-/Quellenimpedanz-Einfluss noch nicht ausgeschlossen. Reihenfolge S4/S5 weicht von den vorherigen unbelasteten Messwerten ab und lässt sich nicht durch bloße Multiplikation mit dem Teilerfaktor erklären. Keine endgültigen Schwellenwerte oder Verdrahtungsentscheidung. Nächste Kontrolle: bei installiertem Teiler die Eingangsspannungen S4/S5 am roten Kabel gegen J1 G messen (aus 0,4 idealem Faktor rechnerisch 1,175/1,225 V); danach stromlos Teiler entfernen und dieselben beiden Tasten wieder direkt ohne Teiler gegen J1 G messen. Kein GPIO angeschlossen, keine Original-MCU-Entkopplung, keine Löteingriffe oder Käufe.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
