@@ -432,6 +432,18 @@ Nutzer meldet R79 rechts ↔ Q3 einzelner Pin: Durchgang. Q3 ist damit ein Kandi
 
 Neue Fotos: USB-C und J1 unterhalb U5, BZ1 oben rechts, Q3 unten rechts; Q3 hat in dieser Orientierung zwei obere Anschlüsse (links/rechts) und einen einzelnen unteren Anschluss. Dieser einzelne Pin ist derselbe bereits mit R79 rechts verbundene Anschluss, der auf dem um 90° anders orientierten vorherigen Foto rechts lag. R79-Aufdruck 221 (220 Ω) eindeutig lesbar zwischen D79 und D78. Tatsächliche Zuordnung R79↔LED noch offen. Nächste Messung Q3 oben links/rechts je gegen J1 G und V, R79 links gegen D79 links/rechts. Keine Fotos veröffentlicht.
 
+### Ambientebeleuchtung – Q3-Messung (18.12.2026)
+
+| Messstrecke | Ergebnis |
+|---|---|
+| Q3 links oben ↔ J1 G (vorherige Fotoorientierung) | Kein Durchgang |
+| Q3 links unten ↔ J1 G (vorherige Fotoorientierung) | Durchgang |
+| Q3 links oben/unten ↔ J1 V | Jeweils kein Durchgang |
+| R79 links ↔ D79 links | Kein Durchgang |
+| R79 links ↔ D79 rechts | Durchgang |
+
+Nutzermeldung verwendet die vorherige Q3-Orientierung mit Einzelpin rechts; in der neuesten Fotoorientierung mit Einzelpin unten entspricht links unten dem oberen linken Pin (GND) und links oben dem oberen rechten Pin (möglicher Steueranschluss). Damit ergibt sich D79 rechts → R79 links → R79 (220 Ω) → Q3 einzelner Lastanschluss, Q3 weiterer Pin an GND. Low-Side-LED-Treiber sehr plausibel; D79 links zur Versorgung und Q3-Steuerung noch zu verifizieren. Nächste stromlose Prüfungen D79 links gegen J1 V und G, Q3 möglicher Steuerpin (vorher links oben / neu oben rechts) gegen U5-Pins auf Durchgang; bei keinem Treffer benachbarte Serienwiderstände und Verlauf verfolgen. Kein bestätigter Q3-Typ, keine Signalinjektion/ESP32-Anbindung. Keine Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
