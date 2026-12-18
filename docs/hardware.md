@@ -245,6 +245,19 @@ Nächste stromlose Prüfungen: tatsächliche Schaltkontaktpaare von S5/S8 anhand
 
 Keine direkte Verbindung der geprüften Kontakte zu VCC oder zueinander festgestellt. Aus diesen Messungen allein folgt nicht, dass alle Kontaktkombinationen unverbunden sind. Ob die tatsächlichen Schaltkontakte beim Betätigen niederohmig werden, ist noch nicht gemeldet. Nächster Schritt: zuerst bei S5/S8 den Widerstand direkt zwischen den beiden Schaltkontakten messen (losgelassen und gedrückt, 200-Ω-Bereich, Leitungsreferenz 0,6 Ω). Falls keine klare Änderung, Makrofotografie der Anschlüsse und ggf. andere tatsächlich schaltende Kontaktpaare suchen. Erst danach weitere Widerstands-/Spannungsmessungen oder Entscheidung zur Anbindung. Keine Ausgaben oder Eingriffe.
 
+### Taster – Messrunde 3 (18.12.2026)
+
+| Messstrecke | Ergebnis (200-Ω-Bereich) |
+|---|---|
+| S5 Kontakte, losgelassen | OL |
+| S5 Kontakte, gedrückt | 0,50 Ω |
+| S8 Kontakte, losgelassen | OL |
+| S8 Kontakte, gedrückt | 0,4 Ω |
+
+Die tatsächlich schaltenden Kontaktpaare von S5 und S8 sind damit als mechanische Schließer bestätigt; die gedrückten Werte liegen nahe am zuvor ermittelten Messleitungswiderstand (Kontakt-/Messabweichung möglich). Makrofotos S5 zeigen den seitlich betätigten SMD-Taster mit Metallbefestigung und sichtbarem Nachbarwiderstand R29 mit Aufdruck 154 (nominell 150 kΩ). R26 befindet sich ebenfalls in Tastennähe. Eine Widerstandscodierung/ADC-Tastenauswertung ist möglich, aber nicht bewiesen. Fotos nicht in öffentliches Repo übernommen.
+
+Nächste stromlose Durchgangsprüfungen: bei S5 mit Beschriftung lesbar und Platinenkante oben die zuvor als wirkliche Schaltkontakte bestätigten linken/rechten Kontakte jeweils gegen R29 oberes (tasternahes) und unteres Pad messen. Anschließend je nach Ergebnis Widerstandsnetz und U5-Anschlüsse verfolgen. S5/S8 nach sicherer elektrischer Isolation grundsätzlich als mechanische ESP32-Schließer weiterverwendbar. Kein Kauf oder Löteingriff.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
