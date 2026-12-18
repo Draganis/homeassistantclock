@@ -20,7 +20,7 @@ BZ1 B an Versorgung, A an Q10 Einzelpin, D100 parallel zu BZ1 bestätigt. Q10-St
 
 ## Vorläufiger ESP32-Pinplan
 
-ESP32-WROOM-32-Development-Board, 38 Pins, Micro-USB. GPIO23 DATA, GPIO18 CLK, GPIO21 LE, GPIO25 Summer, GPIO26 Ambiente, GPIO34 Taster-ADC (ADC1_CH6), GPIO27 optional DHT. /OE der LED-Treiber auf GND lassen, kein GPIO an U5 P9/P10. Alle Ausgänge erst über geplante Pegelanpassung nach Entkopplung von U5 betreiben; ADC über geplanten 27k/22k-Teiler und 100 nF, neu kalibrieren. Details und Referenzen in [hardware.md](hardware.md). Kein Test oder Flashvorgang erfolgt.
+ESP32-WROOM-32-Development-Board, 38 Pins, Micro-USB. GPIO23 DATA, GPIO18 CLK, GPIO21 LE, GPIO25 Summer, GPIO26 Ambiente, GPIO34 Taster-ADC (ADC1_CH6), GPIO27 optional DHT. /OE der LED-Treiber auf GND lassen, kein GPIO an U5 P9/P10. Alle Ausgänge erst über geplante Pegelanpassung nach Entkopplung von U5 betreiben; ADC über geplanten 27k/22k-Teiler und 100 nF, neu kalibrieren. Details und Referenzen in [hardware.md](hardware.md). Versorgung im separaten USB-Betrieb gemessen: 3,31 V an 3V3, 4,90 V an 5V. CPU-/Kommunikations-/Firmwaretest und Flashvorgang noch offen.
 
 ## Geplante Entitäten
 
