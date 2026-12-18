@@ -504,6 +504,19 @@ Verifizierte Netze: U5 P12 → R10 (1 kΩ) → Q3-Steuerknoten; U5 P24 → R30 (
 
 U5 P10 steuert über R14 und R42 zwei separate Transistor-Steuerknoten; beide Q4/Q8 haben einen Versorgungspin an J1 V, der Einzelpin von Q8 speist mindestens D1+. Ein High-Side-Schaltpfad für mindestens Teile der Display-LED-Versorgung ist plausibel. Q4-Lastnetz noch unbekannt; Q4/Q8 nicht als verbundene Ausgänge behandeln. Aktive Polarität, Transistortyp, Widerstandsnennwerte und PWM-/Dimmfunktion noch nicht bestätigt. Kein direkter 3,3-V-GPIO-Anschluss an 4,59-V-High-Side-Netz. R30 links (U5 P24) ist im Durchgangsmodus nicht direkt mit V verbunden. Nächste stromlose Prüfung: Q4/Q8-Ausgänge gegeneinander; je beide Ausgänge gegen Pluspad einer eindeutig benannten LED der kleinen Anzeige, Aufdrucke R14/R42. Danach bei Originalbetrieb DC-Spannung an U5-P10-Netz (R14 oben) und beiden Q4/Q8-Ausgängen gegen GND bei verschiedenen Displayhelligkeiten messen. Kein Löteingriff, keine neuen Ausgaben.
 
+### LED-Versorgungsmessung – getrennte Q4/Q8-Ausgänge (18.12.2026)
+
+| Messstrecke / Bauteil | Ergebnis |
+|---|---|
+| Q4 Einzelpin ↔ Q8 Einzelpin | OL |
+| Geprüfte LEDs | Alle Vorderseiten-LEDs (Nutzerangabe) |
+| Q4 Einzelpin ↔ LED-Pluspads | OL |
+| Q8 Einzelpin ↔ LED-Pluspads | 0,3 Ω |
+| R14 Aufdruck | 102 (nominell 1 kΩ) |
+| R42 Aufdruck | 102 (nominell 1 kΩ) |
+
+Beide Transistoren werden über getrennte 1-kΩ-Widerstände vom selben U5 P10 angesteuert, ihre Ausgangsnetze sind jedoch getrennt. Q8 speist die Vorderseiten-LED-Anoden. Q4 speist keine der geprüften LED-Anoden; möglicher geschalteter Logikversorgungszweig für U1–U4 (U1 P24 hatte zuvor keinen Durchgang zu Elko-Plus, im Betrieb jedoch 4,59 V, C1 links ist mit U1 P24 verbunden). Diese Hypothese gezielt stromlos prüfen: Q4 Einzelpin links ↔ C1 links, U1 P24, U2 P24; Q8 Einzelpin links ↔ C1 links. Dimmfunktion nicht bestätigt; falls Q4 die Treiberlogik versorgt, gemeinsame Versorgung nicht unüberlegt per PWM schalten. Anschließend Pegel und Verhalten im Originalbetrieb prüfen. Keine Löteingriffe, keine neuen Ausgaben.
+ 
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
