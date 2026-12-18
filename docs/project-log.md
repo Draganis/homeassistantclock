@@ -322,6 +322,28 @@ Gemeinsamer Taster-Signalknoten U5 P12 = S5 rechts = S3 rechts = S8 rechts ist d
 
 Neues Makrofoto von S3 zeigt den linken Nachbarwiderstand R26 mit eindeutig lesbarem Aufdruck 334 (nominell 330 kΩ), im Gegensatz zu R29 = 154 (150 kΩ). Rechts ist R27 sichtbar, Aufdruck bei gedrehter Lesart möglicherweise 753 (75 kΩ), noch nicht ausreichend eindeutig bestätigt; dessen Verbindung zu S4 oder anderen Tastern ist offen. Unterschiedliche Widerstandswerte stützen die Hypothese der Codierung über U5 P12. Noch keine neuen Spannungsmessungen oder Bestätigung aller fünf Taster am gemeinsamen Knoten. Foto nicht öffentlich hochgeladen.
 
+### Taster – Messrunde 7 (18.12.2026)
+
+| Messung | Ergebnis |
+|---|---|
+| S4 rechts ↔ S5 rechts (stromlos) | Durchgang |
+| S7 rechts ↔ S5 rechts (stromlos) | Durchgang |
+
+Messung am gemeinsamen S5-rechts-/U5-P12-Knoten gegen J1 G im Original-USB-Betrieb:
+
+| Zustand | Spannung |
+|---|---:|
+| Keine Taste | 0 V |
+| S3 Minus | 0,56 V |
+| S5 Snooze | 1,06 V |
+| S4 Plus | 1,74 V |
+| S7 SET | 2,70 V |
+| S8 Alarm | 3,83 V |
+
+Alle fünf mechanischen Taster teilen U5 P12; die Spannungen sind im gemessenen Zustand unterschiedlich. Die widerstandscodierte Auswertung ist damit sehr gut gestützt; genaue ADC-/Firmwareimplementierung in U5 unbekannt. Für einen idealen Spannungsteiler bei den zuvor gemessenen 4,59 V ergibt sich aus R29 (150 kΩ) und 1,06 V ein äquivalenter Pulldown von ~45,0 kΩ; aus R26 (330 kΩ) und 0,56 V ~45,9 kΩ. Das ist vereinbar mit einem nominellen 47-kΩ-Pulldown bzw. einem ähnlichen internen/externen Widerstand, kein Nachweis eines spezifischen Bauteils. R27-Aufdruck möglicherweise 753 (75 kΩ); S4-Spannung wäre dazu passend, tatsächliche Zuordnung nicht gemessen. 3,83 V bei S8 liegt oberhalb der 3,3-V-ESP32-Versorgung; keine direkte Anbindung. Den Original-MCU-Eingang isolieren und geeignete Spannungsanpassung (z. B. isolierter 3,3-V-Tasterversorgungszweig mit eigener Referenz oder geeigneter Teiler) vorsehen; Signalquellenimpedanz, ADC-Messbereich, Eingangsbelastung, Pulldown, Toleranzen und Mehrfachdruck testen. Noch kein Kauf beschlossen.
+
+Nächste Schritte: stromlos optional Widerstand S5 rechts gegen J1 G (200-kΩ-Bereich, nach Entladung; in-circuit kein garantierter Pulldown-Wert). Summer BZ1: beide tatsächlichen Anschlusskontakte gegen J1 G/V durchmessen, Widerstand direkt zwischen beiden Kontakten erfassen (ggf. höherer Messbereich, Polarität notieren), Makrofoto BZ1 und Umgebung bzw. Rückseite anfertigen. Daraus allein keinen aktiven/passiven Summer-Typ ableiten; Originalansteuerung nachvollziehen, nicht direkt an GPIO oder 5 V anschließen. Keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
