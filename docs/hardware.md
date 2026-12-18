@@ -571,6 +571,28 @@ U1–U4-Logikversorgungsnetz bleibt bei den geprüften Helligkeitszuständen auf
 
 P10 ist als Versorgungsknoten (VDD) bestätigt, R14/R42 oben liegen direkt an V, nicht an unabhängigem MCU-Ausgang. Die frühere Interpretation eines gemeinsamen, aktiven Q4/Q8-Steuersignals wird zurückgenommen. Q4 versorgt U1–U4-Logik, Q8 die Vorderseiten-Anoden; genaue Bauteilarten, Schaltmechanismus und Dimmung weiterhin offen. Versorgungsschaltung R14/R42/Q4/Q8 und U5 P9/P10 zunächst unverändert lassen. Kein GPIO/Speisesignal auf P10, P9 oder geerdetes LED-Treiber-P21. Vorläufig sechs logische Schnittstellensignale für ESP32: DATA, CLK, LE, Ambientebeleuchtung, Summer, Taster-ADC; Dimmstrategie nach kontrolliertem Displaytest, Zusatzbedarf offen. Nächste Planung: ESP-WROOM-32-Modulvariante/Pinout, vorhandenes Kleinmaterial und mögliche Pegelanpassung erfassen; Q3/R10 und Q10/R30-Steuerpfade auf unerwartete Masse-/Versorgungsdirektverbindungen kontrollieren. Keine Lötarbeiten, keine Anschlüsse an ESP32, keine Ausgaben.
 
+### ESP32-Development-Board identifiziert und Anschlussvorschlag (nach Fotos)
+
+Das vorhandene Board ist ein klassisches ESP32-WROOM-32-Development-Board (38-polige Bauform, 19 Pins je Seite, Micro-USB, RST/BOOT-Taster, 3,3-V-Regler und USB-Seriell-Schaltung vorhanden). Exakte Hersteller-/Revisionsbezeichnung und USB-UART-Typ vom Foto nicht sicher lesbar. Pinbeschriftungen aus Vorderseitenfoto: G23/G18/G21, G25/G26/G34 verfügbar; 3V3 oben links, 5V unten links, GND u. a. rechts zwischen G21/G19. Keine privaten Rohbilder in GitHub.
+
+Vorläufiger Anschlussplan, noch NICHT verdrahten:
+
+| Funktion | Originalplatine (nach Trennen des U5-Signalpfads) | ESP32 |
+|---|---|---|
+| DATA | U1 P2, bisher U5 P5 | GPIO23 |
+| CLK | U1 P3, bisher U5 P20 | GPIO18 |
+| LE/LATCH | U1 P4, bisher U5 P21 | GPIO21 |
+| Summer | R30 links, bisher U5 P24 | GPIO25 |
+| Ambiente | R10 links, bisher U5 P12 | GPIO26 |
+| Taster-ADC | S5 rechts, bisher U5 P13 | GPIO34 (ADC1_CH6) |
+| optionaler DHT | separat | GPIO27 (Vorschlag) |
+
+GPIO34 ist Eingang ohne interne Pull-Widerstände, ADC1 bleibt für WLAN nutzbar. Flash-/Strapping-/UART-Pins nicht für diese Funktionen vorsehen. Keine Original-4,6-V-Logik direkt an ESP32-GPIOs anschließen. Kandidat für 3,3→4,6/5-V-Einzelausgänge: SN74HCT245 als fest gerichteter Puffer (TTL-Eingang VIH ≥2 V, VCC 4,5–5,5 V; Spannungsreserve, Ausgangsstrom, Einschaltzustände und Power-Sequencing noch prüfen). Nicht HC statt HCT verwenden ohne Pegelprüfung. Geplanter ADC-Kandidat: nach Isolation des ursprünglichen ADC-Knotens 27 kΩ vom Tasterknoten zum GPIO34 und 22 kΩ von GPIO34 nach GND (effektive Last 49 kΩ, Teilerfaktor 22/49; selbst 5 V am Eingang ergeben nominal 2,24 V). 100 nF am ADC als Rauschfilter; Werte neu messen/kalibrieren, vorhandenen Pulldown prüfen. Noch kein verbindlicher Schaltplan, keine Bauteile gekauft, keine direkte Last an GPIO oder Puffer.
+
+Nächster Schritt: ESP32 allein über Micro-USB betreiben; GND gegen 3V3 und 5V messen, ggf. serielle Erkennung prüfen. Vorhandenes Kleinmaterial und Programmierumgebung erfragen. Original-U5 bis zur geplanten Signaltrennung und Versorgungskontrolle unverändert lassen. Keine Einspeisung in 5V bei gleichzeitiger USB-Versorgung, keine Versorgungskopplung von zwei USB-Netzteilen. GPIOs, Pegelwandlerkandidat und ADC-Werte sind Entwurfsvorschläge, nicht getestet.
+
+Referenzen: [Espressif GPIO/ADC1](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html), [ESP32 Datenblatt](https://documentation.espressif.com/ESP32_datasheet_en.pdf), [ADC-Kalibrierung/100 nF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_calibration.html), [TI SN74HCT245](https://www.ti.com/product/SN74HCT245).
+ 
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
