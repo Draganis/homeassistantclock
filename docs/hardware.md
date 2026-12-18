@@ -280,6 +280,10 @@ S5 links und R29 oben sind als gemeinsamer niederohmiger Knoten plausibel nachge
 
 R29 (154, nominell 150 kΩ) verbindet J1 V (4,59 V im Betrieb gemessen) mit S5 links. R26 links nutzt denselben Versorgungsknoten. Das stützt die Hypothese einer widerstandsgekoppelten Tastenauswertung, erlaubt aber noch keine Entscheidung zwischen seriellem Codierwiderstand und Pull-up. S5 rechts ist nicht als Masse- oder gemeinsamer ADC-Knoten bestätigt. Nächste stromlose Prüfungen: S5 rechts gegen alle Pins U5; S5 links gegen alle Pins U5 (bei Mehrfachtreffern alle notieren); S5 rechts gegenüber jeweils beiden bestätigten Schaltkontakten von S3 und S8. Ggf. weitere Taster und Widerstände zuordnen. Originalspannungen nicht mit ESP32-Eingängen verbinden. Keine zusätzlichen Ausgaben.
 
+### Taster – Nachtrag R26/S3 (18.12.2026)
+
+Nutzer meldet R26 rechts ↔ S3 links: Durchgang. Damit liegt R26 zwischen dem in Runde 5 bestätigten J1-V-Knoten und S3 links, analog zu R29 für S5. Widerstandscodierung oder separate Pull-ups sind weiter möglich. R26-Aufdruck auf Foto nicht eindeutig abgelesen; Wert offen. Als nächstes stromlos S3 rechts ↔ S5 rechts prüfen und beide rechten Kontakte U5 zuordnen (bei gemeinsamem Netz genügt einmaliges Verfolgen); R26-Aufdruck ablesen. S5 links ↔ U5 weiterhin offen. Keine neue Ausgabe.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
