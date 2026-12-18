@@ -288,16 +288,16 @@ Nutzer meldet R26 rechts ↔ S3 links: Durchgang. Damit liegt R26 zwischen dem i
 
 | Messstrecke | Ergebnis |
 |---|---|
-| S5 rechts ↔ U5 | P12 |
+| S5 rechts ↔ U5 | P13 (nachträglich korrigiert) |
 | S5 links ↔ U5 | Kein Treffer |
 | S5 rechts ↔ S3 | Rechter Schaltkontakt |
 | S5 rechts ↔ S8 | Rechter Schaltkontakt |
 
-Gemeinsamer Taster-Signalknoten U5 P12 = S5 rechts = S3 rechts = S8 rechts ist damit plausibel nachgewiesen. S5 und S3 haben einzelne Widerstände zur 4,59-V-Versorgung auf der jeweils anderen Schaltkontaktseite (R29 bzw. R26). Das stützt die Hypothese der widerstandscodierten Auswertung per ADC deutlich, beweist jedoch weder die Software-Auswertung noch einen stabilen Spannungsteiler. S4/S7 und R26-Wert noch offen. Nächste Schritte: stromlos S4/S7 rechts gegen S5 rechts; danach im USB-Betrieb (DC-V-Bereich, rote Messleitung in separater V-Buchse, schwarze COM an J1 G) Spannung am gut zugänglichen S5-rechts-Pad bei losgelassenen Tastern sowie bei jeder einzeln gedrückten Taste erfassen. Bei schwankenden Messwerten notieren; Multimeter kann schnelle Scan-/Puls-Signale mitteln. Kein ESP32, keine Einspeisung. Bei Nutzung des Netzes später 3,3-V-Kompatibilität/Isolation sicherstellen. Keine neuen Ausgaben.
+Gemeinsamer Taster-Signalknoten U5 P13 = S5 rechts = S3 rechts = S8 rechts ist damit plausibel nachgewiesen. S5 und S3 haben einzelne Widerstände zur 4,59-V-Versorgung auf der jeweils anderen Schaltkontaktseite (R29 bzw. R26). Das stützt die Hypothese der widerstandscodierten Auswertung per ADC deutlich, beweist jedoch weder die Software-Auswertung noch einen stabilen Spannungsteiler. S4/S7 und R26-Wert noch offen. Nächste Schritte: stromlos S4/S7 rechts gegen S5 rechts; danach im USB-Betrieb (DC-V-Bereich, rote Messleitung in separater V-Buchse, schwarze COM an J1 G) Spannung am gut zugänglichen S5-rechts-Pad bei losgelassenen Tastern sowie bei jeder einzeln gedrückten Taste erfassen. Bei schwankenden Messwerten notieren; Multimeter kann schnelle Scan-/Puls-Signale mitteln. Kein ESP32, keine Einspeisung. Bei Nutzung des Netzes später 3,3-V-Kompatibilität/Isolation sicherstellen. Keine neuen Ausgaben.
 
 ### Taster – Widerstandsaufdrucke (18.12.2026)
 
-Neues Makrofoto von S3 zeigt den linken Nachbarwiderstand R26 mit eindeutig lesbarem Aufdruck 334 (nominell 330 kΩ), im Gegensatz zu R29 = 154 (150 kΩ). Rechts ist R27 sichtbar, Aufdruck bei gedrehter Lesart möglicherweise 753 (75 kΩ), noch nicht ausreichend eindeutig bestätigt; dessen Verbindung zu S4 oder anderen Tastern ist offen. Unterschiedliche Widerstandswerte stützen die Hypothese der Codierung über U5 P12. Noch keine neuen Spannungsmessungen oder Bestätigung aller fünf Taster am gemeinsamen Knoten. Foto nicht öffentlich hochgeladen.
+Neues Makrofoto von S3 zeigt den linken Nachbarwiderstand R26 mit eindeutig lesbarem Aufdruck 334 (nominell 330 kΩ), im Gegensatz zu R29 = 154 (150 kΩ). Rechts ist R27 sichtbar, Aufdruck bei gedrehter Lesart möglicherweise 753 (75 kΩ), noch nicht ausreichend eindeutig bestätigt; dessen Verbindung zu S4 oder anderen Tastern ist offen. Unterschiedliche Widerstandswerte stützen die Hypothese der Codierung über U5 P13. Noch keine neuen Spannungsmessungen oder Bestätigung aller fünf Taster am gemeinsamen Knoten. Foto nicht öffentlich hochgeladen.
 
 ### Taster – Messrunde 7 (18.12.2026)
 
@@ -306,7 +306,7 @@ Neues Makrofoto von S3 zeigt den linken Nachbarwiderstand R26 mit eindeutig lesb
 | S4 rechts ↔ S5 rechts (stromlos) | Durchgang |
 | S7 rechts ↔ S5 rechts (stromlos) | Durchgang |
 
-Messung am gemeinsamen S5-rechts-/U5-P12-Knoten gegen J1 G im Original-USB-Betrieb:
+Messung am gemeinsamen S5-rechts-/U5-P13-Knoten gegen J1 G im Original-USB-Betrieb:
 
 | Zustand | Spannung |
 |---|---:|
@@ -317,7 +317,7 @@ Messung am gemeinsamen S5-rechts-/U5-P12-Knoten gegen J1 G im Original-USB-Betri
 | S7 SET | 2,70 V |
 | S8 Alarm | 3,83 V |
 
-Alle fünf mechanischen Taster teilen U5 P12; die Spannungen sind im gemessenen Zustand unterschiedlich. Die widerstandscodierte Auswertung ist damit sehr gut gestützt; genaue ADC-/Firmwareimplementierung in U5 unbekannt. Für einen idealen Spannungsteiler bei den zuvor gemessenen 4,59 V ergibt sich aus R29 (150 kΩ) und 1,06 V ein äquivalenter Pulldown von ~45,0 kΩ; aus R26 (330 kΩ) und 0,56 V ~45,9 kΩ. Das ist vereinbar mit einem nominellen 47-kΩ-Pulldown bzw. einem ähnlichen internen/externen Widerstand, kein Nachweis eines spezifischen Bauteils. R27-Aufdruck möglicherweise 753 (75 kΩ); S4-Spannung wäre dazu passend, tatsächliche Zuordnung nicht gemessen. 3,83 V bei S8 liegt oberhalb der 3,3-V-ESP32-Versorgung; keine direkte Anbindung. Den Original-MCU-Eingang isolieren und geeignete Spannungsanpassung (z. B. isolierter 3,3-V-Tasterversorgungszweig mit eigener Referenz oder geeigneter Teiler) vorsehen; Signalquellenimpedanz, ADC-Messbereich, Eingangsbelastung, Pulldown, Toleranzen und Mehrfachdruck testen. Noch kein Kauf beschlossen.
+Alle fünf mechanischen Taster teilen U5 P13; die Spannungen sind im gemessenen Zustand unterschiedlich. Die widerstandscodierte Auswertung ist damit sehr gut gestützt; genaue ADC-/Firmwareimplementierung in U5 unbekannt. Für einen idealen Spannungsteiler bei den zuvor gemessenen 4,59 V ergibt sich aus R29 (150 kΩ) und 1,06 V ein äquivalenter Pulldown von ~45,0 kΩ; aus R26 (330 kΩ) und 0,56 V ~45,9 kΩ. Das ist vereinbar mit einem nominellen 47-kΩ-Pulldown bzw. einem ähnlichen internen/externen Widerstand, kein Nachweis eines spezifischen Bauteils. R27-Aufdruck möglicherweise 753 (75 kΩ); S4-Spannung wäre dazu passend, tatsächliche Zuordnung nicht gemessen. 3,83 V bei S8 liegt oberhalb der 3,3-V-ESP32-Versorgung; keine direkte Anbindung. Den Original-MCU-Eingang isolieren und geeignete Spannungsanpassung (z. B. isolierter 3,3-V-Tasterversorgungszweig mit eigener Referenz oder geeigneter Teiler) vorsehen; Signalquellenimpedanz, ADC-Messbereich, Eingangsbelastung, Pulldown, Toleranzen und Mehrfachdruck testen. Noch kein Kauf beschlossen.
 
 Nächste Schritte: stromlos optional Widerstand S5 rechts gegen J1 G (200-kΩ-Bereich, nach Entladung; in-circuit kein garantierter Pulldown-Wert). Summer BZ1: beide tatsächlichen Anschlusskontakte gegen J1 G/V durchmessen, Widerstand direkt zwischen beiden Kontakten erfassen (ggf. höherer Messbereich, Polarität notieren), Makrofoto BZ1 und Umgebung bzw. Rückseite anfertigen. Daraus allein keinen aktiven/passiven Summer-Typ ableiten; Originalansteuerung nachvollziehen, nicht direkt an GPIO oder 5 V anschließen. Keine neuen Ausgaben.
 
@@ -466,7 +466,11 @@ Der gemeinsame Knoten ist damit als GND bestätigt. U1–U4 P21 sind gemeinsam m
 | R10 links ↔ U5 P12 | Verbindung gemeldet |
 | R23 rechts ↔ U5 P9 | Verbindung gemeldet (GND bereits bestätigt) |
 
-Orientierung: USB-C unter U5, Q3 Einzelpin unten, Q10 Einzelpin oben. R23 (103 = 10 kΩ) ist damit zwischen mutmaßlichem Q10-Steuerknoten und GND geschaltet (Pulldown); R23 nicht als Serienwiderstand zum Controller behandeln. Der eigentliche Q10-Ansteuerpfad ist noch nicht ermittelt; R30 als Kandidat prüfen. Q3-Steuerknoten scheint über R10 am U5 P12 anzuliegen; derselbe U5-Pin wurde als gemeinsamer Tasterknoten gemessen. Verbindung quantitativ gegenprüfen, R10-Wert bestimmen und tatsächliches Betriebsverhalten klären. Keine Annahme einer unabhängigen Ambientesteuerung oder direkter ESP32-Pin-Zuordnung. Keine Verbindung zu ESP32, kein Löteingriff, keine neuen Ausgaben.
+Orientierung: USB-C unter U5, Q3 Einzelpin unten, Q10 Einzelpin oben. R23 (103 = 10 kΩ) ist damit zwischen mutmaßlichem Q10-Steuerknoten und GND geschaltet (Pulldown); R23 nicht als Serienwiderstand zum Controller behandeln. Der eigentliche Q10-Ansteuerpfad ist noch nicht ermittelt; R30 als Kandidat prüfen. Q3-Steuerknoten scheint über R10 am U5 P12 anzuliegen. Der zunächst ebenfalls P12 zugeordnete Tasterknoten wurde nachträglich auf P13 korrigiert (siehe folgende Korrektur). Verbindung quantitativ gegenprüfen, R10-Wert bestimmen und tatsächliches Betriebsverhalten klären. Keine Annahme einer unabhängigen Ambientesteuerung oder direkter ESP32-Pin-Zuordnung. Keine Verbindung zu ESP32, kein Löteingriff, keine neuen Ausgaben.
+
+### Korrektur der Taster-Pinzahl (18.12.2026)
+
+Der Nutzer hat die ursprüngliche Zählung berichtigt: Der gemeinsame Tasterknoten (S5 rechts und übrige vier Taster) liegt an U5 P13, nicht P12. Die früheren Taster-Pinangaben sind entsprechend korrigiert; alle gemessenen Tastenspannungen bleiben unverändert. Q3 wurde separat über R10 an U5 P12 gemeldet. Die zuvor vermutete gemeinsame ADC-/Ambientebeleuchtungsfunktion ist somit nicht mehr begründet. R10 ↔ P12 und S5 ↔ P13 als getrennte Verbindungen nochmals niederohmig verifizieren; Q10-Ansteuerpfad über R30 weiter prüfen. Keine Hardwareänderung.
 
 ## Inventar
 
