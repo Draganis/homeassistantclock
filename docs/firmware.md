@@ -67,6 +67,8 @@ Beispielzeiten, keine Nutzerpräferenz. Syntax mit tatsächlich eingesetzter ESP
 
 ## Tasten und Display
 
+Hardware-Messstand 18.12.2026: S5/S3/S8 teilen U5 P12 an den rechten Schaltkontakten; S5 und S3 besitzen auf der anderen Seite Widerstände zur Versorgung. Widerstandscodierte ADC-Auswertung wahrscheinlich; S4/S7, Spannungsstufen und Entkopplung noch zu verifizieren. Kein Original-4,59-V-Netz direkt an ESP32 anschließen.
+
 Vorschlag für fünf Tasten: Alarm aktivieren/deaktivieren, Helligkeit minus, Helligkeit plus, Stop, Snooze. Tatsächliche Tastenbelegung erst nach Analyse. Uhrzeit groß; kleine Anzeige wechselt bei Bedarf Temperatur und Luftfeuchte mit eindeutiger Einheit. Bei fehlenden HA-Daten letzten Wert als veraltet kennzeichnen oder ausblenden; optional DHT-Fallback. Alarmsymbole und Wochentage nach Segmentmapping.
 
 ## Referenzen
