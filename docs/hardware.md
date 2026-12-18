@@ -338,6 +338,16 @@ Makrofoto der Rückseite von BZ1 (LED-Seite der Platine) zeigt zwei große runde
 
 BZ1 B ist direkt mit J1 V verbunden; A könnte über einen Low-Side-Treiber geschaltet sein. 15,5 Ω im eingebauten Zustand sprechen für eine niederohmige Last (elektromagnetischer Summer möglich), beweisen jedoch weder die innere Last noch den aktiven/passiven Typ. Bei rein ohmscher Last wären 4,59 V / 15,5 Ω ≈ 0,30 A; das ist eine Modellrechnung, kein gemessener Betriebsstrom. Kein direkter GPIO-Anschluss und keine externe Gleichspannung zum Testen. D100 nahe den Anschlussstellen ist als mögliche Freilaufdiode zu prüfen, nicht bestätigt. Nächste stromlose Prüfungen: A/B gegen beide Pads von D100, anschließend A gegen die Pins von Q4/Q8 (bei beiden etwaige Treffer samt Position am Makrofoto nennen; bei keinem Treffer weitere Treiber verfolgen). BZ1-Originaltreiber nach Möglichkeit erhalten. Die OL-Messung am gemeinsamen Tasterknoten belegt keinen permanenten diskreten 47-kΩ-Pulldown im gewählten Messbereich; die aus Betriebswerten abgeleiteten ~45–46 kΩ bleiben eine effektive Modellgröße, möglicher interner/geschalteter Pfad. Keine neuen Ausgaben.
 
+### Summer – Treiberkandidat Q10 (18.12.2026)
+
+Nutzer meldet folgende Durchgangsverbindungen (Lage gemäß neuem Makrofoto: BZ1 oben links, USB-C rechts unten):
+
+- BZ1 B ↔ Q4 oben links
+- BZ1 B ↔ Q8 oben links
+- BZ1 A ↔ Q10 einzelner linker Anschluss
+
+Q10 (dreipoliges SMD-Bauteil) ist damit plausibler Treiberkandidat für den Summer. Q4/Q8 teilen den B/V-Versorgungsknoten; deren Funktion ist nicht nachgewiesen. Q10-Typ (BJT, MOSFET usw.) und Pinout unbekannt, Low-Side-Topologie weiterhin Hypothese. Nächste stromlose Prüfungen Q10 rechts oben/unten jeweils gegen J1 G; beide rechten Pins gegenüber R23 oben/unten und bei Bedarf R30. D100-Verbindung noch nicht gemeldet. Keine Signalinjektion, kein ESP32-Anschluss, keine neuen Ausgaben.
+
 ## Inventar
 
 ESP-WROOM-32 (DevKit oder nacktes Modul noch zu klären), USB-Versorgung, DHT (Typ offen), Jumperkabel. Originalgehäuse, Display, Taster und Alarmgeber sollen erhalten bleiben. Originale Stromversorgung, Treiber und Ambientelicht nach Möglichkeit übernehmen. Kein 3D-Druck.
