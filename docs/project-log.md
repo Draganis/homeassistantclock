@@ -770,6 +770,12 @@ Nächster Test: manuell einstellbare PWM-Frequenz 1000–5000 Hz (Schritt 250 Hz
 
 Nutzer testete 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500 und 5000 Hz; alle neun Ergebnisse als „Leise“ gemeldet. Keine ausreichende Wecklautstärke im getesteten Bereich; Tonhöhenänderung, relative Lautstärkeunterschiede, Betriebsstrom und nutzbare Spannung an BZ1 noch nicht gemessen. Keine Schlussfolgerung über aktiven/passiven Typ oder Q10-Sättigung allein aus dieser qualitativen Beobachtung. Impulsdauer 150 ms und Tastverhältnis 50 % laut Testkonfiguration unverändert. Nächster Schritt: Tonhöhenänderung erfragen und Versorgung/Ansteuerung prüfen, keine Erhöhung der elektrischen Belastung auf Verdacht. Keine neuen Ausgaben gemeldet.
 
+### Frequenztest – Tonhöhe unterschiedlich, Lautstärke unzureichend (19.12.2026)
+
+Nutzer bestätigt hörbare Tonhöhenänderung zwischen den PWM-Frequenzen ohne signifikante Lautstärkeänderung. Nur direkt neben dem Gerät akustisch wahrnehmbar, keine ausreichende Wecklautstärke. Zusammen mit 15,5 Ω in-circuit und D100 parallel zu BZ1 spricht das für einen passiven elektromagnetischen Schallwandler; exakter Typ und Q10-Laststrom nicht bestätigt.
+
+Temporärer Kollektor-Messaufbau geplant: BZ1 A (mit Q10 verbunden) über 2 × 11 kΩ in Reihe zum Messknoten, 1 × 11 kΩ vom Knoten nach GND, 1 µF parallel zum unteren Widerstand (Plus am Knoten); Messknoten nach Vorprüfung an ADC1 GPIO35, nominaler Faktor 3. Gemeinsame Masse, keine direkte 5-V-Verbindung zum ADC, keine Veränderung an R30/Q10 oder Tastern. Bei 5 V Ruhepegel erwartet ca. 1,67 V am Messknoten. RC-Mittelung, keine Oszilloskopmessung; Freilaufdiode und Lastinduktivität beeinflussen die PWM-Mittelspannung. Firmware misst jeweils bei ausgeschaltetem Ausgang und etwa 110 ms innerhalb desselben 150-ms-/50-%-Tests, publiziert zwei ungefähre Kollektorspannungen; keine automatische Auslösung. Neue Konfiguration validiert und gespeichert, altes YAML und OTA-Image gesichert. Nutzer flasht selbst; noch kein Build-/Upload- oder Messnachweis. Keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
