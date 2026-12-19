@@ -1,0 +1,33 @@
+# ESPHome-Konfigurationsfragment: in bestehende Node-Konfiguration integrieren.
+# Nicht als vollstaendige Node-Konfiguration flashen.
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - output.turn_off: wecker_summer_pwm
+
+# Kurzer, manuell ausgeloester Test des originalen Summers ueber Q10.
+# P24 des entfernten U5 -> vorhandener R30 (1 kOhm) -> Q10.
+# Displayleitungen hier bewusst nicht konfiguriert.
+output:
+  - platform: ledc
+    pin: GPIO25
+    id: wecker_summer_pwm
+    frequency: 2000Hz
+    zero_means_zero: true
+script:
+  - id: wecker_summer_test
+    mode: single
+    then:
+      - output.set_level:
+          id: wecker_summer_pwm
+          level: 50%
+      - delay: 150ms
+      - output.turn_off: wecker_summer_pwm
+      - delay: 1s
+button:
+  - platform: template
+    name: "Summer Test"
+    id: wecker_summer_test_button
+    on_press:
+      - script.execute: wecker_summer_test
