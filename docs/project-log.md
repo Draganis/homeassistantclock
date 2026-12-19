@@ -754,6 +754,12 @@ Nutzer meldete zunächst kurzzeitig sichtbare Tasten, danach erneut verschwunden
 
 Damit alle fünf lokalen Binärsensoren einschließlich Loslassen und kurzen Betätigungen praktisch über HA belegt. Dauer ist HA-Empfangsdifferenz, keine exakte physische Tastendauer. Langzeitstabilität, Offlinebetrieb, langes Halten/Wiederholung und Mehrfachdruck weiterhin offene Abnahmetests. Keine weiteren GPIO- oder Firmwareänderungen durch Agent, keine neuen Ausgaben gemeldet.
 
+### Signalabgriffe nach U5-Ausbau bestätigt; Ambientebeleuchtung aus Umfang genommen (19.12.2026)
+
+Summer-Ruhemessung (Wecker allein versorgt bzw. ADC-Anbindung zuvor vorhanden): BZ1 B und A laut Nutzer wie erwartet ca. 5 V, R30 U5-seitig ca. 0 V; keine exakten Einzelrohwerte übermittelt. Makrofoto Q10 ohne lesbaren Typcode; R30 102 und R23 103. Stromloser Diodentest Q10 mutmaßliche Basis gegen GND: 567 mV in Vorwärtsrichtung, OL bei Tausch der Messspitzen. NPN-Low-Side-Treiber sehr plausibel, exakter Typ/Belastbarkeit nicht identifiziert. BZ1-Typ weiterhin offen. GPIO25 geplante Ansteuerung über vorhandenen R30 1 kΩ, geschätzter Basisstrom ca. 2,7 mA bei 3,3 V; Schaltfähigkeit/Laststrom nicht bestätigt. Vorgeschlagener kurzer PWM-Test 2 kHz, 50 %, 150 ms; Ausgang beim Boot aus, erst nach Anschlusskontrolle. Kein neues GPIO-Ausgangssignal aktiviert.
+
+Nutzer bestätigt alle Durchgangsprüfungen der freiliegenden U5-Pads zum jeweiligen Ziel: P5 ↔ U1 P2 DATA, P20 ↔ U1 P3 CLK, P21 ↔ U1 P4 LE, P24 ↔ R30-Eingang Summer, P12 ↔ R10-Eingang Ambiente. Messwerte nicht numerisch angegeben. **Ambientebeleuchtung auf ausdrücklichen Nutzerwunsch nicht weiter umsetzen.** P12/GPIO26 bleiben frei; Original-Q3-Schaltung unverändert lassen und etwaiges unbeabsichtigtes Leuchten prüfen. Geplante Anschlussleitungen nur DATA/CLK/LE/Summer zusätzlich zum bereits funktionsfähigen GPIO34-Tasternetz, nach Löten Durchgang und unerwünschte Brücken prüfen. Display-Pegel und abgeschaltete Q4/Q8-Versorgungszweige weiterhin getrennte offene Fragen; keine direkte GPIO-Verbindung zu Displaytreibern freigegeben. Keine zusätzlichen Käufe gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
