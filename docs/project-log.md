@@ -670,6 +670,12 @@ Makrofoto U5 (USB-C unten, Pin-1-Markierung oben links; P13 unten rechts) zeigt 
 
 Beim Versuch, U5 P13 anzuheben, wurde laut Nutzer benachbarter SMD-Kondensator C8 unbeabsichtigt mit erwärmt/verschoben. Ob P13 tatsächlich elektrisch vom Tasternetz getrennt ist, ist unklar. Foto zeigt einen auffälligen Lötbereich an U5 unten rechts und einen offenbar verschobenen C8; Zustand der Pads/Leiterbahnen sowie mögliche Brücken nicht sicher erkennbar. C8 war bisher funktional nicht zugeordnet; Nähe zu U5/Quarz allein reicht nicht für eine Zuordnung. Kein Ersatzwert festgelegt. Weitere Lötarbeiten und jegliche Stromversorgung bis zur Sicht- und Widerstandskontrolle pausieren. Stromlos J1 G ↔ J1 V und J1 G ↔ S5 rechts (alle Tasten offen) prüfen; anschließend S5 rechts ↔ metallisches U5-P13-Beinchen (nicht Lötpad), soweit sicher zugänglich. Kein ESP-Anschluss, keine bestätigte Isolation und kein bestätigter irreparabler Schaden. Keine privaten Rohbilder hochgeladen; keine Zusatzkäufe beschlossen.
 
+### U5 entfernt, Anschlussleitungen und ADC-Spannungsteiler verlötet (19.12.2026)
+
+Neue Nutzerfotos zeigen U5 vollständig entfernt, C8 unbestückt. An der rechten U5-Padreihe sind mögliche Lötbrücken/Metallreste sichtbar; genaue Pad- und Leiterbahnzustände sowie C9/R28 noch unbestätigt. Eine Leitung ist an S5 angelötet (elektrische Zuordnung noch nachmessen), J1 mit vier Dupont-Leitungen versehen (nach Foto schwarz, rot, violett, weiß entsprechend G/V/D/C; vor Nutzung elektrisch prüfen). D/C bleiben keine belegten Displaybus-Anschlüsse. Keine bestätigte Funktionsfähigkeit der Platine nach Entfernung. Vor Versorgung stabile Widerstandsmessungen G↔V, G↔S5-Leitung, V↔S5-Leitung und Prüfung/Beseitigung möglicher Brücken an den ehemaligen U5-Netzen; danach Versorgung separat vom ESP prüfen.
+
+Separates Foto zeigt verlöteten 33k/22k-Teiler aus fünf 11-kΩ-Widerständen, rote Eingangsleitung, gelben Mittelabgriff und schwarze Masseleitung sowie einen mutmaßlichen 100-nF-Keramikkondensator parallel zum 22-kΩ-Zweig. Visuell plausibel, Kondensatorwert und Verbindungen sowie Widerstände noch durch Nutzer zu bestätigen (rot–gelb 33 kΩ, gelb–schwarz 22 kΩ, rot–schwarz 55 kΩ; ggf. Einschwingen des Multimeters abwarten). Blankstellen vor Einbau isolieren und Aufbau mechanisch sichern. Noch keine Verbindung zum ESP oder zur Weckerversorgung bestätigt, keine weiteren Käufe gemeldet. Keine privaten Rohbilder im Repository.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
