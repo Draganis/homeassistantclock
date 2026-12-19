@@ -704,6 +704,21 @@ Nutzer bestätigt, dass sämtliche am 33k/22k-Teiler ohne ESP gemessenen Tastens
 
 Anschluss gemäß vorgeschlagenem Aufbau vom Nutzer als hergestellt gemeldet: Teiler-Eingang → S5, Teiler-Abgriff → GPIO34, gemeinsame Masse J1 G/ESP GND, getrennte USB-Versorgungen, keine positive Versorgungskopplung, keine weiteren GPIOs angeschlossen. Tatsächlicher ESPHome-ADC-Livewert und Tastenklassifizierung noch ausstehend; erst einzelne Tasten gehalten gegen Rohsensor vergleichen, danach lokal im ESPHome entprellte Tasten-Binärsensoren und spätere lokale Alarmsteuerung umsetzen. Displayversorgung bleibt separat offen. Keine zusätzlichen Käufe gemeldet.
 
+### ESPHome-ADC-Livetest aller Tasten erfolgreich (19.12.2026)
+
+Nach bestätigtem Anschluss des separaten 33k/22k-Teilers mit Kondensator und GPIO34 wurden über HA drei ADC-Livewerte je einzeln gehaltener Taste ausgelesen (vorhandener Test-Sensor, Aktualisierung 2 s, `attenuation: auto`):
+
+| Zustand | Livewerte in V | Beobachteter Bereich in V |
+|---|---|---|
+| Keine Taste | 0,07500 | 0,075 (Einzelwert) |
+| Minus S3 | 0,16401; 0,20992; 0,19587 | 0,164–0,210 |
+| Snooze S5 | 0,46398; 0,44513; 0,49761 | 0,445–0,498 |
+| Plus S4 | 0,77648; 0,74181; 0,76037 | 0,742–0,776 |
+| SET S7 | 1,12944; 1,14729; 1,13300 | 1,129–1,147 |
+| Alarm S8 | 1,61344; 1,56112; 1,57413 | 1,561–1,613 |
+
+Alle fünf bei Einzeldruck eindeutig unterscheidbar; Plus/Snooze-Überlappung aus früherem Versuch mit intaktem U5 in dieser Messrunde beseitigt. ADC-Werte teils unter rechnerischen Spannungsteilermodellwerten; für Klassifikation tatsächliche ADC-Livewerte verwenden. Provisorische getrennte Fenster mit Sicherheitsabständen (V): Minus 0,12–0,32; Snooze 0,35–0,60; Plus 0,65–0,95; SET 1,00–1,35; Alarm 1,40–1,85; außerhalb aller Fenster kein gültiger Einzeltastendruck. Fenster sind Entwurf, keine validierte Entprellung oder Mehrfachdruckerkennung. Für kurzes Drücken lokal schneller abtasten, Filter/Entprellung und Ereignisse erproben, HA-Anzeige separat drosseln. Offlinebetrieb, Mehrfachdruck, längere Laufzeit und endgültige Klassifizierung noch nicht getestet. Kein Firmware-Update in diesem Messschritt, keine privaten Entity-IDs oder IP-Adressen protokolliert.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
