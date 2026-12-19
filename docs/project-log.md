@@ -760,6 +760,12 @@ Summer-Ruhemessung (Wecker allein versorgt bzw. ADC-Anbindung zuvor vorhanden): 
 
 Nutzer bestätigt alle Durchgangsprüfungen der freiliegenden U5-Pads zum jeweiligen Ziel: P5 ↔ U1 P2 DATA, P20 ↔ U1 P3 CLK, P21 ↔ U1 P4 LE, P24 ↔ R30-Eingang Summer, P12 ↔ R10-Eingang Ambiente. Messwerte nicht numerisch angegeben. **Ambientebeleuchtung auf ausdrücklichen Nutzerwunsch nicht weiter umsetzen.** P12/GPIO26 bleiben frei; Original-Q3-Schaltung unverändert lassen und etwaiges unbeabsichtigtes Leuchten prüfen. Geplante Anschlussleitungen nur DATA/CLK/LE/Summer zusätzlich zum bereits funktionsfähigen GPIO34-Tasternetz, nach Löten Durchgang und unerwünschte Brücken prüfen. Display-Pegel und abgeschaltete Q4/Q8-Versorgungszweige weiterhin getrennte offene Fragen; keine direkte GPIO-Verbindung zu Displaytreibern freigegeben. Keine zusätzlichen Käufe gemeldet.
 
+### Verkabelung, erster Summer-Ton und Frequenztest (19.12.2026)
+
+Nutzer meldet vier Leitungen an den ehemaligen U5-Pads angelötet und Durchgang geprüft. Keine separaten Ergebnisse zu unbeabsichtigten Brücken übermittelt. Nur Summerleitung P24 an GPIO25 vorgesehen; Displayausgänge bleiben unkonfiguriert. ESP32 und Weckerplatine weiterhin über eigene USB-Versorgungen, gemeinsame Masse. Kurzer LEDC-Summertest (2 kHz, 50 %, 150 ms, einsekündige Sperrzeit) erfolgreich kompiliert und OTA-Upload erfolgreich gemeldet; Nutzer hat über die ESPHome-Oberfläche ebenfalls geflasht. Nutzer bestätigt hörbaren, aber sehr leisen Summer. Damit ist eine akustische Reaktion nachgewiesen, noch keine ausreichende Wecklautstärke. Exakter Summertyp, Resonanzfrequenz sowie Schalt- und Laststrom bleiben offen.
+
+Nächster Test: manuell einstellbare PWM-Frequenz 1000–5000 Hz (Schritt 250 Hz, Start 2000 Hz); Impulsdauer und 50 % Tastverhältnis unverändert, keine automatische Auslösung. Neue Konfiguration validiert und auf ESPHome gespeichert, vorheriges YAML und OTA-Image gesichert. Nutzer flasht selbst; noch kein Build-/Upload- oder Lautstärkenachweis dieser neuen Frequenztestversion. Bei durchgehend geringer Lautstärke Versorgung und Q10-Schaltung prüfen, nicht auf Verdacht Tastverhältnis oder Strom erhöhen. Keine zusätzlichen Käufe oder private Daten im Repo.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
