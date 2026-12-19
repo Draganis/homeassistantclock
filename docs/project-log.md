@@ -676,6 +676,20 @@ Neue Nutzerfotos zeigen U5 vollständig entfernt, C8 unbestückt. An der rechten
 
 Separates Foto zeigt verlöteten 33k/22k-Teiler aus fünf 11-kΩ-Widerständen, rote Eingangsleitung, gelben Mittelabgriff und schwarze Masseleitung sowie einen mutmaßlichen 100-nF-Keramikkondensator parallel zum 22-kΩ-Zweig. Visuell plausibel, Kondensatorwert und Verbindungen sowie Widerstände noch durch Nutzer zu bestätigen (rot–gelb 33 kΩ, gelb–schwarz 22 kΩ, rot–schwarz 55 kΩ; ggf. Einschwingen des Multimeters abwarten). Blankstellen vor Einbau isolieren und Aufbau mechanisch sichern. Noch keine Verbindung zum ESP oder zur Weckerversorgung bestätigt, keine weiteren Käufe gemeldet. Keine privaten Rohbilder im Repository.
 
+### Stromlose Kontrollmessung nach U5-Ausbau (19.12.2026)
+
+J1 G ↔ J1 V: Widerstand stieg während Messung im 200-kΩ-Bereich bis zur fotografierten Anzeige 135,0 kΩ; kein stabiler Endwert gemeldet, plausibler Ladeeffekt des Elkos, kein Nachweis einer vollständigen Fehlerfreiheit. Zwei vorläufige OL-Werte nach falsch eingestelltem/umgestecktem Multimeter wurden korrigiert: J1 G ↔ S5-Leitung 0,984 MΩ (R28-Pulldown nominal 1 MΩ plausibel intakt); J1 V ↔ S5-Leitung ohne Tastendruck 0,914 MΩ. Tastenmessung mit schwarzer Messleitung an J1 V, roter an neuer S5-Leitung, 2-MΩ-Bereich, ohne ESP/Teiler:
+
+| Taste | Messwert nach U5-Ausbau |
+|---|---:|
+| Minus S3 | 248 kΩ |
+| Plus S4 | 70 kΩ |
+| Snooze S5 | 132 kΩ |
+| SET S7 | 32 kΩ |
+| Alarm S8 | 10 kΩ |
+
+Alle fünf Schaltpfade sind am gemeinsamen neuen S5-Abgriff voneinander unterscheidbar. Niedrigere Messwerte als einzelne Vorwiderstände sind mit parallelen In-Circuit-Pfaden vereinbar (z. B. 330k parallel 914k ≈242k); nicht als neue Serienwiderstände für ADC-Modell verwenden. Betriebsspannungen nach Ausbau noch nicht gemessen. Keine Stromfreigabe: mögliche Brücken an früheren U5-Pads sowie Versorgung und Steuerleitungen weiterhin kontrollieren; insbesondere U1 P2/P3/P4 auf gegenseitige niederohmige Verbindungen prüfen, dann gegen Versorgungsnetze und weitere relevante Signale. Keine GPIO-Verbindung bzw. Pegel-/Displaytests bestätigt. Keine neuen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
