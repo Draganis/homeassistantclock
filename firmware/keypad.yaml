@@ -1,0 +1,94 @@
+# ESPHome keypad configuration fragment; replace the original GPIO34 ADC entry.
+# Keep node name, network/API/OTA configuration and credentials in the local device YAML.
+# Initial thresholds from the 19.12.2026 HA history, subject to runtime validation.
+sensor:
+  - platform: adc
+    pin: GPIO34
+    name: "Test Spannung"
+    attenuation: auto
+    update_interval: 20ms
+    accuracy_decimals: 3
+    filters:
+      - median:
+          window_size: 5
+          send_every: 1
+          send_first_at: 1
+      - lambda: |-
+          // Decode every filtered local ADC sample, before throttling HA telemetry.
+          // 0 = idle; -1 = invalid/guard band; 1..5 = physical single keys.
+          int key = -1;
+          if (x >= 0.000f && x <= 0.085f) key = 0;
+          else if (x >= 0.095f && x <= 0.330f) key = 1;
+          else if (x >= 0.360f && x <= 0.600f) key = 2;
+          else if (x >= 0.650f && x <= 0.920f) key = 3;
+          else if (x >= 1.000f && x <= 1.320f) key = 4;
+          else if (x >= 1.400f && x <= 1.850f) key = 5;
+
+          static int active = -1;
+          static int candidate = -2;
+          static uint8_t consecutive = 0;
+          static uint8_t mismatch = 0;
+          static bool armed = false;
+          auto publish = [&](int code) {
+            id(wecker_taste_minus).publish_state(code == 1);
+            id(wecker_taste_snooze).publish_state(code == 2);
+            id(wecker_taste_plus).publish_state(code == 3);
+            id(wecker_taste_set).publish_state(code == 4);
+            id(wecker_taste_alarm).publish_state(code == 5);
+            ESP_LOGD("wecker_taster", "Stable key code: %d", code);
+          };
+
+          // Startup or reconnect: no key is armed until a stable release.
+          if (active < 0) {
+            publish(0);
+            active = 0;
+          }
+          if (key != candidate) {
+            candidate = key;
+            consecutive = 1;
+          } else if (consecutive < 255) {
+            ++consecutive;
+          }
+
+          // Three consecutive median values (nominally 60 ms).
+          if (candidate == 0 && consecutive >= 3) {
+            if (active != 0) publish(0);
+            active = 0;
+            mismatch = 0;
+            armed = true;
+          } else if (armed && candidate > 0 && consecutive >= 3) {
+            publish(candidate);
+            active = candidate;
+            mismatch = 0;
+            armed = false;
+          } else if (active > 0) {
+            // Reject other key codes until release. If the measured key is
+            // lost for 300 ms, release it but require idle before rearming.
+            if (key == active) {
+              mismatch = 0;
+            } else if (++mismatch >= 15) {
+              publish(0);
+              active = 0;
+              mismatch = 0;
+              armed = false;
+            }
+          }
+          return x;
+      - throttle: 2s
+
+binary_sensor:
+  - platform: template
+    name: "Taste Minus"
+    id: wecker_taste_minus
+  - platform: template
+    name: "Taste Snooze"
+    id: wecker_taste_snooze
+  - platform: template
+    name: "Taste Plus"
+    id: wecker_taste_plus
+  - platform: template
+    name: "Taste SET"
+    id: wecker_taste_set
+  - platform: template
+    name: "Taste Alarm"
+    id: wecker_taste_alarm
