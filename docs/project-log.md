@@ -666,6 +666,10 @@ Nächster Schritt: Makrofoto U5 (Pin-1-Markierung, P13-Umgebung) und S5 samt sic
 
 Makrofoto U5 (USB-C unten, Pin-1-Markierung oben links; P13 unten rechts) zeigt R28 mit Aufdruck 105 (nominal 1 MΩ). Stromlose Durchgangsprüfung: S5 rechts ↔ R28 links piept; J1 G ↔ R28 rechts piept. Widerstand zwischen R28 links/rechts: Nutzerangabe „847“, Einheit noch nicht bestätigt. Damit ist R28 links ein zugänglicher Kandidat zum Abgreifen des Tastensignals; R28 liegt nach dem beobachteten Durchgang sehr wahrscheinlich als Pulldown am gemeinsamen Tasterknoten. In-Circuit-Widerstand kann durch Parallelpfade kleiner als der Nennwert sein. Vor einer Trennung U5 P13 ↔ R28 links direkt niederohmig verifizieren und ausschließlich zum U5-P13-Pad führenden Leiterbahnabschnitt identifizieren. R28 nicht als Serien-Trennstelle behandeln; der Pulldown soll zunächst erhalten bleiben. Keine Lötarbeiten/Leiterbahntrennung, kein ESP-Anschluss, keine privaten Rohbilder im Repository.
 
+### Erster Entlötversuch an U5 P13 (19.12.2026)
+
+Beim Versuch, U5 P13 anzuheben, wurde laut Nutzer benachbarter SMD-Kondensator C8 unbeabsichtigt mit erwärmt/verschoben. Ob P13 tatsächlich elektrisch vom Tasternetz getrennt ist, ist unklar. Foto zeigt einen auffälligen Lötbereich an U5 unten rechts und einen offenbar verschobenen C8; Zustand der Pads/Leiterbahnen sowie mögliche Brücken nicht sicher erkennbar. C8 war bisher funktional nicht zugeordnet; Nähe zu U5/Quarz allein reicht nicht für eine Zuordnung. Kein Ersatzwert festgelegt. Weitere Lötarbeiten und jegliche Stromversorgung bis zur Sicht- und Widerstandskontrolle pausieren. Stromlos J1 G ↔ J1 V und J1 G ↔ S5 rechts (alle Tasten offen) prüfen; anschließend S5 rechts ↔ metallisches U5-P13-Beinchen (nicht Lötpad), soweit sicher zugänglich. Kein ESP-Anschluss, keine bestätigte Isolation und kein bestätigter irreparabler Schaden. Keine privaten Rohbilder hochgeladen; keine Zusatzkäufe beschlossen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
