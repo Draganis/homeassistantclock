@@ -19,6 +19,10 @@ script:
   - id: wecker_summer_test
     mode: single
     then:
+      - output.turn_off: wecker_summer_pwm
+      - output.ledc.set_frequency:
+          id: wecker_summer_pwm
+          frequency: !lambda "return id(wecker_summer_testfrequenz).state;"
       - output.set_level:
           id: wecker_summer_pwm
           level: 50%
@@ -31,3 +35,16 @@ button:
     id: wecker_summer_test_button
     on_press:
       - script.execute: wecker_summer_test
+
+number:
+  - platform: template
+    name: "Summer Testfrequenz"
+    id: wecker_summer_testfrequenz
+    unit_of_measurement: "Hz"
+    min_value: 1000
+    max_value: 5000
+    step: 250
+    optimistic: true
+    initial_value: 2000
+    restore_value: false
+    entity_category: diagnostic
