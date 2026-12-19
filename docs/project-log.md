@@ -740,6 +740,20 @@ ESPHome 2026.12.1: lokale GPIO34-Auswertung im vorhandenen ADC-Sensor ergänzt, 
 
 Vor Eingriff Original-YAML und ursprüngliches OTA-Binary in geschütztem lokalem Rollback-Verzeichnis gesichert. Neue YAML validiert, danach mit ESPHome 2026.12.1 erfolgreich kompiliert (Flash 46,7 %, RAM 27,0 %; OTA-Image 856976 Bytes). Beim ersten TCP-Verbindungsversuch Timeout, Wiederholungsversuch: verschlüsselter OTA-Handshake, Transfer nach UDP-Wechsel erfolgreich; ESPHome meldete 'OTA successful' und Exit 0. Anschließend blieb HA-Geräteregistrierung zunächst auf alter Firmware-Version; ADC zeitweise unavailable, fünf neue Binärsensoren noch nicht sichtbar. API-/Netzwerkverbindung instabil, zuletzt API-TCP-Verbindung wieder hergestellt, keine bestätigte Geräteinfo/Neustartüberprüfung. Nutzer kündigte erneuten Flash über die ESPHome-Oberfläche an; keine gleichzeitige zweite OTA als Agent gestartet. Funktionsnachweis der neuen Firmware, kurzer Tastendruck/Entprellung, Release und Offlinebetrieb weiterhin offen. Keine Firewall-Regeln geändert; keine privaten Geräte-/Netzwerkdaten oder Zugangsdaten im Repo.
 
+### Tastendecoder nach erneuten OTA-Uploads in HA verifiziert (19.12.2026)
+
+Nutzer meldete zunächst kurzzeitig sichtbare Tasten, danach erneut verschwunden; nach einem weiteren Flash über ESPHome-Oberfläche sind alle fünf sichtbar und funktionieren. Unabhängig über HA-Geräteregistrierung bestätigt: ESPHome 2026.12.1, Build-Zeit 19.12.2026 18:08:04 +0100, sieben Geräteentitäten (fünf Tasten-Binärsensoren, Diagnose-Spannung, Firmware-Update). Alle fünf Binärsensoren aktuell off. HA-Historie zeigt frühere gemeinsame Nichtverfügbarkeit um 18:19:32 und erneute Registrierung ab 18:22:01; Ursache des vorübergehenden Verschwindens/Verbindungsabbruchs nicht eindeutig ermittelt. Nach erneuter Registrierung aufgezeichnete vollständige on→off-Paare:
+
+| Taste | Betätigungen | Historisch beobachtete on-Dauer |
+|---|---:|---|
+| Minus | 4 | 166–259 ms |
+| Snooze | 4 | 177–887 ms |
+| Plus | 2 | 240–358 ms |
+| SET | 1 | 296 ms |
+| Alarm | 1 | 195 ms |
+
+Damit alle fünf lokalen Binärsensoren einschließlich Loslassen und kurzen Betätigungen praktisch über HA belegt. Dauer ist HA-Empfangsdifferenz, keine exakte physische Tastendauer. Langzeitstabilität, Offlinebetrieb, langes Halten/Wiederholung und Mehrfachdruck weiterhin offene Abnahmetests. Keine weiteren GPIO- oder Firmwareänderungen durch Agent, keine neuen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
