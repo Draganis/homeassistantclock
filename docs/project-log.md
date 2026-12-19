@@ -780,6 +780,10 @@ Temporärer Kollektor-Messaufbau geplant: BZ1 A (mit Q10 verbunden) über 2 × 1
 
 Nutzer meldete zunächst 0,02 V am Messknoten, nach erneuter Messung 1,62 V (nominal 1,67 V bei 5 V). Messknoten danach laut Nutzer angeschlossen und Firmware geflasht. In HA beide neuen Diagnoseentitäten verfügbar, zunächst unbekannt; Testfrequenz 2000 Hz. Agent löste genau einen 150-ms-/50-%-Test aus; HA bestätigte Tastendruck und lieferte 5,049 V Kollektor in Ruhe, 5,568 V während PWM (ADC-Messwert jeweils mit nominalem Faktor 3). Der PWM-Messwert liegt über dem Ruhewert; er ist nicht als belastbare zeitliche Mittelspannung interpretierbar. ADC-Einzelsample, RC-Beschaltung, Freilaufspannung und Messzeitpunkt prüfen; insbesondere Kapazität/Anschluss des 1-µF-Kondensators und robustere Mittelung. Kein Nachweis der Q10-Sättigung oder eines konkreten Defekts. Keine Änderung der Leistungsansteuerung.
 
+### Zwischenstand und Arbeitsunterbrechung (19.12.2026)
+
+Beim ersten Kollektortest meldete Nutzer keinen hörbaren Ton. Danach klargestellt: BZ1 A hatte keinen zuverlässigen elektrischen Anschluss; für den temporären Abgriff war die Leitung mit Klebeband befestigt. Die vorherigen Kollektorwerte dürfen daher nicht als Diagnose eines Q10-Fehlers oder als bestätigte Mittelspannung interpretiert werden. Der vorgeschlagene alternative GPIO25-Signaltest wurde nicht als durchgeführt gemeldet. Nutzer beendet die Hardwarearbeit für heute und möchte keine weiteren winzigen SMD-Anschlüsse löten. Kein weiterer Test, keine weitere Firmwareänderung, kein Kauf. Bestehende Erfolge: fünf Tasten funktionieren, Summer vor dem provisorischen Messaufbau bei variierender Tonhöhe hörbar, jedoch zu leise. Bei Fortsetzung Umfang neu priorisieren, vorhandene Kabel und Messpunkte bevorzugen; provisorischen Messabgriff spannungsfrei entfernen oder zuverlässig isolieren. Displayversorgung, Temperatur und lokale Wecklogik noch offen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
