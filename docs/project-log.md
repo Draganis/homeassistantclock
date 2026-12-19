@@ -766,6 +766,10 @@ Nutzer meldet vier Leitungen an den ehemaligen U5-Pads angelötet und Durchgang 
 
 Nächster Test: manuell einstellbare PWM-Frequenz 1000–5000 Hz (Schritt 250 Hz, Start 2000 Hz); Impulsdauer und 50 % Tastverhältnis unverändert, keine automatische Auslösung. Neue Konfiguration validiert und auf ESPHome gespeichert, vorheriges YAML und OTA-Image gesichert. Nutzer flasht selbst; noch kein Build-/Upload- oder Lautstärkenachweis dieser neuen Frequenztestversion. Bei durchgehend geringer Lautstärke Versorgung und Q10-Schaltung prüfen, nicht auf Verdacht Tastverhältnis oder Strom erhöhen. Keine zusätzlichen Käufe oder private Daten im Repo.
 
+### Frequenztest des Summers (19.12.2026)
+
+Nutzer testete 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500 und 5000 Hz; alle neun Ergebnisse als „Leise“ gemeldet. Keine ausreichende Wecklautstärke im getesteten Bereich; Tonhöhenänderung, relative Lautstärkeunterschiede, Betriebsstrom und nutzbare Spannung an BZ1 noch nicht gemessen. Keine Schlussfolgerung über aktiven/passiven Typ oder Q10-Sättigung allein aus dieser qualitativen Beobachtung. Impulsdauer 150 ms und Tastverhältnis 50 % laut Testkonfiguration unverändert. Nächster Schritt: Tonhöhenänderung erfragen und Versorgung/Ansteuerung prüfen, keine Erhöhung der elektrischen Belastung auf Verdacht. Keine neuen Ausgaben gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
