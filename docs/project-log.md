@@ -698,6 +698,12 @@ Erste USB-Versorgung separat ohne ESP: J1 V = 5,00 V, Q4/Q8 Einzelpins je 0 V. R
 
 Nächster sinnvoller separater Test: Spannungsteiler 33k/22k samt Kondensator stromlos bestätigen, danach ohne ESP an S5-Leitung/GND anschließen und bei alleiniger Wecker-USB-Versorgung die sechs ADC-Ausgangsspannungen messen. Modell mit VDD 5,0 V, R28 984 kΩ, 55 kΩ Gesamtteiler sowie ursprünglichen Taster-Serienwiderständen ergibt ungefähr 0 V / Minus 0,273 V / Snooze 0,516 V / Plus 0,820 V / SET 1,225 V / Alarm 1,678 V; keine gemessenen Kalibrierungspunkte. Erst nach plausiblen Messwerten, geprüfter Isolation und korrekter Masseführung GPIO34 anbinden. Kein neuer Kauf gemeldet.
 
+### Passiver Tastenteiler nach U5-Ausbau und erster ESP-Anschluss (19.12.2026)
+
+Nutzer bestätigt, dass sämtliche am 33k/22k-Teiler ohne ESP gemessenen Tastenspannungen den zuvor berechneten Werten entsprechen (keine exakten Einzelrohwerte übermittelt). Damit ist die frühere Überlappung S4/S5 bei intaktem U5 in diesem passiven Test nicht mehr beobachtet. Keine endgültigen ADC-Schwellen festgelegt.
+
+Anschluss gemäß vorgeschlagenem Aufbau vom Nutzer als hergestellt gemeldet: Teiler-Eingang → S5, Teiler-Abgriff → GPIO34, gemeinsame Masse J1 G/ESP GND, getrennte USB-Versorgungen, keine positive Versorgungskopplung, keine weiteren GPIOs angeschlossen. Tatsächlicher ESPHome-ADC-Livewert und Tastenklassifizierung noch ausstehend; erst einzelne Tasten gehalten gegen Rohsensor vergleichen, danach lokal im ESPHome entprellte Tasten-Binärsensoren und spätere lokale Alarmsteuerung umsetzen. Displayversorgung bleibt separat offen. Keine zusätzlichen Käufe gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
