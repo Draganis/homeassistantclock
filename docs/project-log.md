@@ -690,6 +690,14 @@ J1 G ↔ J1 V: Widerstand stieg während Messung im 200-kΩ-Bereich bis zur foto
 
 Alle fünf Schaltpfade sind am gemeinsamen neuen S5-Abgriff voneinander unterscheidbar. Niedrigere Messwerte als einzelne Vorwiderstände sind mit parallelen In-Circuit-Pfaden vereinbar (z. B. 330k parallel 914k ≈242k); nicht als neue Serienwiderstände für ADC-Modell verwenden. Betriebsspannungen nach Ausbau noch nicht gemessen. Keine Stromfreigabe: mögliche Brücken an früheren U5-Pads sowie Versorgung und Steuerleitungen weiterhin kontrollieren; insbesondere U1 P2/P3/P4 auf gegenseitige niederohmige Verbindungen prüfen, dann gegen Versorgungsnetze und weitere relevante Signale. Keine GPIO-Verbindung bzw. Pegel-/Displaytests bestätigt. Keine neuen Ausgaben gemeldet.
 
+### Erste Versorgung ohne U5: Hauptversorgung vorhanden, Displayzweige aus (19.12.2026)
+
+Weitere stromlose Kontrollen: zunächst Piepton U1 P3↔P4, bei räumlich getrennten Messpunkten U1 P3↔U2 P4 kein Piepton (vermutlich Messspitzenkontakt bei Ersttest; vollständige Gleichnetz-Kontrolle nicht ausdrücklich bestätigt). J1 G↔U1 P1 piept, zu P2/P3/P4 kein Piepton; J1 V↔U1 P1–P4 kein Piepton. R10 links und R30 links gegen J1 G, J1 V und gegeneinander im Durchgangs-/200-Ω-Bereich OL gemeldet. Dies schließt nicht alle möglichen Lötbrücken aus.
+
+Erste USB-Versorgung separat ohne ESP: J1 V = 5,00 V, Q4/Q8 Einzelpins je 0 V. R14/R42 zunächst oben 0 V / unten 5 V gemeldet, widersprüchlich zur stromlosen Kontrolle: je 0,999 kΩ zwischen Pads, obere Pads an J1 V und miteinander verbunden, kein Durchgang zu G. Wiederholung bei gleicher Masse-Referenz: J1 V und R14 beide Enden je 5 V. C1 links (U1–U4-Logikversorgungsnetz) und D1 Plus (LED-Anodenversorgung) jeweils 0 V bestätigen abgeschaltete Displayversorgung. Nicht als nachgewiesenen Defekt oder nachgewiesene Transistorpolarität behandeln. R14/R42-VDD-Knoten nicht mit GPIO treiben oder auf Verdacht brücken. Transistoraufdruck, tatsächliche Pinbelegung, Schaltung und Dimmmechanismus später erneut untersuchen.
+
+Nächster sinnvoller separater Test: Spannungsteiler 33k/22k samt Kondensator stromlos bestätigen, danach ohne ESP an S5-Leitung/GND anschließen und bei alleiniger Wecker-USB-Versorgung die sechs ADC-Ausgangsspannungen messen. Modell mit VDD 5,0 V, R28 984 kΩ, 55 kΩ Gesamtteiler sowie ursprünglichen Taster-Serienwiderständen ergibt ungefähr 0 V / Minus 0,273 V / Snooze 0,516 V / Plus 0,820 V / SET 1,225 V / Alarm 1,678 V; keine gemessenen Kalibrierungspunkte. Erst nach plausiblen Messwerten, geprüfter Isolation und korrekter Masseführung GPIO34 anbinden. Kein neuer Kauf gemeldet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
