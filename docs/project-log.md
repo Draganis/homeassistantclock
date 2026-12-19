@@ -719,6 +719,21 @@ Nach bestätigtem Anschluss des separaten 33k/22k-Teilers mit Kondensator und GP
 
 Alle fünf bei Einzeldruck eindeutig unterscheidbar; Plus/Snooze-Überlappung aus früherem Versuch mit intaktem U5 in dieser Messrunde beseitigt. ADC-Werte teils unter rechnerischen Spannungsteilermodellwerten; für Klassifikation tatsächliche ADC-Livewerte verwenden. Provisorische getrennte Fenster mit Sicherheitsabständen (V): Minus 0,12–0,32; Snooze 0,35–0,60; Plus 0,65–0,95; SET 1,00–1,35; Alarm 1,40–1,85; außerhalb aller Fenster kein gültiger Einzeltastendruck. Fenster sind Entwurf, keine validierte Entprellung oder Mehrfachdruckerkennung. Für kurzes Drücken lokal schneller abtasten, Filter/Entprellung und Ereignisse erproben, HA-Anzeige separat drosseln. Offlinebetrieb, Mehrfachdruck, längere Laufzeit und endgültige Klassifizierung noch nicht getestet. Kein Firmware-Update in diesem Messschritt, keine privaten Entity-IDs oder IP-Adressen protokolliert.
 
+### Erweiterte ADC-Kalibrierung anhand HA-Recorder-Historie (19.12.2026)
+
+Historie des ADC-Test-Sensors für 30 min (17:31:19–18:01:19 lokale Zeit, Europe/Berlin), Aufzeichnung ohne Aggregation und ohne Filter auf signifikante Änderungen vollständig gelesen: 95 Zeilen, davon 91 numerische Zustände und 4 unavailable. Gruppierung entlang dokumentierter Tasten-Haltephasen und der klar getrennten Spannungscluster; kurze frühere, nicht explizit beschriftete Impulse nach Anschluss wurden nach Spannungscluster zugeordnet (nicht unabhängig als Tastenidentität bestätigt).
+
+| Zustand | n (aufgezeichnete numerische Zustände) | Min V | Max V | Median V |
+|---|---:|---:|---:|---:|
+| Ruhe | 13 | 0,07500 | 0,07500 | 0,07500 |
+| Minus | 18 | 0,10624 | 0,28149 | 0,21701 |
+| Snooze | 19 | 0,40565 | 0,50323 | 0,46258 |
+| Plus | 15 | 0,71667 | 0,80695 | 0,76037 |
+| SET | 12 | 1,09590 | 1,19054 | 1,14341 |
+| Alarm | 14 | 1,48269 | 1,67100 | 1,57590 |
+
+Der Minus-Ausreißer 0,10624 V um 17:56:58 liegt mitten in einer gehaltenen Minus-Phase zwischen 0,16401 und 0,20992 V; die frühere Untergrenze 0,12 V würde ihn ausschließen. Alarm 1,48269 V stammt aus einer kurzen, nicht explizit beschrifteten frühen Betätigung; die spätere explizite Alarm-Haltephase allein liegt bei 1,49946–1,67100 V. Aktualisierte vorläufige Fenster (V): Ruhe ≤0,085; Minus 0,095–0,33; Snooze 0,36–0,60; Plus 0,65–0,92; SET 1,00–1,32; Alarm 1,40–1,85. Zwischenräume zunächst ungültig, kein neues Ereignis. Lokale schnelle ADC-Abtastung, Medianfilter, stabiler Tastendruck/Loslassen über mehrere Messungen und Tests mit kurzen/längeren Betätigungen/Mehrfachdruck vor endgültiger Festlegung; ein Mehrfachdruck kann elektrisch einen anderen gültigen Einzelpegel imitieren. Historie enthält nur registrierte Zustandswerte des 2-s-Sensors, nicht sämtliche ADC-Rohsamples oder die tatsächlichen Min/Max zwischen den Recorder-Zeitpunkten. Keine Firmware geändert. Keine privaten Entity-IDs oder IP-Adressen aufgezeichnet.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
