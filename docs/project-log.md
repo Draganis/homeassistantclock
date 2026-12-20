@@ -804,6 +804,10 @@ Stromloser Widerstand Q4-Ausgang gegen J1 G: 14,84 kΩ (20-kΩ-Bereich). Bei USB
 
 Stromlos R14 unten und R42 unten jeweils gegen J1 G: OL im 20-kΩ-Bereich. Isolierter USB-Betrieb: R14 oben 4,85 V, R42 unten 4,85 V, Q8 Ausgang 0,02 V. Q8 verhält sich damit im Gegensatz zu Q4 (Gate 3,99 V, Ausgang 2,16 V bei 4,85 V Versorgung) wie erwartet ausgeschaltet. Durchgang von R14 unten zu den vier angelöteten, vom ESP getrennten Signalleitungen DATA/CLK/LE/Summer unauffällig (kein Piepen). Keine direkte Lötbrücke zu diesen vier Netzen nachgewiesen; andere Pfade oder Q4-Defekt nicht ausgeschlossen. Kein weiterer kleinteiliger Pad-Suchtest geplant. Vorschlag: Q4 vollständig aus dem Logikversorgungspfad entfernen und die isolierte U1–U4-Logikversorgung nach Prüfung mit 3,3 V betreiben; irreversibler Arbeitsschritt noch nicht freigegeben/ausgeführt. Q8 unverändert, später sichere 5-V-kompatible Steuerung separat planen. GPIO35-Messdiagnostik beim nächsten regulären Firmwareupdate entfernen. Keine neuen Ausgaben.
 
+### Q4 entfernt, erneute unerklärte Spannungen (20.12.2026)
+
+Nutzer entfernte Q4 und lötete Leitung an das ehemalige einzelne linke Ausgangspad. Stromlos Durchgangsprüfung neues Kabel ↔ J1 G und J1 V jeweils OL; hundert-Ohm-Bereich schließt nur niederohmige Brücken aus. Neues Kabel ↔ C1 links 1,6 Ω mit Piepen: Logiknetzanbindung bestätigt. USB-Betrieb Wecker ohne ESP: neues Kabel 1,01 V, mit 11 kΩ nach GND 0,99 V. Freie Signalleitungen (Logiknetz mit 11 kΩ belastet): DATA 0,01 V, CLK 0,28 V, LATCH 2,14 V. Zweiter 11-kΩ-Widerstand LATCH nach GND: LATCH 2,07 V, Logiknetz 0,98 V. Geringe Spannungsänderungen zeigen keinen überzeugenden Nachweis eines LATCH→Logiknetz-Rückspeisepfads; Spannung unter kleiner Last weiterhin vorhanden. Keine direkte 3,3-V- oder GPIO-Verbindung herstellen. Sichtkontrolle der Q4-/U5-Bereiche nach Löten, keine weitere Bauteilentfernung auf Verdacht. Ursache bleibt offen; eventuell andere Platinenpfade oder Lötbrücke.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
