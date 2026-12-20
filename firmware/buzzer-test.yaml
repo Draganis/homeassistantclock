@@ -23,21 +23,11 @@ script:
       - output.ledc.set_frequency:
           id: wecker_summer_pwm
           frequency: !lambda "return id(wecker_summer_testfrequenz).state;"
-      - delay: 50ms
-      - component.update: wecker_bz_kollektor_adc
-      - sensor.template.publish:
-          id: wecker_bz_kollektor_ruhe
-          state: !lambda "return id(wecker_bz_kollektor_adc).state * 3.0f;"
       - output.set_level:
           id: wecker_summer_pwm
           level: 50%
-      - delay: 110ms
-      - component.update: wecker_bz_kollektor_adc
-      - delay: 40ms
+      - delay: 150ms
       - output.turn_off: wecker_summer_pwm
-      - sensor.template.publish:
-          id: wecker_bz_kollektor_pwm
-          state: !lambda "return id(wecker_bz_kollektor_adc).state * 3.0f;"
       - delay: 1s
 button:
   - platform: template
@@ -59,28 +49,3 @@ number:
     restore_value: false
     entity_category: diagnostic
 
-# Mit dem vorhandenen sensor:-Abschnitt zusammenführen.
-sensor:
-  # Temporäre Messung von BZ1 A über 22k/11k-Teiler und 1uF an GPIO35.
-  - platform: adc
-    pin: GPIO35
-    id: wecker_bz_kollektor_adc
-    attenuation: 12db
-    update_interval: never
-    internal: true
-  - platform: template
-    name: "Summer Kollektor Ruhe"
-    id: wecker_bz_kollektor_ruhe
-    unit_of_measurement: "V"
-    device_class: voltage
-    accuracy_decimals: 2
-    update_interval: never
-    entity_category: diagnostic
-  - platform: template
-    name: "Summer Kollektor PWM"
-    id: wecker_bz_kollektor_pwm
-    unit_of_measurement: "V"
-    device_class: voltage
-    accuracy_decimals: 2
-    update_interval: never
-    entity_category: diagnostic
