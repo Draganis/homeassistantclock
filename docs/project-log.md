@@ -800,6 +800,10 @@ Makrofoto zeigt Q4/Q8 im dreipoligen SMD-Gehäuse ohne sicher lesbaren Typcode; 
 
 Stromloser Widerstand Q4-Ausgang gegen J1 G: 14,84 kΩ (20-kΩ-Bereich). Bei USB-Versorgung der Weckerplatine Q4-Ausgang 2,16 V, J1 V 4,85 V, R14 unten 3,99 V. Anschließend ESP vollständig entfernt, identische Werte (4,85 / 3,99 / 2,16 V). Damit keine Rückwirkung über ESP-Signalanschlüsse als Ursache dieser konkreten Messung. Differenz der 5-V- und mutmaßlichen Gate-Knoten 0,86 V, unter der Annahme eines intakten 1-kΩ-Pull-ups fließen ca. 0,86 mA über R14; zusätzliche Last/Verbindung und genaue Ursache offen. Q4 nicht sicher ausgeschaltet. Geplanter 3,3-V-Anschluss wurde rechtzeitig NICHT hergestellt, um Konflikt/Rückspeisung zu vermeiden. Nächste Prüfung: stromlos R14/R42 untere Pads gegen GND, Vergleich der Steuerknoten; keine Spannungseinspeisung oder Brücke auf Verdacht. Keine neuen Ausgaben.
 
+### Q4-Fehler eingegrenzt; Entkopplung statt weiterer Pad-Suche (20.12.2026)
+
+Stromlos R14 unten und R42 unten jeweils gegen J1 G: OL im 20-kΩ-Bereich. Isolierter USB-Betrieb: R14 oben 4,85 V, R42 unten 4,85 V, Q8 Ausgang 0,02 V. Q8 verhält sich damit im Gegensatz zu Q4 (Gate 3,99 V, Ausgang 2,16 V bei 4,85 V Versorgung) wie erwartet ausgeschaltet. Durchgang von R14 unten zu den vier angelöteten, vom ESP getrennten Signalleitungen DATA/CLK/LE/Summer unauffällig (kein Piepen). Keine direkte Lötbrücke zu diesen vier Netzen nachgewiesen; andere Pfade oder Q4-Defekt nicht ausgeschlossen. Kein weiterer kleinteiliger Pad-Suchtest geplant. Vorschlag: Q4 vollständig aus dem Logikversorgungspfad entfernen und die isolierte U1–U4-Logikversorgung nach Prüfung mit 3,3 V betreiben; irreversibler Arbeitsschritt noch nicht freigegeben/ausgeführt. Q8 unverändert, später sichere 5-V-kompatible Steuerung separat planen. GPIO35-Messdiagnostik beim nächsten regulären Firmwareupdate entfernen. Keine neuen Ausgaben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
