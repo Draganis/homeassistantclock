@@ -808,6 +808,10 @@ Stromlos R14 unten und R42 unten jeweils gegen J1 G: OL im 20-kΩ-Bereich. Isoli
 
 Nutzer entfernte Q4 und lötete Leitung an das ehemalige einzelne linke Ausgangspad. Stromlos Durchgangsprüfung neues Kabel ↔ J1 G und J1 V jeweils OL; hundert-Ohm-Bereich schließt nur niederohmige Brücken aus. Neues Kabel ↔ C1 links 1,6 Ω mit Piepen: Logiknetzanbindung bestätigt. USB-Betrieb Wecker ohne ESP: neues Kabel 1,01 V, mit 11 kΩ nach GND 0,99 V. Freie Signalleitungen (Logiknetz mit 11 kΩ belastet): DATA 0,01 V, CLK 0,28 V, LATCH 2,14 V. Zweiter 11-kΩ-Widerstand LATCH nach GND: LATCH 2,07 V, Logiknetz 0,98 V. Geringe Spannungsänderungen zeigen keinen überzeugenden Nachweis eines LATCH→Logiknetz-Rückspeisepfads; Spannung unter kleiner Last weiterhin vorhanden. Keine direkte 3,3-V- oder GPIO-Verbindung herstellen. Sichtkontrolle der Q4-/U5-Bereiche nach Löten, keine weitere Bauteilentfernung auf Verdacht. Ursache bleibt offen; eventuell andere Platinenpfade oder Lötbrücke.
 
+### Widerstandspfad von 5 V über R14 zu LATCH eingegrenzt (20.12.2026)
+
+Nach Sichtprüfung (keine eindeutige Lötbrücke nachweisbar) stromlose 20-kΩ-Messungen mit entfernten Testwiderständen: LATCH↔J1 V 2,01 kΩ, umgekehrt 2,05 kΩ; LATCH↔J1 G, CLK und neues Q4-Logikversorgungskabel jeweils OL. LATCH↔R14 unten 0,96 kΩ. Zusammen mit R14 nominell 1 kΩ und R14 oben direkt an J1 V passt dies sehr gut zu einem Widerstandspfad V→R14→weiterer ungefähr 1-kΩ-Pfad→LATCH. Zweiter Widerstand/physischer Pfad noch nicht eindeutig identifiziert; R14 als Quelle stark eingegrenzt. Q4 ist bereits entfernt, daher Vorschlag R14 ebenfalls vollständig entfernen, R42/Q8 unverändert. Danach stromlos LATCH↔J1 V in beiden Richtungen und USB-Betrieb LATCH/Logikversorgung prüfen. Eingriff noch nicht durchgeführt, 3,3 V/GPIOs weiterhin nicht anschließen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
