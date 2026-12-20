@@ -812,6 +812,10 @@ Nutzer entfernte Q4 und lötete Leitung an das ehemalige einzelne linke Ausgangs
 
 Nach Sichtprüfung (keine eindeutige Lötbrücke nachweisbar) stromlose 20-kΩ-Messungen mit entfernten Testwiderständen: LATCH↔J1 V 2,01 kΩ, umgekehrt 2,05 kΩ; LATCH↔J1 G, CLK und neues Q4-Logikversorgungskabel jeweils OL. LATCH↔R14 unten 0,96 kΩ. Zusammen mit R14 nominell 1 kΩ und R14 oben direkt an J1 V passt dies sehr gut zu einem Widerstandspfad V→R14→weiterer ungefähr 1-kΩ-Pfad→LATCH. Zweiter Widerstand/physischer Pfad noch nicht eindeutig identifiziert; R14 als Quelle stark eingegrenzt. Q4 ist bereits entfernt, daher Vorschlag R14 ebenfalls vollständig entfernen, R42/Q8 unverändert. Danach stromlos LATCH↔J1 V in beiden Richtungen und USB-Betrieb LATCH/Logikversorgung prüfen. Eingriff noch nicht durchgeführt, 3,3 V/GPIOs weiterhin nicht anschließen.
 
+### R14 entfernt – unerwünschte Spannungen verschwunden (20.12.2026)
+
+Nutzer entfernte R14 (Foto bestätigt leeren Footprint, R42/Q8 vorhanden). Stromlos LATCH↔J1 V beide Polaritäten OL. Isolierter USB-Betrieb ohne ESP: LATCH 0 V, neues grünes Logikversorgungskabel 0 V. Damit hat das Entfernen von R14 die zuvor gemessene 5-V-Rückspeisung und die unerwarteten Spannungen am LATCH- und Logiknetz beseitigt; genaue zweite Widerstandsverbindung bleibt nicht identifiziert. Nächster Schritt: beide USB stromlos, gemeinsame GND und grünes Logikkabel an ESP 3V3, Displaydatenleitungen zunächst frei. ESP allein versorgen, auf mögliche Rückspeisung in J1 V prüfen; Logikspannung kontrollieren, erst danach USB-C-Weckerplatine einschalten und 3,3-V-Logikspannung unter beiden Versorgungen verifizieren. Kein Zusammenschalten beider 5-V-Rails. Q8 bleibt aus. Keine zusätzlichen Käufe.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
