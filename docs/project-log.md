@@ -816,6 +816,10 @@ Nach Sichtprüfung (keine eindeutige Lötbrücke nachweisbar) stromlose 20-kΩ-M
 
 Nutzer entfernte R14 (Foto bestätigt leeren Footprint, R42/Q8 vorhanden). Stromlos LATCH↔J1 V beide Polaritäten OL. Isolierter USB-Betrieb ohne ESP: LATCH 0 V, neues grünes Logikversorgungskabel 0 V. Damit hat das Entfernen von R14 die zuvor gemessene 5-V-Rückspeisung und die unerwarteten Spannungen am LATCH- und Logiknetz beseitigt; genaue zweite Widerstandsverbindung bleibt nicht identifiziert. Nächster Schritt: beide USB stromlos, gemeinsame GND und grünes Logikkabel an ESP 3V3, Displaydatenleitungen zunächst frei. ESP allein versorgen, auf mögliche Rückspeisung in J1 V prüfen; Logikspannung kontrollieren, erst danach USB-C-Weckerplatine einschalten und 3,3-V-Logikspannung unter beiden Versorgungen verifizieren. Kein Zusammenschalten beider 5-V-Rails. Q8 bleibt aus. Keine zusätzlichen Käufe.
 
+### 3,3-V-Logikversorgung erfolgreich; Displaybus-Test vorbereitet (20.12.2026)
+
+ESP allein versorgt, gemeinsame Masse und grünes Kabel am ehemaligen Q4-Ausgang an ESP 3V3: Logikversorgung 3,3 V, J1 V 0,03 V. Keine nennenswerte Rückspeisung in die unversorgte 5-V-Rail in diesem Zustand. Nach Zuschalten des Wecker-USB-C meldet Nutzer alle drei vorgesehenen Kontrollspannungen passend (3,3-V-Logik, 5-V-Rail, Q8-Ausgang aus; keine numerischen Einzelwerte). Neue Display-Testkonfiguration als `firmware/display-test.yaml` im Repo erstellt: 64 Bit, langsames Bitbanging, DATA GPIO23, CLK GPIO18, LE GPIO21, auf Boot Nullmuster, manuell genau ein Kanal für 1 s, danach Nullmuster; kein Alle-Kanäle-ein-Muster. Kanalnummer bezeichnet Schiebereihenfolge, physische Zuordnung offen. Grundlage TC5020-Familienprotokoll; HJ-Variante und Kaskade praktisch noch zu prüfen. Konfiguration noch nicht live validiert, gebaut oder geflasht: Jumphost verlangt Reauthentifizierung. GPIO35-Summerdiagnose bei Integration entfernen. Q8 bleibt aus, Displayleitungen noch nicht mit ESP verbinden, bis GPIO-Firmware und sichere LED-Versorgung vorbereitet sind.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
