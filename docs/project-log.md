@@ -828,6 +828,40 @@ Nach erneuter Jumphost-Anmeldung neues Konfigurationsfragment in bestehende Node
 
 Nutzer verband DATA/CLK/LE mit dem ESP; ESP und Originalplatine separat versorgt, gemeinsame Masse und 3,3-V-Logikversorgung beibehalten. HA-Testentitäten vorhanden. LED-Anodenversorgung provisorisch über 11 kΩ von J1 V an das einzelne linke Q8-Ausgangspad, ohne neue Lötung. HA-Testkanal 0 (1 s, danach Nullmuster) ausgelöst; Nutzer bestätigt sichtbar leuchtende LED. Damit erstmals reale Ausgabe mit ESP-gesteuertem Display unter Strombegrenzung bestätigt. Physische Position noch unbekannt; weitere Kanäle, Nullmusterwirkung, vollständige Kaskade und dauerhafte sichere Anodenversorgung müssen separat verifiziert werden. Keine neuen Teile gekauft.
 
+### 2026-12-20 – Display-Kanalmapping per Einzelimpuls
+
+Q8-Ausgang über angelötetes Kabel und 11 kΩ an J1 V (nur strombegrenzter Test, keine dauerhafte Versorgung). Treiberlogik separat 3,3 V; gemeinsame Masse. 1 s Licht pro Test, etwa 4 s Abstand; 64 mögliche Kanäle in Schiebereihenfolge. Kameraaufnahmen zeigen einzelne LEDs. Die Nummern beschreiben Firmware-Testkanäle, nicht zwingend physische IC-Ausgangsnummern.
+
+Ziffernsegmente: A oben, B rechts oben, C rechts unten, D unten, E links unten, F links oben, G Mitte. Kleine Ziffern S1 (links), S2 (rechts). Status-LED-Reihen oberhalb der kleinen Ziffern: von links nach rechts durchnummeriert (oben 8, zweite Reihe 6). Exakte Symbolfunktion der Status-LEDs noch offen.
+
+| Kanal | Beobachtete LED |
+|---:|---|
+| 8 | S2 D |
+| 9 | S2 E |
+| 10 | S2 C |
+| 11 | S1 A |
+| 12 | S2 A |
+| 13 | S2 B |
+| 14 | S2 G |
+| 15 | S2 F |
+| 17 | Statusreihe 2, Nr. 2, weiß |
+| 18 | Statusreihe 2, Nr. 3, grün |
+| 19 | Statusreihe 2, Nr. 4, weiß |
+| 20 | Statusreihe 1, Nr. 8, weiß |
+| 21 | Statusreihe 1, Nr. 7, grün |
+| 22 | Statusreihe 1, Nr. 6, weiß |
+| 23 | Statusreihe 1, Nr. 5, grün |
+| 24 | Rechts neben S2, untere der zwei übereinanderliegenden LEDs |
+| 25 | Rechts neben S2, obere der zwei übereinanderliegenden LEDs |
+| 26 | Statusreihe 2, Nr. 5, grün |
+| 27 | Statusreihe 2, Nr. 6, weiß |
+| 28 | Statusreihe 1, Nr. 3, grün |
+| 29 | Statusreihe 1, Nr. 4, weiß |
+| 30 | Statusreihe 1, Nr. 1, grün |
+| 31 | Statusreihe 1, Nr. 2, weiß |
+
+Kanäle 0–7 und 16 noch nicht vollständig sicher zugeordnet. Scan 32–39 ausgeführt, Auswertung steht aus. Keine Erhöhung des LED-Stroms, bis Versorgung und Treiberstrom geprüft sind.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
