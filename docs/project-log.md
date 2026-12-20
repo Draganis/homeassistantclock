@@ -824,6 +824,10 @@ ESP allein versorgt, gemeinsame Masse und grünes Kabel am ehemaligen Q4-Ausgang
 
 Nach erneuter Jumphost-Anmeldung neues Konfigurationsfragment in bestehende Node-Konfiguration integriert; GPIO35-Kollektormessung und zugehörige Diagnoseentitäten entfernt, 150-ms-Summer-Test (50 %, einstellbare Frequenz) wiederhergestellt, bestehender GPIO34-Tastendecoder unverändert. Display DATA/CLK/LE GPIO23/18/21; Nullmuster beim Boot, ein ausgewählter Kanal für 1 s, danach Nullmuster, separater Löschbutton. Vorherige YAML und OTA-Images geschützt gesichert. Konfiguration gültig, Kompilierung Exit 0, OTA-Upload verschlüsselt erfolgreich, Exit 0. Noch keine LED-Ausgabe oder Hardwarefunktion verifiziert; HAMCP verlangt erneute Authentifizierung. Q8 bleibt aus. Displayleitungen erst stromlos anschließen und Nullmuster bei laufender Logik ausgeben; erster LED-Test vorzugsweise über einzelne 11-kΩ-Strombegrenzung zwischen J1 V und Q8-Ausgang, maximal ca. 0,45 mA gesamt bei 5 V (LED möglicherweise nur schwach sichtbar), keine direkte Brücke und kein 5-V-Signal an ESP-GPIO. Dauerhafte Q8-Ansteuerung separat planen.
 
+### Erster LED-Kanal leuchtet (20.12.2026)
+
+Nutzer verband DATA/CLK/LE mit dem ESP; ESP und Originalplatine separat versorgt, gemeinsame Masse und 3,3-V-Logikversorgung beibehalten. HA-Testentitäten vorhanden. LED-Anodenversorgung provisorisch über 11 kΩ von J1 V an das einzelne linke Q8-Ausgangspad, ohne neue Lötung. HA-Testkanal 0 (1 s, danach Nullmuster) ausgelöst; Nutzer bestätigt sichtbar leuchtende LED. Damit erstmals reale Ausgabe mit ESP-gesteuertem Display unter Strombegrenzung bestätigt. Physische Position noch unbekannt; weitere Kanäle, Nullmusterwirkung, vollständige Kaskade und dauerhafte sichere Anodenversorgung müssen separat verifiziert werden. Keine neuen Teile gekauft.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
