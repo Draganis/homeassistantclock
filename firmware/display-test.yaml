@@ -1,0 +1,87 @@
+# Diagnostic package: merge keys with existing node configuration.
+# Q4/R14 removed; driver VDD 3.3V; Q8 stays OFF until blanking confirmed.
+# DATA=GPIO23, CLK=GPIO18, LE=GPIO21; common ground.
+# Based on TC5020 family protocol, HJ-specific verification remains pending.
+# No automatic LED power and no all-on pattern.
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - script.execute:
+          id: wecker_display_write
+          channel: -1
+
+output:
+  - platform: gpio
+    pin: GPIO23
+    id: wecker_display_data
+  - platform: gpio
+    pin: GPIO18
+    id: wecker_display_clk
+  - platform: gpio
+    pin: GPIO21
+    id: wecker_display_le
+
+script:
+  - id: wecker_display_write
+    mode: single
+    parameters:
+      channel: int
+    then:
+      - lambda: |-
+          // Index describes shift order, not a physical segment mapping.
+          // -1 and out-of-range values clear all 64 channels.
+          id(wecker_display_le).turn_off();
+          id(wecker_display_clk).turn_off();
+          id(wecker_display_data).turn_off();
+          for (int i = 0; i < 64; i++) {
+            if (i == channel) id(wecker_display_data).turn_on();
+            else id(wecker_display_data).turn_off();
+            delayMicroseconds(5);
+            id(wecker_display_clk).turn_on();
+            delayMicroseconds(5);
+            id(wecker_display_clk).turn_off();
+          }
+          id(wecker_display_data).turn_off();
+          delayMicroseconds(5);
+          id(wecker_display_le).turn_on();
+          delayMicroseconds(5);
+          id(wecker_display_le).turn_off();
+  - id: wecker_display_single_test
+    mode: single
+    then:
+      - script.execute:
+          id: wecker_display_write
+          channel: !lambda "return static_cast<int>(id(wecker_display_channel).state);"
+      - delay: 1s
+      - script.execute:
+          id: wecker_display_write
+          channel: -1
+      - delay: 1s
+
+button:
+  - platform: template
+    name: "Display Kanal Test"
+    id: wecker_display_test_button
+    on_press:
+      - script.execute: wecker_display_single_test
+  - platform: template
+    name: "Display Loeschen"
+    id: wecker_display_clear_button
+    on_press:
+      - script.stop: wecker_display_single_test
+      - script.execute:
+          id: wecker_display_write
+          channel: -1
+
+number:
+  - platform: template
+    name: "Display Testkanal"
+    id: wecker_display_channel
+    min_value: 0
+    max_value: 63
+    step: 1
+    optimistic: true
+    initial_value: 0
+    restore_value: false
+    entity_category: diagnostic
