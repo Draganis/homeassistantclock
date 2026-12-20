@@ -788,6 +788,10 @@ Beim ersten Kollektortest meldete Nutzer keinen hörbaren Ton. Danach klargestel
 
 Nach etwa 24 Stunden Pause hat der Nutzer den Summer-Test neu verkabelt und berichtet nun einen lauten Piepton bei 2000 Hz. Der frühere zu leise/fehlende Ton war damit nicht reproduzierbar; ein Kontaktproblem ist plausibel, die genaue Fehlerstelle jedoch nicht nachgewiesen. Welche Leitungen beim Neuaufbau noch angeschlossen sind (insbesondere der temporäre GPIO35-Messabgriff), ist noch zu klären. Keine Änderung der Firmware oder elektrischen Belastung durch Agent. 2000 Hz vorläufig als Weckton beibehalten, keine weitere SMD-Lötarbeit am funktionierenden Summer. Dauerbetrieb, Lautstärke im geschlossenen Gehäuse und lokale Wecklogik noch zu testen.
 
+### Vereinfachter Summeranschluss bestätigt (20.12.2026)
+
+Nutzer bestätigt, den provisorischen Mess-Spannungsteiler nicht weiter zu nutzen und zur direkten Signalverbindung GPIO25 → ehemalige U5 P24 → vorhandener R30 → Q10 zurückgekehrt zu sein. GPIO35-Messdiagnostik ist damit überholt; bei nächster regulärer Firmwareänderung entfernen, keine isolierte OTA allein dafür. Lauter Ton bei 2 kHz im vereinfachten Aufbau bestätigt; genaue frühere Kontaktursache nicht nachgewiesen. Keine weitere Messung am Summer vorgesehen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
