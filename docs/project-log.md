@@ -792,6 +792,10 @@ Nach etwa 24 Stunden Pause hat der Nutzer den Summer-Test neu verkabelt und beri
 
 Nutzer bestätigt, den provisorischen Mess-Spannungsteiler nicht weiter zu nutzen und zur direkten Signalverbindung GPIO25 → ehemalige U5 P24 → vorhandener R30 → Q10 zurückgekehrt zu sein. GPIO35-Messdiagnostik ist damit überholt; bei nächster regulärer Firmwareänderung entfernen, keine isolierte OTA allein dafür. Lauter Ton bei 2 kHz im vereinfachten Aufbau bestätigt; genaue frühere Kontaktursache nicht nachgewiesen. Keine weitere Messung am Summer vorgesehen.
 
+### Q4/Q8 Diodenmessung und Displayversorgung (20.12.2026)
+
+Makrofoto zeigt Q4/Q8 im dreipoligen SMD-Gehäuse ohne sicher lesbaren Typcode; R14/R42 beide 102 (1 kΩ). Stromlose Diodenmessung: Q4 Steuerknoten über R14 unten gegen J1 V in beide Richtungen 0,952/0,965 V (frühere wechselnde/negative Werte nach erneuter korrekter Messung verworfen). Q4 einzelner linker Ausgang rot, J1 V schwarz: 0,328 V, umgekehrt OL. Q8 entsprechend 0,325 V, umgekehrt OL. Zusammen mit P-Kanal-Body-Diodenrichtung und Pull-up-Schaltung spricht dies stark für zwei P-Kanal-MOSFET-High-Side-Schalter, exakte Bauteiltypen und zusätzliche in-circuit-Pfade nicht ausgeschlossen. Kein direktes Verbinden eines auf 5 V gezogenen Gates mit ESP-GPIO. TC5020-Familien-Datenblatt (verwandter Typ, keine HJ-spezifische Herstellerbestätigung) gibt 3,3-V-Betrieb und VIH ≥ 0,7 × VDD an; Händler listet TC5020HJ mit 3,3–5 V. Bei 5-V-Logik wäre ein 3,3-V-GPIO-HIGH ggf. nicht spezifikationskonform. Ziel: Logik- und LED-Versorgung getrennt betrachten; bevorzugt 3,3 V für Logik, LED-Zweig über ursprünglichen Q8 separat, Strombedarf, Rückspeisung und Einschaltreihenfolge vor konkretem Anschluss klären. Als nächstes stromlose Messung des Logikversorgungsknotens Q4-Ausgang gegen GND. Keine weitere Lötarbeit oder Einspeisung in diesem Schritt.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
