@@ -784,6 +784,10 @@ Nutzer meldete zunächst 0,02 V am Messknoten, nach erneuter Messung 1,62 V (nom
 
 Beim ersten Kollektortest meldete Nutzer keinen hörbaren Ton. Danach klargestellt: BZ1 A hatte keinen zuverlässigen elektrischen Anschluss; für den temporären Abgriff war die Leitung mit Klebeband befestigt. Die vorherigen Kollektorwerte dürfen daher nicht als Diagnose eines Q10-Fehlers oder als bestätigte Mittelspannung interpretiert werden. Der vorgeschlagene alternative GPIO25-Signaltest wurde nicht als durchgeführt gemeldet. Nutzer beendet die Hardwarearbeit für heute und möchte keine weiteren winzigen SMD-Anschlüsse löten. Kein weiterer Test, keine weitere Firmwareänderung, kein Kauf. Bestehende Erfolge: fünf Tasten funktionieren, Summer vor dem provisorischen Messaufbau bei variierender Tonhöhe hörbar, jedoch zu leise. Bei Fortsetzung Umfang neu priorisieren, vorhandene Kabel und Messpunkte bevorzugen; provisorischen Messabgriff spannungsfrei entfernen oder zuverlässig isolieren. Displayversorgung, Temperatur und lokale Wecklogik noch offen.
 
+### Summer nach Pause und Neuverkabelung laut hörbar (20.12.2026)
+
+Nach etwa 24 Stunden Pause hat der Nutzer den Summer-Test neu verkabelt und berichtet nun einen lauten Piepton bei 2000 Hz. Der frühere zu leise/fehlende Ton war damit nicht reproduzierbar; ein Kontaktproblem ist plausibel, die genaue Fehlerstelle jedoch nicht nachgewiesen. Welche Leitungen beim Neuaufbau noch angeschlossen sind (insbesondere der temporäre GPIO35-Messabgriff), ist noch zu klären. Keine Änderung der Firmware oder elektrischen Belastung durch Agent. 2000 Hz vorläufig als Weckton beibehalten, keine weitere SMD-Lötarbeit am funktionierenden Summer. Dauerbetrieb, Lautstärke im geschlossenen Gehäuse und lokale Wecklogik noch zu testen.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
