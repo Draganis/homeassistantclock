@@ -886,6 +886,14 @@ Weitere Positionen (Frontansicht wie Foto):
 
 Keine Firmwareänderung. Die Testversorgung der LED-Anoden bleibt über 11 kΩ strombegrenzt; keine Freigabe für dauerhaften Betrieb mit mehreren Kanälen.
 
+## 21.12.2026 – LED-Stromeinstellung und Fotoarchiv
+
+Makrofotos zeigen R1 (U1) und R2 (U2) jeweils mit Code `681` (680 Ω), R3 (U3) und R4 (U4) jeweils `102` (1 kΩ). R7/R8 tragen `120` (12 Ω), ihre Funktion ist offen. Die Zuordnung von R1–R4 zum jeweiligen REXT-Netz ist plausibel, aber noch elektrisch zu bestätigen. Originalfotos wurden auf ausdrücklichen Nutzerwunsch unverändert in [docs/media/photos](media/photos/) archiviert; der Video-Upload wurde auf Nutzerwunsch abgebrochen, keine Videos in den Branch übernommen.
+
+Für den verwandten TC5020EJ ergibt die Datenblattformel (1,25 V × 15 / REXT) bei 680 Ω rund 27,6 mA und bei 1 kΩ rund 18,75 mA je Kanal; keine gemessenen Ströme und keine bestätigte HJ-Spezifikation. Der EJ ist bei 3,3 V für 3–20 mA spezifiziert. Das allgemeine Fuman-TC5020-Datenblatt (S&CIC0996) weist auf die Verlustleistung bei hoher LED-Versorgung und vielen aktiven Ausgängen hin. Daher keine direkte 5-V-Brücke, kein Vollmuster und keine neue Lötung, bevor REXT-Beschaltung und geeignete Lastversorgung geprüft wurden. Nächste Einzelkontrolle stromlos: U1 Pin 23 (laut Familien-Referenz REXT) gegen J1 G, erwartet ca. 680 Ω sofern R1 der Einstellwiderstand ist. Gehäuseorientierung auf Makrofoto mit Pin-1-Punkt beachten. 
+- [TC5020EJ](https://www.chipsourcetek.com/DataSheet/TC5020EJ.pdf)
+- [Fuman TC5020](https://w.electrodragon.com/w/images/e/e9/TC5020-FUMAN.pdf)
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
