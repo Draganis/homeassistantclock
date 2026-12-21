@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
 <title id="title">Wecker – LED-Kanalbelegung</title>
-<desc id="desc">Schematische Vorderansicht in Fotoorientierung mit 65 LED-Positionen und 64 Kanalnummern. Kanal 16 ist vorläufig; Kanal 40 steuert zwei LEDs.</desc>
+<desc id="desc">Schematische Vorderansicht in Fotoorientierung mit 65 LED-Positionen und 64 Kanalnummern. Alle 64 Kanalpositionen sind bestätigt; Kanal 40 steuert zwei LEDs.</desc>
 <rect width="1200" height="420" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="600" y="23" fill="#18202a" font-size="22" font-weight="700" text-anchor="middle" dominant-baseline="middle">WECKER · LED-KANALBELEGUNG</text>
@@ -71,7 +71,7 @@
 <g><title>Kanal 22</title><rect x="997" y="89" width="36" height="30" rx="7" fill="#fff3b0" stroke="#8d7b40" stroke-width="1.6" /><text x="1015" y="105" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">22</text></g>
 <g><title>Kanal 21</title><rect x="1069" y="89" width="36" height="30" rx="7" fill="#d7ed9f" stroke="#8d7b40" stroke-width="1.6" /><text x="1087" y="105" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">21</text></g>
 <g><title>Kanal 20</title><rect x="1110" y="89" width="36" height="30" rx="7" fill="#fff3b0" stroke="#8d7b40" stroke-width="1.6" /><text x="1128" y="105" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">20</text></g>
-<g><title>Kanal 16 – noch nicht einzeln bestätigt</title><rect x="786" y="131" width="36" height="30" rx="7" fill="#fff0cc" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3"/><text x="804" y="147" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">16?</text></g>
+<g><title>Kanal 16</title><rect x="786" y="131" width="36" height="30" rx="7" fill="#d7ed9f" stroke="#8d7b40" stroke-width="1.6"/><text x="804" y="147" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">16</text></g>
 <g><title>Kanal 17</title><rect x="827" y="131" width="36" height="30" rx="7" fill="#fff3b0" stroke="#8d7b40" stroke-width="1.6" /><text x="845" y="147" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">17</text></g>
 <g><title>Kanal 18</title><rect x="899" y="131" width="36" height="30" rx="7" fill="#d7ed9f" stroke="#8d7b40" stroke-width="1.6" /><text x="917" y="147" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">18</text></g>
 <g><title>Kanal 19</title><rect x="940" y="131" width="36" height="30" rx="7" fill="#fff3b0" stroke="#8d7b40" stroke-width="1.6" /><text x="958" y="147" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">19</text></g>
@@ -79,7 +79,6 @@
 <g><title>Kanal 27</title><rect x="1053" y="131" width="36" height="30" rx="7" fill="#fff3b0" stroke="#8d7b40" stroke-width="1.6" /><text x="1071" y="147" fill="#18202a" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle">27</text></g>
 <rect x="28" y="375" width="20" height="16" rx="3" fill="#fff3b0" stroke="#8d7b40"/><text x="55" y="388" font-size="15" fill="#334155">Bestätigter Kanal</text>
 <rect x="232" y="375" width="20" height="16" rx="3" fill="#d7ed9f" stroke="#8d7b40"/><text x="259" y="388" font-size="15" fill="#334155">Grüne Status-LED</text>
-<rect x="439" y="375" width="20" height="16" rx="3" fill="#fff0cc" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/><text x="466" y="388" font-size="15" fill="#334155">16? = abgeleitet</text>
-<text x="703" y="388" font-size="15" fill="#334155">40 = zwei LEDs · Zahlen = ESPHome-Testkanäle 0–63</text>
+<text x="439" y="388" font-size="15" fill="#334155">40 = zwei LEDs · Zahlen = ESPHome-Testkanäle 0–63</text>
 <text x="28" y="409" font-size="12" fill="#64748b">Frontansicht wie Foto · nicht maßstabsgetreu · Stand 21.12.2026</text>
 </g></svg>
