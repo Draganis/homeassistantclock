@@ -864,7 +864,7 @@ Kanäle 0–7 und 16 noch nicht vollständig sicher zugeordnet. Scan 32–39 aus
 
 ## 21.12.2026 – LED-Matrix vollständig kartiert
 
-Alle 64 Testkanäle wurden durchlaufen. 63 Kanalpositionen sind anhand der Videoaufnahmen eindeutig zugeordnet; Kanal 16 ist vorläufig aus der verbleibenden Position abgeleitet und bedarf einer Einzelbestätigung. Kanal 40 aktiviert beide LEDs des Doppelpunkts (65 physische LEDs insgesamt). Die Frontansicht ist in [display-mapping.svg](display-mapping.svg) dokumentiert.
+Alle 64 Testkanäle wurden durchlaufen. Alle 64 Kanalpositionen sind zugeordnet. Kanal 16 ist laut Nutzer durch das separate Video der Kanäle 16–18 belegt (nicht durch das Video 17–23). Kanal 40 aktiviert beide LEDs des Doppelpunkts (65 physische LEDs insgesamt). Die Frontansicht ist in [display-mapping.svg](display-mapping.svg) dokumentiert.
 
 Segmentreihenfolge A, B, C, D, E, F, G (oben, rechts oben, rechts unten, unten, links unten, links oben, Mitte):
 
@@ -881,7 +881,7 @@ Weitere Positionen (Frontansicht wie Foto):
 - Mitte oben: 45; Doppelpunkt: 40 (beide).
 - Links neben kleinen Ziffern oben/unten: 2, 4.
 - Status oben von links: 30, 31, 28, 29, 23, 22, 21, 20.
-- Status zweite Reihe von links: 16 (vorläufig), 17, 18, 19, 26, 27.
+- Status zweite Reihe von links: 16, 17, 18, 19, 26, 27.
 - Rechts neben kleinen Ziffern oben/unten: 25, 24; äußerstes Paar: 56, 57.
 
 Keine Firmwareänderung. Die Testversorgung der LED-Anoden bleibt über 11 kΩ strombegrenzt; keine Freigabe für dauerhaften Betrieb mit mehreren Kanälen.
