@@ -175,7 +175,7 @@ BZ1 und Q10 bleiben auf der Originalplatine; GPIO25 ist nur das Steuersignal üb
 | Y1 | Silberner zweipoliger Metallzylinder, sehr wahrscheinlich Uhrenquarz | vermutete Oszillatoranschlüsse U5 (nicht verfolgt) | — | Frequenz unbekannt; 32,768 kHz nicht gemessen | Optische Bauform/Referenz, keine Weiterverwendung vorgesehen (A/H). |
 | C8 | Keramischer SMD-Kondensator neben U5/Y1 | offen | offen | Wert nicht bekannt | Versehentlich entfernt; genaue Funktion/Netz nicht ermittelt. **Kein Ersatzwert geraten.** |
 | C9 | Keramischer SMD-Kondensator, U5-Umgebung | offen | offen | Kapazität/Spannungsfestigkeit offen | Bestückung sichtbar; Netze offen (A). |
-| C15 | Keramischer SMD-Kondensator links neben U5 | Oberes Pad als möglicher DATA-Abgriff (USB-C unten), nicht freigegeben | Gegenpad offen | Kapazität/Spannungsfestigkeit offen | Nach mutmaßlich abgerissenem U5 P5 als alternativer DATA-Lötpunkt gefunden (Nutzermeldung 22.12.2026); oberes Pad bei Orientierung USB-C unten vom Nutzer benannt. Beim anschließenden Test blinken alle LEDs gleichzeitig; bei am ESP getrenntem DATA-Kabel piepen sowohl C15 oben als auch U1 P2 gegen J1 G, C15 unten nicht gegen U1 P2. Möglicher Masseschluss bzw. niederohmiger Pfad auf der Weckerplatine; genaue Widerstandswerte und Ursache offen. Kein erneutes Einschalten/Anschließen an GPIO23 bis geklärt. |
+| C15 | Keramischer SMD-Kondensator links neben U5; Versorgungs-Abblockung plausibel | Unteres Pad ↔ J1 V (Durchgang gemeldet) | Oberes Pad ↔ J1 G (Durchgang gemeldet) | Kapazität/Spannungsfestigkeit offen | Orientierung USB-C unten. Nach U5-Pad-5-Abriss zunächst fälschlich als DATA-Abgriff vermutet. Alle LEDs blinkten beim Test. Erneute Messung mit getrenntem DATA-Kabel: U1 P2 und U2 P2 gegen G laut Nutzer scheinbar kein Durchgang, im Widerspruch zur vorherigen Messung (1,3 Ω an U1 P2 gegen G gemeldet). Messpunkt und Kontakt überprüfen. C15 **nicht** als DATA-Anschluss verwenden. |
 | R44 | SMD-Widerstand nahe U5/Y1 | offen | offen | 102 = 1 kΩ (A) | Funktion/Netze nicht ermittelt. |
 | R50 | SMD-Widerstand unter U5 | offen | offen | 473 = 47 kΩ (A) | Funktion/Netze nicht ermittelt. |
 | R16 / R22 / R11 | SMD-Widerstände rechts nahe BZ1 | offen | offen | Keine belastbar verifizierten Werte | Lage markiert, keine bestätigte Schaltung/Sensorfunktion (A). |
@@ -201,7 +201,7 @@ Die Originalanzeige zeigte 23 °C ([IMG_3714](media/photos/IMG_3714.jpeg)). Der 
 |---|---|---|---|
 | GND | Masse | J1 G | 0 V gemeinsam |
 | 3V3 | Versorgung | Grünes Kabel am ehemaligen Q4-Einzelpad | 3,30 V gemessen |
-| GPIO23 | Ausgang | DATA → U1 P2; ursprünglich ehem. U5 P5, nach mutmaßlichem Padabriss versuchsweise oberes C15-Pad (USB-C unten); wegen anschließend festgestelltem Durchgang gegen GND nicht freigegeben | 0/3,3 V nominal; Displaytest F vor Reparatur |
+| GPIO23 | Ausgang | DATA → U1 P2; ursprünglich ehem. U5 P5, nach mutmaßlichem Padabriss Pad 5 vermutlich abgerissen; neuer DATA-Abgriff noch zu bestimmen. C15 oben als GND gemeldet, nicht verwenden | 0/3,3 V nominal; Displaytest F vor Reparatur |
 | GPIO18 | Ausgang | ehem. U5 P20 → alle Ux P3 CLK | 0/3,3 V nominal; Displaytest F |
 | GPIO21 | Ausgang | ehem. U5 P21 → alle Ux P4 LE | 0/3,3 V nominal; Displaytest F |
 | GPIO25 | PWM-Ausgang | ehem. U5 P24 → R30 → Q10 | 2 kHz, 50 %, nominal 0/3,3 V; Ton F |
