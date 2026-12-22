@@ -55,6 +55,14 @@ datetime:
     initial_value: "08:00:00"
 
 globals:
+  - id: wecker_display_diag_active
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  - id: wecker_display_diag_index
+    type: int
+    restore_value: false
+    initial_value: '0'
   - id: wecker_display_pending
     type: uint64_t
     restore_value: false
@@ -89,6 +97,30 @@ globals:
     initial_value: '0'
 
 switch:
+  - platform: template
+    name: "Display Diagnosemodus"
+    id: wecker_display_diag_mode
+    entity_category: diagnostic
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - lambda: id(wecker_display_diag_active) = true;
+      - script.stop: wecker_display_single_test
+      - script.stop: wecker_display_diag_single
+      - script.stop: wecker_display_diag_frame
+      - switch.turn_off: wecker_display_enabled
+      - output.turn_off: wecker_display_le
+      - output.turn_off: wecker_display_clk
+      - output.turn_off: wecker_display_data
+    turn_off_action:
+      - script.stop: wecker_display_diag_single
+      - script.stop: wecker_display_diag_frame
+      - output.turn_off: wecker_display_le
+      - output.turn_off: wecker_display_clk
+      - output.turn_off: wecker_display_data
+      - lambda: id(wecker_display_diag_active) = false;
+      - switch.turn_off: wecker_display_enabled
+      - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
   - platform: template
     name: "Weckzeit 1 Aktiv"
     id: wecker_alarm_1_enabled
@@ -134,6 +166,7 @@ script:
     mode: single
     then:
       - lambda: |-
+          if (id(wecker_display_diag_active)) return;
           const uint64_t mask = id(wecker_display_pending);
           id(wecker_display_le).turn_off();
           id(wecker_display_clk).turn_off();
@@ -161,6 +194,58 @@ script:
       - delay: 1s
       - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
       - delay: 1s
+  # Non-blocking slow 64-bit transfer for bench diagnosis. Never enables Q8.
+  - id: wecker_display_diag_static
+    mode: restart
+    parameters:
+      line: int
+    then:
+      - switch.turn_on: wecker_display_diag_mode
+      - lambda: |-
+          id(wecker_display_le).turn_off();
+          id(wecker_display_clk).turn_off();
+          id(wecker_display_data).turn_off();
+          if (line == 1) id(wecker_display_data).turn_on();
+          if (line == 2) id(wecker_display_clk).turn_on();
+          if (line == 3) id(wecker_display_le).turn_on();
+  - id: wecker_display_diag_frame
+    mode: restart
+    parameters:
+      channel: int
+    then:
+      - output.turn_off: wecker_display_le
+      - output.turn_off: wecker_display_clk
+      - output.turn_off: wecker_display_data
+      - lambda: id(wecker_display_diag_index) = 0;
+      - repeat:
+          count: 64
+          then:
+            - lambda: |-
+                if (channel >= 0 && channel < 64 && id(wecker_display_diag_index) == channel)
+                  id(wecker_display_data).turn_on();
+                else id(wecker_display_data).turn_off();
+            - delay: 5ms
+            - output.turn_on: wecker_display_clk
+            - delay: 5ms
+            - output.turn_off: wecker_display_clk
+            - lambda: id(wecker_display_diag_index)++;
+      - output.turn_off: wecker_display_data
+      - delay: 5ms
+      - output.turn_on: wecker_display_le
+      - delay: 10ms
+      - output.turn_off: wecker_display_le
+  - id: wecker_display_diag_single
+    mode: restart
+    then:
+      - script.execute:
+          id: wecker_display_diag_frame
+          channel: !lambda return static_cast<int>(id(wecker_display_channel).state);
+      - script.wait: wecker_display_diag_frame
+      - delay: 3s
+      - script.execute:
+          id: wecker_display_diag_frame
+          channel: -1
+      - script.wait: wecker_display_diag_frame
   - id: wecker_summer_test
     mode: single
     then:
@@ -236,14 +321,61 @@ script:
 
 button:
   - platform: template
+    name: "Display Diagnose Alle LOW"
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: wecker_display_diag_static
+          line: 0
+  - platform: template
+    name: "Display Diagnose DATA HIGH"
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: wecker_display_diag_static
+          line: 1
+  - platform: template
+    name: "Display Diagnose CLK HIGH"
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: wecker_display_diag_static
+          line: 2
+  - platform: template
+    name: "Display Diagnose LATCH HIGH"
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: wecker_display_diag_static
+          line: 3
+  - platform: template
+    name: "Display Diagnose Langsam Loeschen"
+    entity_category: diagnostic
+    on_press:
+      - switch.turn_on: wecker_display_diag_mode
+      - script.execute:
+          id: wecker_display_diag_frame
+          channel: -1
+  - platform: template
+    name: "Display Diagnose Langsam Kanaltest"
+    entity_category: diagnostic
+    on_press:
+      - switch.turn_on: wecker_display_diag_mode
+      - script.execute: wecker_display_diag_single
+  - platform: template
     name: "Display Kanal Test"
     id: wecker_display_test_button
     on_press:
-      - script.execute: wecker_display_single_test
+      - if:
+          condition:
+            lambda: return !id(wecker_display_diag_active);
+          then:
+            - script.execute: wecker_display_single_test
   - platform: template
     name: "Display Loeschen"
     id: wecker_display_clear_button
     on_press:
+      - switch.turn_off: wecker_display_diag_mode
       - script.stop: wecker_display_single_test
       - switch.turn_off: wecker_display_enabled
       - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
@@ -324,7 +456,7 @@ interval:
   - interval: 500ms
     then:
       - lambda: |-
-          if (id(wecker_display_single_test).is_running()) return;
+          if (id(wecker_display_diag_active) || id(wecker_display_single_test).is_running()) return;
           auto now = id(wecker_zeit).now();
           uint64_t mask = 0;
           if (id(wecker_display_enabled).state && now.is_valid())
