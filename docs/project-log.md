@@ -957,3 +957,11 @@ Alle Tests offen, keine bestandenen Tests behauptet.
 | | Restbudget | 16,51 EUR | vor ggf. Versand |
 
 Weitere Ausgaben erst bei belegtem Bedarf erfassen.
+
+
+## 2026-12-22 – funktionale Firmware (Hardware-Preview)
+
+- Vollständiges ESPHome-Paket `firmware/clock.yaml` mit `clock_core.h`, Tests und Integrationsanleitung erstellt. Diagnose-Entitäten und die erprobten ADC-Grenzen bleiben erhalten.
+- Zwei täglich wiederkehrende, lokal gespeicherte Weckzeiten; Snooze kurz/lang, Alarmmuster 2 kHz und 5 Minuten Timeout. Vier übrige Tasten mit jeweils zwei Smart-Home-Ereignissen. Kein starrer HA-Lichtbefehl in der Firmware.
+- Uhrzeit HH:MM, optionale Sekunden, validierte Schieberegisterbelegung. Display startet ausgeschaltet; Versorgung ausschließlich über den bisherigen 11-kΩ-Testwiderstand. Q8/GPIO26, Helligkeitsregelung und Temperatur noch ausstehend.
+- C++-Kerntests und ESPHome-Konfigurationsvalidierung erfolgreich. Build separat auf ESPHome-Server vorbereitet; kein OTA-Upload, bestehende Node-Konfiguration unverändert.

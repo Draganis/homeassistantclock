@@ -1,0 +1,453 @@
+# Complete functional package for the original DS6681 conversion.
+# Keep the node's private wifi/api/ota/board configuration outside this file.
+# Do not merge the old diagnostic packages alongside this one.
+# Front-display supply: ONLY the validated 11k test resistor until hardware approval.
+# Q8 power stage intentionally NOT enabled by this firmware.
+esphome:
+  includes:
+    - clock_core.h
+  on_boot:
+    priority: -100
+    then:
+      - output.turn_off: wecker_summer_pwm
+      - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
+
+preferences:
+  flash_write_interval: 5s
+
+time:
+  - platform: sntp
+    id: wecker_zeit
+    timezone: Europe/Berlin
+  - platform: homeassistant
+    id: wecker_ha_zeit
+    timezone: Europe/Berlin
+
+event:
+  - platform: template
+    name: "Tasten Aktion"
+    id: wecker_tasten_event
+    device_class: button
+    event_types:
+      - minus_kurz
+      - minus_lang
+      - plus_kurz
+      - plus_lang
+      - set_kurz
+      - set_lang
+      - alarm_kurz
+      - alarm_lang
+
+datetime:
+  - platform: template
+    name: "Weckzeit 1"
+    id: wecker_zeit_1
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value: "07:00:00"
+  - platform: template
+    name: "Weckzeit 2"
+    id: wecker_zeit_2
+    type: time
+    optimistic: true
+    restore_value: true
+    initial_value: "08:00:00"
+
+globals:
+  - id: wecker_display_pending
+    type: uint64_t
+    restore_value: false
+    initial_value: '0'
+  - id: wecker_last_date_1
+    type: int
+    restore_value: true
+    initial_value: '0'
+  - id: wecker_last_date_2
+    type: int
+    restore_value: true
+    initial_value: '0'
+  - id: wecker_ringing
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  - id: wecker_snoozing
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  - id: wecker_ring_since
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: wecker_snooze_since
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: wecker_snooze_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+
+switch:
+  - platform: template
+    name: "Weckzeit 1 Aktiv"
+    id: wecker_alarm_1_enabled
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: template
+    name: "Weckzeit 2 Aktiv"
+    id: wecker_alarm_2_enabled
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: template
+    name: "Display Aktiv"
+    id: wecker_display_enabled
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_off_action:
+      - script.stop: wecker_display_single_test
+      - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
+  - platform: template
+    name: "Display Sekunden"
+    id: wecker_display_seconds
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+
+output:
+  - platform: gpio
+    pin: GPIO23
+    id: wecker_display_data
+  - platform: gpio
+    pin: GPIO18
+    id: wecker_display_clk
+  - platform: gpio
+    pin: GPIO21
+    id: wecker_display_le
+  - platform: ledc
+    pin: GPIO25
+    id: wecker_summer_pwm
+    frequency: 2000Hz
+    zero_means_zero: true
+
+script:
+  - id: wecker_display_write_mask
+    mode: single
+    then:
+      - lambda: |-
+          const uint64_t mask = id(wecker_display_pending);
+          id(wecker_display_le).turn_off();
+          id(wecker_display_clk).turn_off();
+          id(wecker_display_data).turn_off();
+          for (int i = 0; i < 64; i++) {
+            if (mask & wecker::bit(i)) id(wecker_display_data).turn_on();
+            else id(wecker_display_data).turn_off();
+            delayMicroseconds(5);
+            id(wecker_display_clk).turn_on();
+            delayMicroseconds(5);
+            id(wecker_display_clk).turn_off();
+          }
+          id(wecker_display_data).turn_off();
+          delayMicroseconds(5);
+          id(wecker_display_le).turn_on();
+          delayMicroseconds(5);
+          id(wecker_display_le).turn_off();
+  - id: wecker_display_single_test
+    mode: single
+    then:
+      - lambda: |-
+          const int ch = static_cast<int>(id(wecker_display_channel).state);
+          id(wecker_display_pending) = ch >= 0 && ch < 64 ? wecker::bit(ch) : 0;
+          id(wecker_display_write_mask).execute();
+      - delay: 1s
+      - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
+      - delay: 1s
+  - id: wecker_summer_test
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: return !id(wecker_ringing) && !id(wecker_snoozing);
+          then:
+            - output.turn_off: wecker_summer_pwm
+            - output.ledc.set_frequency:
+                id: wecker_summer_pwm
+                frequency: !lambda "return id(wecker_summer_testfrequenz).state;"
+            - output.set_level:
+                id: wecker_summer_pwm
+                level: 50%
+            - delay: 150ms
+            - output.turn_off: wecker_summer_pwm
+            - delay: 1s
+  - id: wecker_alarm_pattern
+    mode: restart
+    then:
+      - while:
+          condition:
+            lambda: return id(wecker_ringing);
+          then:
+            - repeat:
+                count: 3
+                then:
+                  - output.set_level:
+                      id: wecker_summer_pwm
+                      level: 50%
+                  - delay: 150ms
+                  - output.turn_off: wecker_summer_pwm
+                  - delay: 150ms
+            - delay: 1s
+      - output.turn_off: wecker_summer_pwm
+  - id: wecker_alarm_start
+    mode: restart
+    then:
+      - script.stop: wecker_summer_test
+      - script.stop: wecker_alarm_pattern
+      - output.turn_off: wecker_summer_pwm
+      - output.ledc.set_frequency:
+          id: wecker_summer_pwm
+          frequency: 2000Hz
+      - lambda: |-
+          id(wecker_snoozing) = false;
+          id(wecker_ringing) = true;
+          id(wecker_ring_since) = millis();
+      - script.execute: wecker_alarm_pattern
+  - id: wecker_alarm_stop
+    mode: restart
+    then:
+      - lambda: |-
+          id(wecker_ringing) = false;
+          id(wecker_snoozing) = false;
+      - script.stop: wecker_alarm_pattern
+      - script.stop: wecker_summer_test
+      - output.turn_off: wecker_summer_pwm
+  - id: wecker_alarm_snooze
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: return id(wecker_ringing);
+          then:
+            - lambda: |-
+                id(wecker_ringing) = false;
+                id(wecker_snoozing) = true;
+                id(wecker_snooze_since) = millis();
+                id(wecker_snooze_ms) = uint32_t(id(wecker_snooze_min).state) * 60000u;
+            - script.stop: wecker_alarm_pattern
+            - output.turn_off: wecker_summer_pwm
+
+button:
+  - platform: template
+    name: "Display Kanal Test"
+    id: wecker_display_test_button
+    on_press:
+      - script.execute: wecker_display_single_test
+  - platform: template
+    name: "Display Loeschen"
+    id: wecker_display_clear_button
+    on_press:
+      - script.stop: wecker_display_single_test
+      - switch.turn_off: wecker_display_enabled
+      - lambda: id(wecker_display_pending) = 0; id(wecker_display_write_mask).execute();
+  - platform: template
+    name: "Summer Test"
+    id: wecker_summer_test_button
+    on_press:
+      - script.execute: wecker_summer_test
+  - platform: template
+    name: "Weckalarm Stoppen"
+    id: wecker_stop_button
+    on_press:
+      - script.execute: wecker_alarm_stop
+  - platform: template
+    name: "Weckalarm Snooze"
+    id: wecker_snooze_button
+    on_press:
+      - script.execute: wecker_alarm_snooze
+
+number:
+  - platform: template
+    name: "Display Testkanal"
+    id: wecker_display_channel
+    min_value: 0
+    max_value: 63
+    step: 1
+    optimistic: true
+    initial_value: 0
+    restore_value: false
+    entity_category: diagnostic
+  - platform: template
+    name: "Summer Testfrequenz"
+    id: wecker_summer_testfrequenz
+    unit_of_measurement: "Hz"
+    min_value: 1000
+    max_value: 5000
+    step: 250
+    optimistic: true
+    initial_value: 2000
+    restore_value: false
+    entity_category: diagnostic
+  - platform: template
+    name: "Snooze Dauer"
+    id: wecker_snooze_min
+    unit_of_measurement: "min"
+    min_value: 1
+    max_value: 30
+    step: 1
+    optimistic: true
+    initial_value: 9
+    restore_value: true
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          uint32_t ms = millis();
+          if (id(wecker_ringing) && wecker::elapsed(ms,id(wecker_ring_since),300000u))
+            id(wecker_alarm_stop).execute();
+          if (id(wecker_snoozing) && wecker::elapsed(ms,id(wecker_snooze_since),id(wecker_snooze_ms)))
+            id(wecker_alarm_start).execute();
+
+          auto now = id(wecker_zeit).now();
+          if (!now.is_valid()) return;
+          const int date = now.year * 10000 + now.month * 100 + now.day_of_month;
+          bool fire = false;
+          if (wecker::due(id(wecker_alarm_1_enabled).state,date,id(wecker_last_date_1),
+                         now.hour,now.minute,id(wecker_zeit_1).hour,id(wecker_zeit_1).minute)) {
+            id(wecker_last_date_1) = date;
+            fire = true;
+          }
+          if (wecker::due(id(wecker_alarm_2_enabled).state,date,id(wecker_last_date_2),
+                         now.hour,now.minute,id(wecker_zeit_2).hour,id(wecker_zeit_2).minute)) {
+            id(wecker_last_date_2) = date;
+            fire = true;
+          }
+          if (fire) id(wecker_alarm_start).execute();
+  - interval: 500ms
+    then:
+      - lambda: |-
+          if (id(wecker_display_single_test).is_running()) return;
+          auto now = id(wecker_zeit).now();
+          uint64_t mask = 0;
+          if (id(wecker_display_enabled).state && now.is_valid())
+            mask = wecker::clock_mask(now.hour,now.minute,now.second,id(wecker_display_seconds).state);
+          id(wecker_display_pending) = mask;
+          id(wecker_display_write_mask).execute();
+
+sensor:
+  - platform: adc
+    pin: GPIO34
+    name: "Test Spannung"
+    attenuation: auto
+    update_interval: 20ms
+    accuracy_decimals: 3
+    filters:
+      - median:
+          window_size: 5
+          send_every: 1
+          send_first_at: 1
+      - lambda: |-
+          // Decode every filtered local ADC sample, before throttling HA telemetry.
+          // 0 = idle; -1 = invalid/guard band; 1..5 = physical single keys.
+          int key = -1;
+          if (x >= 0.000f && x <= 0.085f) key = 0;
+          else if (x >= 0.095f && x <= 0.330f) key = 1;
+          else if (x >= 0.360f && x <= 0.600f) key = 2;
+          else if (x >= 0.650f && x <= 0.920f) key = 3;
+          else if (x >= 1.000f && x <= 1.320f) key = 4;
+          else if (x >= 1.400f && x <= 1.850f) key = 5;
+
+          static int active = -1;
+          static int candidate = -2;
+          static uint8_t consecutive = 0;
+          static uint8_t mismatch = 0;
+          static bool armed = false;
+          static uint32_t press_ms = 0;
+          auto publish = [&](int code) {
+            id(wecker_taste_minus).publish_state(code == 1);
+            id(wecker_taste_snooze).publish_state(code == 2);
+            id(wecker_taste_plus).publish_state(code == 3);
+            id(wecker_taste_set).publish_state(code == 4);
+            id(wecker_taste_alarm).publish_state(code == 5);
+            ESP_LOGD("wecker_taster", "Stable key code: %d", code);
+          };
+
+          // Startup or reconnect: no key is armed until a stable release.
+          if (active < 0) {
+            publish(0);
+            active = 0;
+          }
+          if (key != candidate) {
+            candidate = key;
+            consecutive = 1;
+          } else if (consecutive < 255) {
+            ++consecutive;
+          }
+
+          // Three consecutive median values (nominally 60 ms).
+          if (candidate == 0 && consecutive >= 3) {
+            if (active != 0) {
+              const uint32_t held = millis() - press_ms;
+              if (held >= 50 && held <= 60000) {
+                const bool long_press = held >= 800;
+                if (active == 2) {
+                  if (long_press) id(wecker_alarm_stop).execute();
+                  else id(wecker_alarm_snooze).execute();
+                } else {
+                  const char *names[] = {"", "minus", "snooze", "plus", "set", "alarm"};
+                  id(wecker_tasten_event).trigger(std::string(names[active]) + (long_press ? "_lang" : "_kurz"));
+                }
+              }
+              publish(0);
+            }
+            active = 0;
+            mismatch = 0;
+            armed = true;
+          } else if (armed && candidate > 0 && consecutive >= 3) {
+            publish(candidate);
+            press_ms = millis();
+            active = candidate;
+            mismatch = 0;
+            armed = false;
+          } else if (active > 0) {
+            // Reject other key codes until release. If the measured key is
+            // lost for 300 ms, release it but require idle before rearming.
+            if (key == active) {
+              mismatch = 0;
+            } else if (++mismatch >= 15) {
+              publish(0);
+              active = 0;
+              mismatch = 0;
+              armed = false;
+            }
+          }
+          return x;
+      - throttle: 2s
+
+binary_sensor:
+  - platform: template
+    name: "Taste Minus"
+    id: wecker_taste_minus
+  - platform: template
+    name: "Taste Snooze"
+    id: wecker_taste_snooze
+  - platform: template
+    name: "Taste Plus"
+    id: wecker_taste_plus
+  - platform: template
+    name: "Taste SET"
+    id: wecker_taste_set
+  - platform: template
+    name: "Taste Alarm"
+    id: wecker_taste_alarm
+
+  - platform: template
+    name: "Weckalarm Aktiv"
+    id: wecker_alarm_active_state
+    lambda: return id(wecker_ringing);
+  - platform: template
+    name: "Snooze Aktiv"
+    id: wecker_snooze_active_state
+    lambda: return id(wecker_snoozing);
+  - platform: template
+    name: "Uhrzeit Gueltig"
+    id: wecker_time_valid
+    lambda: return id(wecker_zeit).now().is_valid();
