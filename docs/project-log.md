@@ -894,6 +894,10 @@ Für den verwandten TC5020EJ ergibt die Datenblattformel (1,25 V × 15 / REXT) b
 - [TC5020EJ](https://www.chipsourcetek.com/DataSheet/TC5020EJ.pdf)
 - [Fuman TC5020](https://w.electrodragon.com/w/images/e/e9/TC5020-FUMAN.pdf)
 
+## 22.12.2026 – R1-Stromeinstellnetz verifiziert
+
+ESP und USB-Versorgungen getrennt. R1 oberes Pad gegen J1 G: 0 Ω; unteres Pad gegen J1 G: 669 Ω; direkt über R1: 670 Ω. Unteres R1-Pad zu U1 P23: 1,2 Ω mit Durchgangssignal. Damit ist das R1-Netz GND–680-Ω-Widerstand–U1 P23 eindeutig nachgewiesen und stimmt mit REXT der TC5020-Familie überein. Vorherige Messungen U1 P23 gegen J1 G meldeten 1,377/1,381 kΩ und waren widersprüchlich; möglicher Kontakt-/Messpunktfehler, nicht als tatsächlicher REXT-Wert übernehmen. R2–R4 als analoge Beschaltung weiterhin plausibel aus Aufdrucken und Aufbau, nicht einzeln elektrisch geprüft. Bei 3,3-V-Logik und 680 Ω muss die tatsächliche HJ-Strom-/Verlustleistungsgrenze berücksichtigt werden; keine direkte 5-V-Anodenbrücke oder Dauer-Vollmuster freigegeben.
+
 ## Meilensteine
 
 - [x] Anforderungen und Budget festgelegt.
