@@ -201,7 +201,7 @@ Die Originalanzeige zeigte 23 °C ([IMG_3714](media/photos/IMG_3714.jpeg)). Der 
 |---|---|---|---|
 | GND | Masse | J1 G | 0 V gemeinsam |
 | 3V3 | Versorgung | Grünes Kabel am ehemaligen Q4-Einzelpad | 3,30 V gemessen |
-| GPIO23 | Ausgang | DATA → U1 P2; ursprünglich ehem. U5 P5, nach mutmaßlichem Padabriss Pad 5 vermutlich abgerissen; neuer DATA-Abgriff noch zu bestimmen. C15 oben als GND gemeldet, nicht verwenden | 0/3,3 V nominal; Displaytest F vor Reparatur |
+| GPIO23 | Ausgang | DATA → U1 P2; ursprünglich ehem. U5 P5, nach mutmaßlichem Padabriss Pad 5 vermutlich abgerissen; neuer möglicher DATA-Abgriff am Leiterbahnrest innerhalb des U5-Footprints (IMG_3802.jpeg, 57 % x / 44 % y; Durchgang U1 P2 vom Nutzer gemeldet). Isolation zu GND, J1 V und 3V3 sowie mechanische Stabilität noch zu prüfen. C15 oben als GND gemeldet, nicht verwenden | 0/3,3 V nominal; Displaytest F vor Reparatur |
 | GPIO18 | Ausgang | ehem. U5 P20 → alle Ux P3 CLK | 0/3,3 V nominal; Displaytest F |
 | GPIO21 | Ausgang | ehem. U5 P21 → alle Ux P4 LE | 0/3,3 V nominal; Displaytest F |
 | GPIO25 | PWM-Ausgang | ehem. U5 P24 → R30 → Q10 | 2 kHz, 50 %, nominal 0/3,3 V; Ton F |
