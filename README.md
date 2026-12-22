@@ -33,6 +33,8 @@ Weitere Hardware (RTC, Pegelwandler, LED-/Summer-Treiber, Spannungsregler) ist n
 
 ## Dokumentation
 
+- **[Platinenatlas und Bauteilkatalog (22.12.2026)](docs/bauteilkatalog.md)** – acht beschriftete Fotoansichten (JPEG/SVG), alle bekannten Bauteile/Netze, Original- und Umbauwerte, Messstatus und offene Punkte; maßgebliche aktuelle Hardwareübersicht.
+
 - [Hardwareanalyse und Umbauplan](docs/hardware.md)
 - [Firmwarekonzept und Home-Assistant-Entitäten](docs/firmware.md)
 - [Projektlog und Abnahmetests](docs/project-log.md)

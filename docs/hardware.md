@@ -1,5 +1,7 @@
 # Hardwareanalyse und Umbauplan
 
+> **Aktuelle konsolidierte Hardware-Referenz (22.12.2026):** [Platinenatlas und Bauteilkatalog](bauteilkatalog.md). Die nachstehenden historischen Messrunden enthalten auch überholte Annahmen; für die aktuelle Zuordnung und den Umbauzustand bitte den Atlas verwenden.
+
 Stand 17.12.2026: Gerät zerlegt, U1–U4 als TC5020HJ identifiziert; elektrische Messungen, konkrete Pinbelegung und Spannungen noch offen.
 
 ## Ausgangsgerät

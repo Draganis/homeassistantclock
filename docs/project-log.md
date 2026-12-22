@@ -968,3 +968,8 @@ Weitere Ausgaben erst bei belegtem Bedarf erfassen.
 - ESPHome 2026.12.2 / ESP-IDF 6.1.1: vollständiger Build erfolgreich (Exit 0), Flash 883.437 Bytes / 48,1 %, RAM 50.802 Bytes / 28,1 %. Firmware enthält private Node-Konfiguration und bleibt ausschließlich auf dem ESPHome-Server. Kein Flashvorgang erfolgt. Hardware-Abnahme weiterhin offen.
 
 - OTA-Installation der funktionalen Firmware erfolgreich (verschlüsselte Verbindung, Exit 0). Vorherige Node-Konfiguration im Rollback-Verzeichnis gesichert. Neue produktive YAML validiert und aktiviert; die private Node-Konfiguration bleibt lokal. Nach Neustart verschlüsselte native API verbunden, 24 Entitäten gefunden. Uhrzeit gültig, beide Weckzeiten deaktiviert (07:00 / 08:00), Snooze 9 min, Display aus, kein laufender Alarm. Hardware-Abnahme und HA-Automationen weiterhin ausstehend; keine Änderungen an der LED-Leistungsversorgung.
+
+
+## 22.12.2026 – Beschrifteter Platinenatlas und Bauteilkatalog
+
+Acht technische Fotoansichten auf Grundlage der vorhandenen Fotos erstellt und im [Fotoatlas](bauteilkatalog.md) konsolidiert (JPEG und SVG, unveränderte Originale verbleiben unter media/photos). Enthalten: Originalplatinen-Vorder-/Rückseite, alle 64 Displaykanäle, Versorgung/Audio/Ambiente, bestätigte U5-Pins, U1–U4/REXT, entnommene Bauteile, ADC-Teiler und ESP32-Anschlussleiste. Tabellarisch Zweck, Typ, Ein-/Ausgangsnetze, Spannungen, Widerstände, Wertquelle und Evidenzstatus dokumentiert. D100 ist nach früherer Messung parallel zum Summer, nicht als Temperatursensor nachgewiesen; PH mutmaßlicher Lichtsensor. Originaltemperatursensor weiterhin offen. Keine neuen elektrischen Messungen, keine Firmware- oder Verdrahtungsänderung, keine Videos hochgeladen. Q8-Vollastprüfung weiterhin ausstehend.
